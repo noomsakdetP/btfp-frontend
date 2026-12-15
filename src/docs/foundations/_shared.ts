@@ -19,7 +19,7 @@ import { BTFP_CENTRAL_ICONS } from '../../app/theme/central-icons';
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12px; line-height: 1.4; }
-    .swatch { height: 48px; border: 1px solid var(--p-border-default); border-radius: var(--p-radius-inner); }
+    .swatch { height: 48px; border: 1px solid var(--p-border-subtle); border-radius: var(--p-radius-inner); }
     code { overflow-wrap: anywhere; color: var(--p-text-primary); }
     .alias { color: var(--p-action-link); }
     .value { color: var(--p-text-secondary); text-transform: uppercase; }
@@ -36,16 +36,17 @@ export class SbToken {
   }
 }
 
-export const PALETTES = ['blue', 'navy', 'teal', 'gray', 'red', 'orange', 'green', 'yellow'];
+export const PALETTES = ['cyan', 'blue', 'navy', 'teal', 'gray', 'neutral', 'red', 'orange', 'green', 'yellow'];
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
 export const SEMANTIC: [string, string][] = [
-  ['--p-bg-default', 'white'], ['--p-bg-subtle', 'gray/50'], ['--p-bg-inverse', 'navy/900'], ['--p-surface-raised', 'white'], ['--p-overlay-mask', 'bg/inverse 55%'],
-  ['--p-text-primary', 'gray/800'], ['--p-text-secondary', 'gray/600'], ['--p-text-disabled', 'gray/400'], ['--p-text-heading', 'navy/900'], ['--p-text-inverse', 'white'],
-  ['--p-border-default', 'gray/200'], ['--p-border-strong', 'gray/400'],
-  ['--p-action-primary', 'blue/600'], ['--p-action-primary-hover', 'blue/700'], ['--p-action-primary-pressed', 'blue/800'], ['--p-action-primary-disabled', 'gray/300'],
-  ['--p-action-secondary', 'navy/700'], ['--p-action-link', 'blue/700'], ['--p-focus-ring', 'blue/600'],
-  ['--p-icon-default', 'gray/600'], ['--p-icon-subtle', 'gray/400'], ['--p-icon-strong', 'navy/900'], ['--p-icon-brand', 'blue/500'], ['--p-icon-action', 'blue/600'], ['--p-icon-disabled', 'gray/300'],
+  ['--p-bg-default', 'white'], ['--p-bg-subtle', 'gray/50'], ['--p-bg-inverse', 'navy/900'], ['--p-bg-brand', 'brand/navy'], ['--p-surface-raised', 'white'], ['--p-surface-tint', 'cyan/50'], ['--p-overlay-mask', 'navy/900 50%'],
+  ['--p-text-primary', 'gray/800'], ['--p-text-secondary', 'gray/600'], ['--p-text-disabled', 'gray/400'], ['--p-text-placeholder', 'gray/500'], ['--p-text-heading', 'navy/900'], ['--p-text-inverse', 'white'], ['--p-text-inverse-secondary', 'cyan/200'],
+  ['--p-border-subtle', 'neutral/200'], ['--p-border-default', 'gray/300'], ['--p-border-strong', 'gray/400'], ['--p-border-input', 'gray/500'], ['--p-border-focus', 'blue/700'],
+  ['--p-action-primary', 'blue/700'], ['--p-action-primary-hover', 'blue/800'], ['--p-action-primary-disabled', 'gray/300'],
+  ['--p-action-secondary', 'blue/700'], ['--p-action-link', 'blue/700'], ['--p-focus-ring', 'action/primary'], ['--p-focus-ring-halo', 'navy/200'],
+  ['--p-accent-blue', 'cyan/500'], ['--p-decor-accent', 'cyan/500'], ['--p-decor-soft', 'cyan/200'], ['--p-decor-deep', 'blue/700'],
+  ['--p-icon-default', 'gray/600'], ['--p-icon-subtle', 'gray/400'], ['--p-icon-strong', 'navy/900'], ['--p-icon-brand', 'blue/700'], ['--p-icon-action', 'action/primary'], ['--p-icon-disabled', 'gray/300'],
 ];
 export const FEEDBACK = ['success', 'warning', 'danger', 'info'];
 /** สีของตัวโหลด (p-route-progress / ngx-ui-loader) */
@@ -80,7 +81,7 @@ export const primitivesTpl = () =>
   PALETTES.map(
     (p) =>
       `<p class="p-text-body-s-medium" style="margin:16px 0 8px">${p}</p>` +
-      grid(110, STEPS.map((s) => `<sb-token name="--p-${p}-${s}" />`).join('')),
+      grid(110, (p === 'neutral' ? [50, 100, 200] : STEPS).map((s) => `<sb-token name="--p-${p}-${s}" />`).join('')),
   ).join('');
 
 export const semanticTpl = () => grid(170, SEMANTIC.map(([n, a]) => `<sb-token name="${n}" alias="${a}" />`).join(''));
@@ -88,7 +89,7 @@ export const semanticTpl = () => grid(170, SEMANTIC.map(([n, a]) => `<sb-token n
 export const loadingTpl = () =>
   `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start">` +
   grid(150, LOADING.map(([n, a]) => `<sb-token name="${n}" alias="${a}" />`).join('')) +
-  `<div style="position:relative;height:220px;overflow:hidden;border-radius:var(--p-radius-card);border:1px solid var(--p-border-default);background:var(--p-bg-subtle)">
+  `<div style="position:relative;height:220px;overflow:hidden;border-radius:var(--p-radius-card);border:1px solid var(--p-border-subtle);background:var(--p-bg-subtle)">
      <div style="padding:24px;filter:blur(3px)"><p class="p-text-h4" style="margin:0">ข้อเสนอโครงการ</p><p class="p-text-body-s" style="margin:4px 0 0">เนื้อหาหน้าเดิม</p></div>
      <div style="position:absolute;inset:0 0 auto;height:3px;width:40%;background:var(--p-loading-spinner)"></div>
      <div style="position:absolute;inset:0;display:grid;place-items:center;background:var(--p-loading-overlay)">
@@ -114,7 +115,7 @@ export const typeTpl = (rows: [string, string, string][]) =>
   `<div style="display:flex;flex-direction:column">${rows
     .map(
       ([c, n, d]) =>
-        `<div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--p-border-default)">
+        `<div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--p-border-subtle)">
            <div class="p-text-caption" style="color:var(--p-text-secondary)"><div class="p-text-body-s-medium" style="color:var(--p-text-primary)">${n}</div>${d}<br /><code>.${c}</code></div>
            <div class="${c}" style="color:var(--p-text-heading)">ทุน กทปส. เพื่อประโยชน์สาธารณะ 2569</div>
          </div>`,
@@ -127,7 +128,7 @@ export const spacingTpl = () =>
   )
     .map(
       ([n, v]) =>
-        `<div style="display:flex;align-items:center;gap:16px"><code style="width:160px" class="p-text-caption">--p-space-${n}</code><span class="p-text-caption" style="width:40px;color:var(--p-text-secondary)">${v}px</span><span style="height:16px;width:var(--p-space-${n});background:var(--p-blue-300);border-radius:2px"></span></div>`,
+        `<div style="display:flex;align-items:center;gap:16px"><code style="width:160px" class="p-text-caption">--p-space-${n}</code><span class="p-text-caption" style="width:40px;color:var(--p-text-secondary)">${v}px</span><span style="height:16px;width:var(--p-space-${n});background:var(--p-cyan-300);border-radius:2px"></span></div>`,
     )
     .join('')}</div>`;
 
@@ -135,7 +136,7 @@ export const radiusTpl = () =>
   `<div style="display:flex;flex-wrap:wrap;gap:24px">${['input', 'tag', 'button', 'inner', 'card', 'modal', 'card-lg', 'full']
     .map(
       (n) =>
-        `<div style="display:flex;flex-direction:column;gap:8px;width:140px"><div style="height:56px;border:2px solid var(--p-blue-600);border-radius:var(--p-radius-${n});background:var(--p-blue-50)"></div><sb-token name="--p-radius-${n}" swatch="false" /></div>`,
+        `<div style="display:flex;flex-direction:column;gap:8px;width:140px"><div style="height:56px;border:2px solid var(--p-cyan-600);border-radius:var(--p-radius-${n});background:var(--p-cyan-50)"></div><sb-token name="--p-radius-${n}" swatch="false" /></div>`,
     )
     .join('')}</div>`;
 

@@ -19,7 +19,7 @@ const meta: Meta<AutoRotate> = {
       <style>.demo [data-slide]{grid-area:1/1;opacity:0;transition:opacity .4s}.demo [data-slide][data-active]{opacity:1}</style>
       <p-auto-rotate class="demo" [interval]="interval">
         <div style="display:grid">
-          <p data-slide style="margin:0;padding:24px;background:var(--p-blue-50)">สไลด์ที่ 1</p>
+          <p data-slide style="margin:0;padding:24px;background:var(--p-cyan-50)">สไลด์ที่ 1</p>
           <p data-slide style="margin:0;padding:24px;background:var(--p-yellow-100)">สไลด์ที่ 2</p>
           <p data-slide style="margin:0;padding:24px;background:var(--p-red-100)">สไลด์ที่ 3</p>
         </div>

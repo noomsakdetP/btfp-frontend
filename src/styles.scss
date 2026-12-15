@@ -207,7 +207,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      border-bottom: 1px solid var(--p-border-default);
+      border-bottom: 1px solid var(--p-border-subtle);
     }
 
     // หัวตาราง: สูง 44px Body/S Medium
@@ -386,7 +386,7 @@
   .p-tag-success   { border-color: var(--p-success-border); }
   .p-tag-warn      { border-color: var(--p-warning-border); }
   .p-tag-danger    { border-color: var(--p-danger-border); }
-  .p-tag-secondary { border-color: var(--p-border-default); }
+  .p-tag-secondary { border-color: var(--p-border-subtle); }
 
   // ตัวกรองที่ใช้อยู่ (p-chip) หน้าตาเหมือน Tag Tone=info
   .p-chip {
@@ -424,7 +424,7 @@
   // ---------- 5.7 Avatar ----------
 
   .p-avatar {
-    border: 1px solid var(--p-border-default);
+    border: 1px solid var(--p-border-subtle);
   }
 
   // =====================================================================

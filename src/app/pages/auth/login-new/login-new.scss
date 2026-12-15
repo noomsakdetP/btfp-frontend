@@ -10,7 +10,7 @@
 
 // ---------- ฝั่งภาพ ----------
 .art {
-  background: var(--p-blue-50); // Figma ผูก color/blue/50 ตรง ยังไม่มี semantic (รอ token กลุ่ม 2)
+  background: var(--p-cyan-50); // Figma ผูก color/blue/50 ตรง ยังไม่มี semantic (รอ token กลุ่ม 2)
 }
 
 .art__eyebrow,
@@ -26,7 +26,7 @@
 
 // ---------- ฝั่งฟอร์ม ----------
 .brand__divider {
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 }
 
 .brand__account,
@@ -52,7 +52,7 @@
 
 .divider {
   border: 0;
-  border-top: 1.5px dashed var(--p-border-default);
+  border-top: 1.5px dashed var(--p-border-subtle);
 }
 
 // ---------- ลิงก์ช่วยเหลือ ----------

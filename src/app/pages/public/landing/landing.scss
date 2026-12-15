@@ -13,7 +13,7 @@
 }
 
 .bg-info {
-  background: var(--p-blue-50);
+  background: var(--p-cyan-50);
 }
 
 .muted {
@@ -72,7 +72,7 @@
   gap: 16px;
   min-height: 220px;
   padding: 24px;
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: var(--p-radius-card);
   background: var(--p-surface-raised);
 
@@ -131,7 +131,7 @@ ol {
 .system-bar__divider {
   width: 1px;
   height: 28px;
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 }
 
 .system-bar__status {
@@ -155,7 +155,7 @@ ol {
   gap: 16px;
   min-height: 160px;
   padding: 24px;
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: var(--p-radius-card);
   background: var(--p-surface-raised);
   font-size: var(--p-typography-body-s-size);
@@ -200,7 +200,7 @@ ol {
 }
 
 .faq {
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: var(--p-radius-card);
   background: var(--p-surface-raised);
 
@@ -270,5 +270,5 @@ ol {
 .cta__desc {
   margin: 8px 0 0;
   font-size: var(--p-typography-body-l-size);
-  color: var(--p-blue-50);
+  color: var(--p-cyan-50);
 }

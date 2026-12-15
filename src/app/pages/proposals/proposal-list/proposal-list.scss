@@ -66,7 +66,7 @@
 // ---------- card ----------
 .proposal-card {
   background: var(--p-surface-raised);
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: var(--p-radius-card);
   overflow: hidden;
 }
@@ -77,7 +77,7 @@
 }
 
 .bulk-actions {
-  border-top: 1px solid var(--p-border-default);
+  border-top: 1px solid var(--p-border-subtle);
 }
 
 .bulk-actions__count {

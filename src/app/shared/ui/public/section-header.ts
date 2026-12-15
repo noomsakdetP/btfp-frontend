@@ -66,13 +66,13 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       display: none;
     }
     :host(.is-dark) .eyebrow {
-      color: var(--p-blue-200);
+      color: var(--p-cyan-200);
     }
     :host(.is-dark) .title {
       color: var(--p-text-inverse);
     }
     :host(.is-dark) .desc {
-      color: var(--p-text-on-dark);
+      color: var(--p-text-inverse-secondary);
     }
   `,
 })

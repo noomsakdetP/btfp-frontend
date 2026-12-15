@@ -4,7 +4,7 @@
  * ทำไมต้องตรวจ: token ของเราอยู่นอก CSS layer จึงชนะค่าของ PrimeNG เสมอ
  * ถ้าชื่อบังเอิญตรงกับตัวแปรที่ PrimeNG ใช้ภายใน ค่าของเราจะไปทับ PrimeNG โดยไม่มี error
  *
- * ชุดสีพื้นฐาน (blue, red, gray ...) ตั้งใจให้ทับ เพื่อให้ component ของ PrimeNG ใช้สีของเรา จึงอยู่ใน ALLOWED
+ * ชุดสีพื้นฐาน (blue, cyan, red, gray, neutral, amber, purple, pink ...) ตั้งใจให้ทับ เพื่อให้ component ของ PrimeNG ใช้สีของเรา จึงอยู่ใน ALLOWED
  * ถ้าเจอชื่อชนนอกเหนือจากนั้น สคริปต์จะหยุดพร้อมรายชื่อ ให้เปลี่ยนชื่อ token ของเราหรือเพิ่มใน ALLOWED ถ้าตั้งใจ
  *
  * รันทุกครั้งที่อัปเกรด PrimeNG หรือเพิ่ม token: npm run check:tokens
@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import Aura from '@primeuix/themes/aura';
 
 /** ชุดสีพื้นฐานที่ตั้งใจทับของ PrimeNG */
-const ALLOWED = /^--p-(blue|red|green|yellow|orange|teal|gray)-\d+$/;
+const ALLOWED = /^--p-(blue|cyan|red|green|yellow|orange|teal|gray|neutral|amber|purple|pink)-\d+$/;
 
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const primeVars = new Set();

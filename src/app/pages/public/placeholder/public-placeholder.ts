@@ -20,7 +20,7 @@ import { EmptyState } from '../../../shared/ui';
     </div>
   `,
   styles: `
-    .box { border: 1px solid var(--p-border-default); border-radius: var(--p-radius-card); background: var(--p-surface-raised); }
+    .box { border: 1px solid var(--p-border-subtle); border-radius: var(--p-radius-card); background: var(--p-surface-raised); }
     .back { margin: 0 0 48px; text-align: center; }
   `,
 })

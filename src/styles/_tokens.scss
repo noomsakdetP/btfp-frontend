@@ -1,32 +1,51 @@
 // =====================================================================
-// Design tokens ของระบบ กทปส. (ดึงจาก Figma Variables)
-// ไฟล์ Figma: pGyEKPXYJ054QjRLVHu2FD  collection: primitives / semantic / component
+// Design tokens ของระบบ กทปส. (ดึงจาก Figma Variables ชุด CI ธ.ค. 2569)
+// ไฟล์ Figma Library: BTFP Design System (JYQ4JeosgcrRkzb3RYKU8q)  collection: primitives / semantic / component
+// ชื่อตัวแปรตรงกับ code syntax ของแต่ละ Variable ใน Figma (Dev Mode แสดง var(--p-...) เดียวกัน)
 // อย่าแก้ค่าในนี้ตรง ๆ ถ้าค่าใน Figma ไม่เปลี่ยน ให้แก้ที่ Figma ก่อนแล้วค่อยอัปเดตไฟล์นี้
+// ใช้ค่าโหมด Light (ระบบยังไม่มีโหมดมืด ค่า Dark อยู่ใน Figma)
 // =====================================================================
 
 :root {
-  // ---------- primitives: color (Figma: primitives/color/*  gray = cool-gray) ----------
-  --p-blue-50: #eaf8ff;
-  --p-blue-100: #d0efff;
-  --p-blue-200: #a8e1fa;
-  --p-blue-300: #73cff2;
-  --p-blue-400: #38b7e7;
-  --p-blue-500: #0095db;
-  --p-blue-600: #0077b6;
-  --p-blue-700: #005e91;
-  --p-blue-800: #00466e;
-  --p-blue-900: #052f46;
+  // ---------- primitives: color ----------
+  // cyan = ฟ้า CI ของลูกค้า (#00A0E9 ที่ 500) ใช้แต่งและพื้นอ่อน ไม่ใช้กับข้อความเนื้อหาบนพื้นขาว
+  --p-cyan-50: #eff8ff;
+  --p-cyan-100: #dcf0ff;
+  --p-cyan-200: #b9e1fd;
+  --p-cyan-300: #87caf7;
+  --p-cyan-400: #4fb2f0;
+  --p-cyan-500: #00a0e9;
+  --p-cyan-600: #007bb4;
+  --p-cyan-700: #006494;
+  --p-cyan-800: #004e75;
+  --p-cyan-900: #003b59;
+  --p-cyan-950: #00273d;
 
-  --p-navy-50: #f0f7fa;
-  --p-navy-100: #ddebf2;
-  --p-navy-200: #b8d4e2;
-  --p-navy-300: #88b6cd;
-  --p-navy-400: #4d8cae;
-  --p-navy-500: #176b96;
-  --p-navy-600: #05547e;
-  --p-navy-700: #0a4263;
-  --p-navy-800: #0b3551;
-  --p-navy-900: #092a48;
+  // blue = น้ำเงินของปุ่มและลิงก์ (#0066B3 ที่ 700) PrimeNG ใช้เป็น primary
+  --p-blue-50: #f2f7fd;
+  --p-blue-100: #e3eefa;
+  --p-blue-200: #c9ddf3;
+  --p-blue-300: #a4c5e8;
+  --p-blue-400: #80acdb;
+  --p-blue-500: #5b93ce;
+  --p-blue-600: #2c76bd;
+  --p-blue-700: #0066b3;
+  --p-blue-800: #004a85;
+  --p-blue-900: #003866;
+  --p-blue-950: #002547;
+
+  // navy = น้ำเงินเข้มของแบรนด์ (#003366 ที่ 900)
+  --p-navy-50: #f4f7fa;
+  --p-navy-100: #e8edf4;
+  --p-navy-200: #d2dce8;
+  --p-navy-300: #b3c3d6;
+  --p-navy-400: #95aac4;
+  --p-navy-500: #7792b2;
+  --p-navy-600: #56759c;
+  --p-navy-700: #3c5f8a;
+  --p-navy-800: #224a79;
+  --p-navy-900: #003366;
+  --p-navy-950: #00234a;
 
   --p-teal-50: #eef9f8;
   --p-teal-100: #d6efed;
@@ -39,6 +58,7 @@
   --p-teal-800: #1c4649;
   --p-teal-900: #173a3c;
 
+  // gray = Figma color/cool-gray (PrimeNG ใช้เป็นสีพื้นผิว surface)
   --p-gray-50: #f8fafc;
   --p-gray-100: #f1f5f9;
   --p-gray-200: #e2e8f0;
@@ -49,6 +69,11 @@
   --p-gray-700: #334155;
   --p-gray-800: #1e293b;
   --p-gray-900: #0f172a;
+
+  // neutral = เทาเรียบของ CI (เส้นการ์ด เส้นตกแต่ง)
+  --p-neutral-50: #f7f7f7;
+  --p-neutral-100: #ededed;
+  --p-neutral-200: #e6e6e6;
 
   --p-red-50: #fff1f2;
   --p-red-100: #ffe4e6;
@@ -94,33 +119,105 @@
   --p-yellow-800: #713f12;
   --p-yellow-900: #422006;
 
+  // สีของ Tag และ Toast (Figma: component/tag/*, component/toast/*)
+  --p-amber-50: #fffbeb;
+  --p-amber-100: #fef3c7;
+  --p-amber-200: #fde68a;
+  --p-amber-300: #fcd34d;
+  --p-amber-400: #fbbf24;
+  --p-amber-500: #f59e0b;
+  --p-amber-600: #d97706;
+  --p-amber-700: #b45309;
+  --p-amber-800: #92400e;
+  --p-amber-900: #78350f;
+  --p-amber-950: #451a03;
+
+  --p-purple-50: #faf5ff;
+  --p-purple-100: #f3e8ff;
+  --p-purple-200: #e9d5ff;
+  --p-purple-300: #d8b4fe;
+  --p-purple-400: #c084fc;
+  --p-purple-500: #a855f7;
+  --p-purple-600: #9333ea;
+  --p-purple-700: #7e22ce;
+  --p-purple-800: #6b21a8;
+  --p-purple-900: #581c87;
+
+  --p-pink-50: #fdf2f8;
+  --p-pink-100: #fce7f3;
+  --p-pink-200: #fbcfe8;
+  --p-pink-300: #f9a8d4;
+  --p-pink-400: #f472b6;
+  --p-pink-500: #ec4899;
+  --p-pink-600: #db2777;
+  --p-pink-700: #be185d;
+  --p-pink-800: #9d174d;
+  --p-pink-900: #831843;
+
+  --p-teal-cyan-50: #ecfeff;
+  --p-teal-cyan-100: #cffafe;
+  --p-teal-cyan-200: #a5f3fc;
+  --p-teal-cyan-300: #67e8f9;
+  --p-teal-cyan-400: #22d3ee;
+  --p-teal-cyan-500: #06b6d4;
+  --p-teal-cyan-600: #0891b2;
+  --p-teal-cyan-700: #0e7490;
+  --p-teal-cyan-800: #155e75;
+  --p-teal-cyan-900: #164e63;
+
   --p-white: #ffffff;
   --p-black: #000000;
+  --p-brand-navy: #003366; // Figma: color/brand/navy
 
   // ---------- semantic: color ----------
-  --p-bg-default: #ffffff;
+  --p-bg-default: var(--p-white);
   --p-bg-subtle: var(--p-gray-50);
   --p-bg-inverse: var(--p-navy-900);
-  --p-surface-raised: #ffffff;
+  --p-bg-brand: var(--p-brand-navy); // พื้นส่วนเด่นสีน้ำเงินเข้มของหน้าสาธารณะ
+  --p-bg-page-edge: var(--p-cyan-50); // ขอบพื้นหลังหน้าแบบไล่สี ใช้กับพื้นหลังหน้าเท่านั้น
+  --p-surface-raised: var(--p-white);
+  --p-surface-section: var(--p-cyan-50); // หัว Accordion ที่กางอยู่ ข้อมูลอ้างอิงในหน้าฟอร์ม
+  --p-surface-selected: var(--p-cyan-50); // รายการที่เลือกอยู่
+  --p-surface-tint: var(--p-cyan-50); // พื้นฟ้าอ่อน CI แถบเนื้อหา หัวตาราง
+  --p-overlay-mask: #00336680; // Figma: color/overlay/scrim navy/900 โปร่ง 50% ชั้นทับหลัง Drawer, Dialog, ป๊อปอัปยืนยัน
 
   --p-text-primary: var(--p-gray-800);
   --p-text-secondary: var(--p-gray-600);
   --p-text-disabled: var(--p-gray-400);
-  --p-text-inverse: #ffffff;
+  --p-text-placeholder: var(--p-gray-500); // 4.76:1 กับพื้นขาว
+  --p-text-inverse: var(--p-white);
+  --p-text-inverse-secondary: var(--p-cyan-200); // ข้อความรองบนพื้น bg/inverse
   --p-text-heading: var(--p-navy-900);
-  --p-text-on-dark: #d7e5ee; // ข้อความรองบนพื้นน้ำเงินเข้ม (Figma ใช้ค่าตรง #d7e5ee)
-  --p-badge-on-image: rgba(255, 255, 255, 0.92); // ป้ายที่วางทับรูป
+  --p-text-on-brand: var(--p-white); // ข้อความบนพื้น bg/brand
+  --p-text-on-brand-secondary: var(--p-cyan-200);
 
-  --p-border-default: var(--p-gray-200);
+  --p-border-subtle: var(--p-neutral-200); // เส้นการ์ด กล่องเนื้อหา เส้นแบ่ง ตาราง
+  --p-border-default: var(--p-gray-300); // องค์ประกอบที่ต้องเห็นชัดกว่าการ์ด เช่น Segmented Control
   --p-border-strong: var(--p-gray-400);
+  --p-border-input: var(--p-gray-500); // ขอบช่องกรอกปกติ 4.76:1 กับพื้นขาว
+  --p-border-hover: var(--p-gray-600);
+  --p-border-focus: var(--p-blue-700);
+  --p-border-readonly: var(--p-gray-300);
+  --p-border-disabled: var(--p-gray-200);
+  --p-border-on-inverse: var(--p-navy-700);
 
-  --p-action-primary: var(--p-blue-600);
-  --p-action-primary-hover: var(--p-blue-700);
-  --p-action-primary-pressed: var(--p-blue-800);
+  --p-action-primary: var(--p-blue-700);
+  --p-action-primary-hover: var(--p-blue-800);
   --p-action-primary-disabled: var(--p-gray-300);
-  --p-action-secondary: var(--p-navy-700); // ข้อความปุ่มรอง (Figma: action/secondary)
+  --p-action-secondary: var(--p-blue-700);
   --p-action-link: var(--p-blue-700);
-  --p-focus-ring: var(--p-blue-600);
+  --p-focus-ring: var(--p-action-primary);
+  --p-focus-ring-halo: var(--p-navy-200); // วงนอกของเส้นโฟกัส (spread 3px)
+
+  --p-accent-blue: var(--p-cyan-500); // สีแต้มฟ้า จุด แถบ ไอคอน หัวข้อใหญ่ ไม่ใช้กับข้อความเนื้อหา
+  --p-decor-accent: var(--p-cyan-500);
+  --p-decor-soft: var(--p-cyan-200);
+  --p-decor-deep: var(--p-blue-700);
+  --p-decor-neutral: var(--p-neutral-200);
+  --p-decor-outline: var(--p-navy-900);
+  --p-chart-series-1: var(--p-navy-900);
+  --p-chart-series-2: var(--p-blue-700);
+  --p-chart-series-3: var(--p-cyan-500);
 
   --p-success-bg: var(--p-green-50);
   --p-success-text: var(--p-green-700);
@@ -131,25 +228,27 @@
   --p-danger-bg: var(--p-red-50);
   --p-danger-text: var(--p-red-700);
   --p-danger-border: var(--p-red-200);
-  --p-info-bg: var(--p-blue-50);
-  --p-info-text: var(--p-blue-700);
-  --p-info-border: var(--p-blue-200);
+  --p-info-bg: var(--p-cyan-50);
+  --p-info-text: var(--p-cyan-700);
+  --p-info-border: var(--p-cyan-200);
 
   --p-icon-default: var(--p-gray-600);
   --p-icon-subtle: var(--p-gray-400);
   --p-icon-strong: var(--p-navy-900);
-  --p-icon-brand: var(--p-blue-500);
-  --p-icon-action: var(--p-blue-600);
+  --p-icon-brand: var(--p-blue-700);
+  --p-icon-action: var(--p-action-primary);
   --p-icon-disabled: var(--p-gray-300);
   --p-icon-inverse: var(--p-white);
+  --p-icon-on-brand: var(--p-white);
   --p-icon-success: var(--p-green-600);
   --p-icon-warning: var(--p-yellow-700);
   --p-icon-danger: var(--p-red-600);
-  --p-icon-info: var(--p-blue-600);
+  --p-icon-info: var(--p-cyan-600);
 
   // ---------- spacing ----------
   --p-space-xs: 4px;
   --p-space-sm: 8px;
+  --p-space-sm-md: 12px;
   --p-space-md: 16px;
   --p-space-lg: 24px;
   --p-space-xl: 32px;
@@ -158,44 +257,203 @@
 
   // ---------- radius ----------
   --p-radius-input: 4px;
-  --p-radius-tag: 4px;
+  --p-radius-tag: 8px;
   --p-radius-button: 8px;
+  --p-radius-inner: 8px;
   --p-radius-card: 12px;
   --p-radius-modal: 12px;
-  --p-radius-inner: 8px;
   --p-radius-card-lg: 16px;
   --p-radius-full: 9999px;
-
-  // ---------- elevation (Figma: Elevation/01-03) ----------
-  --p-shadow-1: 0 1px 3px rgba(9, 42, 72, 0.08);
-  --p-shadow-2: 0 4px 12px -2px rgba(9, 42, 72, 0.1);
-  --p-shadow-3: 0 12px 28px -6px rgba(9, 42, 72, 0.14);
 
   // ---------- size ----------
   --p-control-sm: 32px;
   --p-control-md: 40px;
   --p-control-lg: 48px;
-  --p-table-row: 56px;
-  --p-sidebar-width: 264px;
-  --p-topbar-height: 64px;
+  --p-icon-size-sm: 14px;
+  --p-icon-size-md: 16px;
+  --p-icon-size-lg: 20px;
+  --p-layout-content-width: 1600px; // กล่องเนื้อหา (min-width)
+
+  // ---------- motion (ปิดเมื่อผู้ใช้ตั้ง prefers-reduced-motion: reduce) ----------
+  --p-motion-duration-topbar: 350ms;
+  --p-motion-duration-headline: 600ms;
+  --p-motion-headline-hold: 2000ms;
+  --p-motion-ease-out: ease-out;
+  --p-motion-ease-in-out: ease-in-out;
 
   // ---------- component (Figma: component/*) ----------
-  --p-input-border: var(--p-border-default);
-  --p-input-border-hover: var(--p-border-strong);
-  --p-input-border-focus: var(--p-focus-ring);
-  --p-input-border-error: var(--p-red-600);
-  --p-input-bg-disabled: var(--p-bg-subtle);
-  --p-card-bg: var(--p-surface-raised);
-  --p-card-border: var(--p-border-default);
-  --p-card-padding: var(--p-space-lg);
+  --p-button-primary-bg: var(--p-action-primary);
+  --p-button-primary-bg-hover: var(--p-action-primary-hover);
+  --p-button-primary-bg-pressed: var(--p-navy-900);
+  --p-button-primary-text: var(--p-text-inverse);
   --p-button-ghost-hover-bg: var(--p-gray-100);
+
+  --p-input-border: var(--p-border-input);
+  --p-input-border-hover: var(--p-border-hover);
+  --p-input-border-focus: var(--p-border-focus);
+  --p-input-border-error: var(--p-red-600);
+  --p-input-border-readonly: var(--p-border-readonly);
+  --p-input-border-disabled: var(--p-border-disabled);
+  --p-input-bg-disabled: var(--p-bg-subtle);
+
+  --p-card-bg: var(--p-surface-raised);
+  --p-card-border: var(--p-border-subtle);
+  --p-card-padding: var(--p-space-lg);
+
+  --p-nav-topbar-bg: var(--p-surface-raised);
+  --p-nav-topbar-text: var(--p-text-heading);
   --p-sidebar-bg: var(--p-navy-900);
   --p-sidebar-border: var(--p-navy-800);
   --p-nav-item-text: var(--p-gray-300);
+  --p-nav-item-text-hover: var(--p-white);
   --p-nav-item-icon: var(--p-gray-400);
   --p-nav-item-hover-bg: var(--p-navy-800);
-  --p-nav-item-active-bg: var(--p-blue-600);
+  --p-nav-item-active-bg: var(--p-action-primary);
+  --p-nav-item-active-text: var(--p-white);
   --p-nav-group-label: var(--p-gray-400);
+
+  // Top bar หน้าสาธารณะ 2 สถานะ A บนสุด, B เลื่อนลงแล้ว
+  --p-nav-public-topbar-height-expanded: 204px;
+  --p-nav-public-topbar-height-compact: 76px; // ใช้กับ scroll-padding-top ไม่ให้หัวข้อถูกบัง
+  --p-nav-public-topbar-logo-expanded: 80px;
+  --p-nav-public-topbar-logo-compact: 40px;
+  --p-nav-public-topbar-radius: var(--p-radius-card-lg);
+  --p-nav-public-topbar-offset: var(--p-space-md);
+
+  --p-table-header-bg: var(--p-surface-tint);
+  --p-table-header-text: var(--p-text-heading);
+  --p-table-body-bg: var(--p-bg-default);
+  --p-table-body-text: var(--p-gray-700);
+  --p-table-border: var(--p-border-subtle);
+  --p-table-divider: var(--p-border-subtle);
+  --p-table-row-hover-bg: var(--p-bg-subtle);
+  --p-table-input-border: var(--p-input-border);
+  --p-table-input-focus: var(--p-input-border-focus);
+
+  // Tag (Figma: DataDisplay/Tag Tone x Appearance)
+  --p-tag-success-soft-background: var(--p-green-50);
+  --p-tag-success-soft-background-hover: var(--p-green-100);
+  --p-tag-success-soft-color: var(--p-green-700);
+  --p-tag-success-solid-background: var(--p-green-700);
+  --p-tag-success-solid-background-hover: var(--p-green-800);
+  --p-tag-success-solid-color: var(--p-white);
+  --p-tag-info-soft-background: var(--p-cyan-50);
+  --p-tag-info-soft-background-hover: var(--p-cyan-100);
+  --p-tag-info-soft-color: var(--p-cyan-700);
+  --p-tag-info-solid-background: var(--p-cyan-700);
+  --p-tag-info-solid-background-hover: var(--p-cyan-800);
+  --p-tag-info-solid-color: var(--p-white);
+  --p-tag-warn-soft-background: var(--p-amber-50);
+  --p-tag-warn-soft-background-hover: var(--p-amber-100);
+  --p-tag-warn-soft-color: var(--p-amber-800);
+  --p-tag-warn-solid-background: var(--p-amber-400);
+  --p-tag-warn-solid-background-hover: var(--p-amber-500);
+  --p-tag-warn-solid-color: var(--p-amber-950);
+  --p-tag-danger-soft-background: var(--p-red-50);
+  --p-tag-danger-soft-background-hover: var(--p-red-100);
+  --p-tag-danger-soft-color: var(--p-red-700);
+  --p-tag-danger-solid-background: var(--p-red-700);
+  --p-tag-danger-solid-background-hover: var(--p-red-800);
+  --p-tag-danger-solid-color: var(--p-white);
+  --p-tag-secondary-soft-background: var(--p-gray-100);
+  --p-tag-secondary-soft-background-hover: var(--p-gray-200);
+  --p-tag-secondary-soft-color: var(--p-gray-700);
+  --p-tag-secondary-solid-background: var(--p-gray-700);
+  --p-tag-secondary-solid-background-hover: var(--p-gray-800);
+  --p-tag-secondary-solid-color: var(--p-white);
+  --p-tag-purple-soft-background: var(--p-purple-50);
+  --p-tag-purple-soft-background-hover: var(--p-purple-100);
+  --p-tag-purple-soft-color: var(--p-purple-700);
+  --p-tag-purple-solid-background: var(--p-purple-700);
+  --p-tag-purple-solid-background-hover: var(--p-purple-800);
+  --p-tag-purple-solid-color: var(--p-white);
+  --p-tag-pink-soft-background: var(--p-pink-50);
+  --p-tag-pink-soft-background-hover: var(--p-pink-100);
+  --p-tag-pink-soft-color: var(--p-pink-700);
+  --p-tag-pink-solid-background: var(--p-pink-700);
+  --p-tag-pink-solid-background-hover: var(--p-pink-800);
+  --p-tag-pink-solid-color: var(--p-white);
+  --p-tag-cyan-soft-background: var(--p-teal-cyan-50);
+  --p-tag-cyan-soft-background-hover: var(--p-teal-cyan-100);
+  --p-tag-cyan-soft-color: var(--p-teal-cyan-800);
+  --p-tag-cyan-solid-background: var(--p-teal-cyan-700);
+  --p-tag-cyan-solid-background-hover: var(--p-teal-cyan-800);
+  --p-tag-cyan-solid-color: var(--p-white);
+  --p-tag-orange-soft-background: var(--p-orange-50);
+  --p-tag-orange-soft-background-hover: var(--p-orange-100);
+  --p-tag-orange-soft-color: var(--p-orange-800);
+  --p-tag-orange-solid-background: var(--p-orange-700);
+  --p-tag-orange-solid-background-hover: var(--p-orange-800);
+  --p-tag-orange-solid-color: var(--p-white);
+
+  // Toast (Figma: Domain/Toast) ชื่อ -bg/-text เพื่อไม่ชนกับ --p-toast-*-background ของ PrimeNG
+  --p-toast-info-bg: var(--p-cyan-700);
+  --p-toast-info-text: var(--p-white);
+  --p-toast-success-bg: var(--p-green-700);
+  --p-toast-success-text: var(--p-white);
+  --p-toast-warn-bg: var(--p-amber-400);
+  --p-toast-warn-text: var(--p-amber-950);
+  --p-toast-danger-bg: var(--p-red-700);
+  --p-toast-danger-text: var(--p-white);
+
+  // ป้ายสถานะ 14 แบบ (Figma: component/status/*) p-status-tag อ่านค่าชุดนี้
+  --p-status-send-background: var(--p-cyan-50);
+  --p-status-send-border: var(--p-cyan-200);
+  --p-status-send-color: var(--p-cyan-700);
+  --p-status-review-background: var(--p-navy-50);
+  --p-status-review-border: var(--p-navy-200);
+  --p-status-review-color: var(--p-navy-700);
+  --p-status-suspend-background: var(--p-yellow-50);
+  --p-status-suspend-border: var(--p-yellow-200);
+  --p-status-suspend-color: var(--p-yellow-800);
+  --p-status-not-qualified-background: var(--p-red-50);
+  --p-status-not-qualified-border: var(--p-red-200);
+  --p-status-not-qualified-color: var(--p-red-700);
+  --p-status-reject-background: var(--p-red-50);
+  --p-status-reject-border: var(--p-red-200);
+  --p-status-reject-color: var(--p-red-700);
+  --p-status-submitted-background: var(--p-green-50);
+  --p-status-submitted-border: var(--p-green-200);
+  --p-status-submitted-color: var(--p-green-700);
+  --p-status-in-progress-background: var(--p-teal-50);
+  --p-status-in-progress-border: var(--p-teal-200);
+  --p-status-in-progress-color: var(--p-teal-700);
+  --p-status-delayed-background: var(--p-orange-50);
+  --p-status-delayed-border: var(--p-orange-200);
+  --p-status-delayed-color: var(--p-orange-700);
+  --p-status-closed-background: var(--p-gray-50);
+  --p-status-closed-border: var(--p-gray-200);
+  --p-status-closed-color: var(--p-gray-700);
+  --p-status-awaiting-disbursement-background: var(--p-navy-50);
+  --p-status-awaiting-disbursement-border: var(--p-navy-200);
+  --p-status-awaiting-disbursement-color: var(--p-navy-700);
+  --p-status-draft-background: var(--p-gray-50);
+  --p-status-draft-border: var(--p-gray-200);
+  --p-status-draft-color: var(--p-gray-700);
+  --p-status-docs-incomplete-background: var(--p-yellow-50);
+  --p-status-docs-incomplete-border: var(--p-yellow-200);
+  --p-status-docs-incomplete-color: var(--p-yellow-800);
+  --p-status-passed-check-background: var(--p-teal-50);
+  --p-status-passed-check-border: var(--p-teal-200);
+  --p-status-passed-check-color: var(--p-teal-700);
+  --p-status-board-background: var(--p-teal-50);
+  --p-status-board-border: var(--p-teal-200);
+  --p-status-board-color: var(--p-teal-700);
+
+  // =====================================================================
+  // ด้านล่างนี้เป็น token ฝั่งโค้ด ไม่มีใน Figma Variables (Figma ใช้ค่าตรงหรือ Effect Style)
+  // =====================================================================
+
+  --p-badge-on-image: rgba(255, 255, 255, 0.92); // ป้ายที่วางทับรูป
+
+  // elevation (Figma: Effect Style Elevation/01-03)
+  --p-shadow-1: 0 1px 3px rgba(9, 42, 72, 0.08);
+  --p-shadow-2: 0 4px 12px -2px rgba(9, 42, 72, 0.1);
+  --p-shadow-3: 0 12px 28px -6px rgba(9, 42, 72, 0.14);
+
+  --p-table-row: 56px;
+  --p-sidebar-width: 264px;
+  --p-topbar-height: 64px;
 
   // Domain/Hero Banner (Figma ใช้ค่าตรง ไม่ได้ผูก variable)
   --p-hero-overlay: linear-gradient(90deg, rgba(10, 33, 82, 0.94) 0%, rgba(10, 33, 82, 0.75) 45%, rgba(10, 33, 82, 0.1) 80%, rgba(10, 33, 82, 0) 100%);
@@ -204,29 +462,24 @@
   --p-hero-control-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   --p-hero-dot: var(--p-gray-50);
 
-  // ชั้นทับหลัง Drawer, Dialog, ป๊อปอัปยืนยัน (Figma: scrim ผูก color/bg/inverse โปร่ง 55%)
-  --p-overlay-mask: color-mix(in srgb, var(--p-bg-inverse) 55%, transparent);
-
   // Feedback/Loading: ตัวโหลดตอนเปลี่ยนเมนู ngx-ui-loader ผ่าน p-route-progress (ดู loader-providers.ts) ผูกกับ semantic ของระบบ
-  --p-loading-overlay: color-mix(in srgb, var(--p-bg-inverse) 80%, transparent); // ชั้นทับตอนเปลี่ยนเมนู พื้นเข้มของระบบ (navy/900) โปร่ง 80%
+  --p-loading-overlay: color-mix(in srgb, var(--p-bg-inverse) 80%, transparent); // ชั้นทับตอนเปลี่ยนเมนู พื้นเข้มของระบบ โปร่ง 80%
   --p-loading-spinner: var(--p-action-primary); // แท่งเด้งกลางจอและแถบบน
   --p-loading-text: var(--p-text-inverse); // ข้อความบนชั้นทับ
 
-  // หน้าเข้าสู่ระบบและลงทะเบียน (Figma: F-01 ฯลฯ ใช้ค่าตรง ไม่ได้ผูก variable)
-  --p-auth-bg: linear-gradient(157deg, var(--p-blue-800) 14%, var(--p-blue-600) 57%, var(--p-blue-500) 86%);
+  // หน้าเข้าสู่ระบบและลงทะเบียน (Figma ใช้ไล่สีค่าตรง ไม่ได้ผูก variable) ไล่จาก cyan เข้ม ไป ฟ้า CI
+  --p-auth-bg: linear-gradient(157deg, var(--p-cyan-800) 14%, var(--p-cyan-600) 57%, var(--p-cyan-500) 86%);
   --p-auth-image-opacity: 0.45;
   --p-auth-overlay: rgba(0, 0, 0, 0.16);
   --p-auth-card-shadow: 0 24px 48px -8px rgba(0, 0, 0, 0.25);
 
   // Domain/Table Header Cell, Domain/Table Cell, Domain/Data Table
-  --p-table-header-bg: var(--p-gray-100); // Figma: component/table/header/bg
   --p-table-header-height: 44px;
   --p-table-row-2line: 64px; // เซลล์ 2 บรรทัด (Type=text-2line)
   --p-table-cell-padding-x: var(--p-space-md);
   --p-table-check-width: 56px;
   --p-table-actions-padding: 0 12px 0 8px; // ให้ปุ่ม 3 ปุ่มของ p-row-actions พอดีคอลัมน์ 112px ตามหน้ารายการข้อเสนอ
-  --p-table-row-hover-bg: var(--p-gray-50); // Figma ไม่ได้กำหนด ใช้ในโค้ดให้รู้ว่าชี้แถวไหนอยู่
-  --p-table-row-selected-bg: var(--p-info-bg); // Figma: แถวที่เลือก color/blue/50
+  --p-table-row-selected-bg: var(--p-surface-selected); // แถวที่เลือก
 
   // ---------- primitives: typography (Figma: primitives/font/*) ----------
   --p-font-family-ibm-plex-sans-thai: 'IBM Plex Sans Thai';

@@ -60,7 +60,7 @@ import { EmptyState, ExportButton, KpiCard } from '../../../shared/ui';
     :host { display: flex; flex-direction: column; gap: 24px; }
     .page-header h1 { font-size: var(--p-typography-h2-size); line-height: 32px; }
     .page-header p { margin: 4px 0 0; color: var(--p-text-secondary); }
-    .card { background: var(--p-surface-raised); border: 1px solid var(--p-border-default); border-radius: var(--p-radius-card); }
+    .card { background: var(--p-surface-raised); border: 1px solid var(--p-border-subtle); border-radius: var(--p-radius-card); }
   `,
 })
 export class ProposalListEmptyPage {}

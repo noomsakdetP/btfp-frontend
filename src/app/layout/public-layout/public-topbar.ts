@@ -69,12 +69,12 @@ import { UiIcon } from '../../shared/ui/icon/icon';
   styles: `
     .topbar {
       background: var(--p-surface-raised);
-      border-bottom: 1px solid var(--p-border-default);
+      border-bottom: 1px solid var(--p-border-subtle);
     }
     .logo-divider {
       width: 1px;
       height: 28px;
-      background: var(--p-border-default);
+      background: var(--p-border-subtle);
     }
     .logo-divider--lg {
       height: 32px;
@@ -120,12 +120,12 @@ import { UiIcon } from '../../shared/ui/icon/icon';
     }
     .mobile-nav {
       background: var(--p-surface-raised);
-      border-bottom: 1px solid var(--p-border-default);
+      border-bottom: 1px solid var(--p-border-subtle);
       box-shadow: var(--p-shadow-2);
     }
     .mobile-nav a {
       padding: 12px 4px;
-      border-bottom: 1px solid var(--p-border-default);
+      border-bottom: 1px solid var(--p-border-subtle);
       color: var(--p-text-primary);
       text-decoration: none;
     }

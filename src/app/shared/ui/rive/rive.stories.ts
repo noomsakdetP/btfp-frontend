@@ -15,7 +15,7 @@ const meta: Meta<RiveView> = {
   },
   render: (args) => ({
     props: args,
-    template: `<div style="width: 390px; height: 450px; background: var(--p-blue-50)"><p-rive [src]="src" [fallback]="fallback" [stateMachine]="stateMachine" [fit]="fit" [alt]="alt" /></div>`,
+    template: `<div style="width: 390px; height: 450px; background: var(--p-cyan-50)"><p-rive [src]="src" [fallback]="fallback" [stateMachine]="stateMachine" [fit]="fit" [alt]="alt" /></div>`,
   }),
   argTypes: { fit: { control: 'inline-radio', options: ['contain', 'cover'] } },
 };

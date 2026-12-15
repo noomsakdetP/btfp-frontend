@@ -12,7 +12,7 @@
   gap: 12px;
   height: var(--p-topbar-height);
   background: var(--p-surface-raised);
-  border-bottom: 1px solid var(--p-border-default);
+  border-bottom: 1px solid var(--p-border-subtle);
 }
 
 .topbar__brand {
@@ -31,13 +31,13 @@
 .topbar__logo-divider {
   width: 1px;
   height: 28px;
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 }
 
 .topbar__divider {
   width: 1px;
   height: 32px;
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 
   &--short {
     height: 24px;
@@ -120,7 +120,7 @@
   font-size: var(--p-typography-caption-size);
   background: var(--p-gray-100);
   color: var(--p-text-secondary);
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
 }
 
 .topbar__bell {

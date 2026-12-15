@@ -38,7 +38,7 @@ import { UiIcon } from '../icon/icon';
       min-width: 0;
       padding: 24px;
       background: var(--p-surface-raised);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;

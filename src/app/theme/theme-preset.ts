@@ -19,27 +19,27 @@ export const ThemePreset = definePreset(Aura, {
     },
   },
   semantic: {
-    // Figma: color/blue/*
+    // Figma: color/blue/* (น้ำเงินปุ่มและลิงก์ ชุด CI ธ.ค. 2569) ปุ่มหลักใช้ 700 = #0066B3
     primary: {
-      50: '#eaf8ff',
-      100: '#d0efff',
-      200: '#a8e1fa',
-      300: '#73cff2',
-      400: '#38b7e7',
-      500: '#0095db',
-      600: '#0077b6',
-      700: '#005e91',
-      800: '#00466e',
-      900: '#052f46',
-      950: '#031d2c',
+      50: '#f2f7fd',
+      100: '#e3eefa',
+      200: '#c9ddf3',
+      300: '#a4c5e8',
+      400: '#80acdb',
+      500: '#5b93ce',
+      600: '#2c76bd',
+      700: '#0066b3',
+      800: '#004a85',
+      900: '#003866',
+      950: '#002547',
     },
-    // Figma state=focus: เส้น focus-ring (blue/600) + วงนอก 3px สี blue/200
+    // Figma state=focus: เส้น focus-ring (action/primary) + วงนอก 3px สี focus-ring-halo (navy/200)
     focusRing: {
       width: '2px',
       style: 'solid',
-      color: '{primary.600}',
+      color: '{primary.700}',
       offset: '0',
-      shadow: '0 0 0 5px {primary.200}',
+      shadow: '0 0 0 5px var(--p-focus-ring-halo)',
     },
     // Figma Forms/*: สูง 40px ขอบซ้ายขวา 16px ตัวอักษร 16px มุม 4px
     formField: {
@@ -47,8 +47,8 @@ export const ThemePreset = definePreset(Aura, {
       paddingY: '0.375rem', // 6px + line-height 25.6px + เส้นขอบ 2px = 40px
       borderRadius: '4px', // radius/input
       fontSize: '1rem',
-      // เส้นขอบตอนโฟกัสหนา 1.5px ตาม Figma: เส้น 1px + เงาด้านใน 0.5px สีเดียวกัน แล้ววงนอก 3px blue/200
-      focusRing: { width: '0', style: 'none', color: 'transparent', offset: '0', shadow: 'inset 0 0 0 0.5px {primary.600}, 0 0 0 3px {primary.200}' },
+      // เส้นขอบตอนโฟกัสหนา 1.5px ตาม Figma: เส้น 1px + เงาด้านใน 0.5px สีเดียวกัน แล้ววงนอก 3px focus-ring-halo
+      focusRing: { width: '0', style: 'none', color: 'transparent', offset: '0', shadow: 'inset 0 0 0 0.5px {primary.700}, 0 0 0 3px var(--p-focus-ring-halo)' },
       sm: { fontSize: '0.875rem', paddingX: '0.75rem', paddingY: '0.25rem' },
       lg: { fontSize: '1rem', paddingX: '1rem', paddingY: '0.6875rem' },
     },
@@ -73,12 +73,12 @@ export const ThemePreset = definePreset(Aura, {
           900: '#0f172a',
           950: '#020617',
         },
-        // ปุ่มหลักของเราใช้ blue/600 ไม่ใช่ 500 แบบค่าเริ่มต้นของ Aura
+        // Figma: button/primary/bg default = action/primary (blue/700), hover = blue/800, pressed = navy/900
         primary: {
-          color: '{primary.600}',
+          color: '{primary.700}',
           contrastColor: '#ffffff',
-          hoverColor: '{primary.700}',
-          activeColor: '{primary.800}',
+          hoverColor: '{primary.800}',
+          activeColor: 'var(--p-button-primary-bg-pressed)',
         },
         highlight: {
           background: '{primary.50}',
@@ -92,12 +92,13 @@ export const ThemePreset = definePreset(Aura, {
           mutedColor: '{surface.600}',
           hoverMutedColor: '{surface.700}',
         },
+        // Figma: input/border/* และ text/placeholder (ขอบปกติ 4.76:1 กับพื้นขาว)
         formField: {
-          borderColor: '{surface.200}',
-          hoverBorderColor: '{surface.400}',
-          focusBorderColor: '{primary.600}',
-          invalidBorderColor: '#be123c',
-          placeholderColor: '{surface.600}', // text/secondary
+          borderColor: 'var(--p-input-border)',
+          hoverBorderColor: 'var(--p-input-border-hover)',
+          focusBorderColor: 'var(--p-input-border-focus)',
+          invalidBorderColor: 'var(--p-input-border-error)',
+          placeholderColor: 'var(--p-text-placeholder)', // text/placeholder
           disabledBackground: '{surface.50}', // input/bg/disabled
           disabledColor: '{surface.400}', // text/disabled
           color: '{surface.800}',
@@ -132,7 +133,7 @@ export const ThemePreset = definePreset(Aura, {
               color: '#9f1239',
               hoverColor: '#9f1239',
               activeColor: '#881337',
-              focusRing: { color: '{primary.600}', shadow: '0 0 0 5px {primary.200}' },
+              focusRing: { color: '{primary.700}', shadow: '0 0 0 5px var(--p-focus-ring-halo)' },
             },
           },
           // Type=secondary พื้นขาว เส้น border/strong ข้อความ action/secondary
@@ -141,7 +142,7 @@ export const ThemePreset = definePreset(Aura, {
               hoverBackground: '{surface.50}',
               activeBackground: '{surface.100}',
               borderColor: '{surface.400}',
-              color: '#0a4263',
+              color: 'var(--p-action-secondary)',
             },
           },
           // Type=tertiary / IconButton ghost: ข้อความ action/link พื้นตอนชี้ button/ghost/bg/hover
@@ -203,7 +204,7 @@ export const ThemePreset = definePreset(Aura, {
       content: {
         padding: '0.625rem 1rem',
         borderRadius: '8px',
-        checkedBackground: '{primary.600}',
+        checkedBackground: '{primary.700}',
         checkedShadow: '0 1px 3px rgba(15, 23, 41, 0.12)',
       },
     },
@@ -226,40 +227,41 @@ export const ThemePreset = definePreset(Aura, {
         padding: '0.5rem 1rem 0.625rem 1rem',
         fontWeight: '400',
         fontSize: '1rem',
-        activeColor: '{primary.600}',
+        activeColor: '{primary.700}',
         hoverColor: '{surface.800}',
         color: '{surface.600}',
       },
-      activeBar: { height: '3px', background: '{primary.600}' },
+      activeBar: { height: '3px', background: '{primary.700}' },
     },
-    // Figma: DataDisplay/Tag มุม 4px สูง 32px ตัวอักษร Regular 14 (เส้นขอบอยู่ใน styles.scss เพราะ p-tag ไม่มี token เส้นขอบ)
+    // Figma: DataDisplay/Tag มุม 8px (radius/tag) สูง 32px ตัวอักษร Regular 14 (เส้นขอบอยู่ใน styles.scss เพราะ p-tag ไม่มี token เส้นขอบ)
     tag: {
-      root: { fontSize: '0.875rem', fontWeight: '400', padding: '0.25rem 0.5rem', gap: '0.25rem', borderRadius: '4px', roundedBorderRadius: '9999px' },
+      root: { fontSize: '0.875rem', fontWeight: '400', padding: '0.25rem 0.5rem', gap: '0.25rem', borderRadius: '8px', roundedBorderRadius: '9999px' },
       icon: { size: '1rem' },
       colorScheme: {
         light: {
-          info: { background: '#eaf8ff', color: '#005e91' },
-          success: { background: '#f0fdf4', color: '#166534' },
-          warn: { background: '#fefce8', color: '#713f12' },
-          danger: { background: '#fff1f2', color: '#9f1239' },
-          secondary: { background: '{surface.50}', color: '{surface.600}' }, // Tone=neutral
+          // Figma: component/tag/<tone>/soft/*
+          info: { background: 'var(--p-tag-info-soft-background)', color: 'var(--p-tag-info-soft-color)' },
+          success: { background: 'var(--p-tag-success-soft-background)', color: 'var(--p-tag-success-soft-color)' },
+          warn: { background: 'var(--p-tag-warn-soft-background)', color: 'var(--p-tag-warn-soft-color)' },
+          danger: { background: 'var(--p-tag-danger-soft-background)', color: 'var(--p-tag-danger-soft-color)' },
+          secondary: { background: 'var(--p-tag-secondary-soft-background)', color: 'var(--p-tag-secondary-soft-color)' },
         },
       },
     },
     // Figma: ตัวกรองที่ใช้อยู่ = DataDisplay/Tag Tone=info + ปุ่มกากบาท 14px (ใส่ template #removeicon เป็น p-ui-icon x)
     chip: {
-      root: { borderRadius: '4px', paddingX: '0.5rem', paddingY: '0.25rem', gap: '0.25rem' },
+      root: { borderRadius: '8px', paddingX: '0.5rem', paddingY: '0.25rem', gap: '0.25rem' }, // radius/tag
       removeIcon: { size: '0.875rem' },
       colorScheme: {
         light: {
-          root: { background: '{primary.50}', color: '{primary.700}' },
-          removeIcon: { color: '{primary.700}' },
+          root: { background: 'var(--p-tag-info-soft-background)', color: 'var(--p-tag-info-soft-color)' },
+          removeIcon: { color: 'var(--p-tag-info-soft-color)' },
         },
       },
     },
     // Figma: Feedback/Tooltip พื้น bg/inverse ตัวอักษร 12px มุม 4px
     tooltip: {
-      root: { background: '#092a48', color: '#ffffff', padding: '0.25rem 0.5rem', fontSize: '0.75rem', borderRadius: '4px', maxWidth: '20rem' },
+      root: { background: 'var(--p-bg-inverse)', color: 'var(--p-text-inverse)', padding: '0.25rem 0.5rem', fontSize: '0.75rem', borderRadius: '4px', maxWidth: '20rem' },
     },
     // Figma: Navigation/PaginationItem 32px มุม 8px หน้าปัจจุบันพื้น primary
     paginator: {
@@ -270,7 +272,7 @@ export const ThemePreset = definePreset(Aura, {
         color: '{surface.800}',
         hoverColor: '{surface.800}',
         hoverBackground: '{surface.100}',
-        selectedBackground: '{primary.600}',
+        selectedBackground: '{primary.700}',
         selectedColor: '#ffffff',
         fontSize: '0.875rem',
       },
@@ -286,20 +288,20 @@ export const ThemePreset = definePreset(Aura, {
     },
     // Figma: DataDisplay/Avatar พื้น bg/subtle ตัวอักษร text/heading  S 32 = ค่าเริ่มต้น, M 40 = size="large", L 48 = size="xlarge"
     avatar: {
-      root: { width: '2rem', height: '2rem', fontSize: '0.75rem', background: '{surface.50}', color: '#092a48' },
+      root: { width: '2rem', height: '2rem', fontSize: '0.75rem', background: '{surface.50}', color: 'var(--p-text-heading)' },
       lg: { width: '2.5rem', height: '2.5rem', fontSize: '0.875rem' },
       xl: { width: '3rem', height: '3rem', fontSize: '1rem' },
     },
     // Figma: Feedback/Progress Bar พื้น primary.100 แถบ primary.600 สูง 8px มุมมน
     progressbar: {
       root: { background: '{primary.100}', borderRadius: '9999px', height: '0.5rem' },
-      value: { background: '{primary.600}' },
+      value: { background: '{primary.700}' },
       label: { color: '#ffffff', fontSize: '0.75rem', fontWeight: '500' },
     },
     // Figma: Feedback/Loading Spinner ใช้สีน้ำเงินของระบบแทนสีรุ้งของ Aura
     progressspinner: {
       root: {
-        colorOne: '{primary.600}',
+        colorOne: '{primary.700}',
         colorTwo: '{primary.500}',
         colorThree: '{primary.700}',
         colorFour: '{primary.400}',

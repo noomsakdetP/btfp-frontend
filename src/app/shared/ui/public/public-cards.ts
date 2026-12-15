@@ -34,7 +34,7 @@ import { UiIcon } from '../icon/icon';
       font-size: var(--p-typography-h1-size);
       font-weight: var(--p-typography-h1-weight);
       line-height: 1.2;
-      color: var(--p-blue-200);
+      color: var(--p-cyan-200);
     }
     .icon {
       display: grid;
@@ -52,7 +52,7 @@ import { UiIcon } from '../icon/icon';
     .desc {
       margin: 0;
       font-size: var(--p-typography-body-s-size);
-      color: var(--p-text-on-dark);
+      color: var(--p-text-inverse-secondary);
     }
   `,
 })
@@ -87,7 +87,7 @@ export class ProcessStep {
       flex-direction: column;
       overflow: hidden;
       background: var(--p-surface-raised);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
     }
     .cover {
@@ -143,7 +143,7 @@ export class ProcessStep {
       gap: 8px;
       margin: auto 0 0;
       padding-top: 16px;
-      border-top: 1px solid var(--p-border-default);
+      border-top: 1px solid var(--p-border-subtle);
       font-size: var(--p-typography-body-s-medium-size);
       font-weight: var(--p-typography-body-s-medium-weight);
       color: var(--p-success-text);
@@ -183,7 +183,7 @@ export class ShowcaseCard {
       min-height: 230px;
       overflow: hidden;
       background: var(--p-bg-subtle);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
     }
     .cover {
@@ -268,7 +268,7 @@ export class ResultCard {
       flex-direction: column;
       overflow: hidden;
       background: var(--p-surface-raised);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
     }
     .cover {

@@ -1,7 +1,7 @@
 # DESIGN.md
 
 แนวทางการออกแบบของระบบบริหารจัดการทุน กทปส. สำหรับทีม dev และ Claude Code
-แหล่งความจริงคือ Figma ไฟล์ `pGyEKPXYJ054QjRLVHu2FD` หน้า Design System (`0:1`) ไฟล์นี้สรุปจาก Figma ณ 3 พ.ย. 2569
+แหล่งความจริงคือ Figma Library **BTFP Design System** (`JYQ4JeosgcrRkzb3RYKU8q`) แยกจากไฟล์งาน `pGyEKPXYJ054QjRLVHu2FD` สีชุด CI ของลูกค้า สรุป ณ 15 ธ.ค. 2569
 
 - กฎการเขียนโค้ดและขั้นตอนขึ้นหน้า อยู่ใน `CLAUDE.md`
 - วิธีรันและส่งต่องาน อยู่ใน `README.md`
@@ -11,7 +11,7 @@
 
 ## 1. หลักการ
 
-1. **ราชการ อ่านง่าย น่าเชื่อถือ** สีน้ำเงินกรมท่าเป็นหลัก พื้นสว่าง ไม่มีโหมดมืด
+1. **ราชการ อ่านง่าย น่าเชื่อถือ** สี CI ของลูกค้า: ฟ้า #00A0E9 นำเรื่องอารมณ์ น้ำเงิน #0066B3 สำหรับปุ่มและลิงก์ น้ำเงินเข้ม #003366 สำหรับพื้นแบรนด์ พื้นสว่าง (ค่าโหมดมืดมีใน Figma แต่โค้ดยังไม่ทำ)
 2. **ข้อมูลมาก่อนการตกแต่ง** ตารางแน่น อ่านเร็ว ใช้สีเฉพาะที่สื่อความหมาย (สถานะ การกระทำ)
 3. **ใช้ PrimeNG ก่อน** ปรับหน้าตาผ่าน token ไม่สร้าง component ใหม่ถ้า PrimeNG มีอยู่แล้ว
 4. **ทุกอย่างกดได้ต้องไปที่ใดที่หนึ่ง** ไม่มีปุ่มหรือลิงก์ตาย
@@ -26,9 +26,11 @@
 
 token ใช้ prefix `--p-*` เหมือนตัวแปรของ PrimeNG ชุดสีพื้นฐานของเราจึงทับชุดสีของ PrimeNG ด้วย (ตั้งใจ) component ของ PrimeNG จะใช้สีของเราทั้งหมด เพิ่ม token ใหม่แล้วรัน `npm run check:tokens` เพื่อตรวจว่าไม่ได้ไปทับตัวแปรอื่นของ PrimeNG โดยไม่ตั้งใจ
 
-ดูค่าทั้งหมดใน Storybook หมวด **Foundations** (สี ตัวอักษร ระยะ มุมโค้ง เงา ไอคอน) ค่าใน `_tokens.scss` ตรงกับ Figma Variables ครบทุกตัว (primitives 102 ตัว semantic 63 ตัว component 26 ตัว)
+ดูค่าทั้งหมดใน Storybook หมวด **Foundations** (สี ตัวอักษร ระยะ มุมโค้ง เงา ไอคอน) ค่าใน `_tokens.scss` ตรงกับ Figma Variables โหมด Light ชื่อตัวแปรตรงกับ code syntax ใน Figma (กด Variable ใน Dev Mode จะเห็น `var(--p-...)` เดียวกัน)
 
-**Primitive** (Figma collection `primitives`): blue, navy, teal, cool-gray, red, orange, green, yellow ระดับ 50 ถึง 900 ในโค้ดชื่อ `--p-<สี>-<ระดับ>` (cool-gray ใช้ชื่อ `gray`)
+**Primitive** (Figma collection `primitives`): cyan (ฟ้า CI), blue (น้ำเงินปุ่ม), navy, teal, cool-gray, neutral (เทาเรียบ 50/100/200), red, orange, green, yellow, amber, purple, pink, teal-cyan ในโค้ดชื่อ `--p-<สี>-<ระดับ>` (cool-gray ใช้ชื่อ `gray`) ชุดที่ชื่อตรงกับ PrimeNG ตั้งใจทับ (ดู `ALLOWED` ใน `scripts/check-tokens.mjs`)
+
+primitive ถูกซ่อนจากตัวเลือกสีใน Figma ให้ใช้ semantic เสมอ ในโค้ดก็เช่นกัน ใช้ primitive ตรง ๆ เฉพาะเมื่อไม่มี semantic ที่ตรงความหมาย
 
 **Semantic** ที่ใช้บ่อย
 
@@ -36,16 +38,26 @@ token ใช้ prefix `--p-*` เหมือนตัวแปรของ Pri
 | --- | --- | --- | --- |
 | พื้นหลังหน้า | color/bg/subtle | cool-gray/50 #f8fafc | `--p-bg-subtle` |
 | พื้นการ์ด | color/surface/raised | white | `--p-surface-raised` |
+| พื้นฟ้าอ่อน CI | color/surface/tint | cyan/50 #eff8ff | `--p-surface-tint` |
+| พื้นแบรนด์ | color/bg/brand | brand/navy #003366 | `--p-bg-brand` |
 | ข้อความหลัก | color/text/primary | cool-gray/800 #1e293b | `--p-text-primary` |
 | ข้อความรอง | color/text/secondary | cool-gray/600 #475569 | `--p-text-secondary` |
-| หัวข้อ | color/text/heading | navy/900 #092a48 | `--p-text-heading` |
-| ปุ่มหลัก | color/action/primary | blue/600 #0077b6 | `--p-action-primary` |
-| ลิงก์ | color/action/link | blue/700 #005e91 | `--p-action-link` |
-| เส้นขอบ | color/border/default | cool-gray/200 #e2e8f0 | `--p-border-default` |
-| เมนูซ้าย | nav/sidebar/bg | navy/900 #092a48 | `--p-sidebar-bg` |
-| หัวตาราง | table/header/bg | cool-gray/100 #f1f5f9 | `--p-table-header-bg` |
+| ข้อความตัวอย่างในช่องกรอก | color/text/placeholder | cool-gray/500 #64748b | `--p-text-placeholder` |
+| หัวข้อ | color/text/heading | navy/900 #003366 | `--p-text-heading` |
+| ข้อความบนพื้นแบรนด์ | color/text/on-brand, on-brand-secondary | white, cyan/200 | `--p-text-on-brand`, `--p-text-on-brand-secondary` |
+| ปุ่มหลัก | color/action/primary | blue/700 #0066b3 | `--p-action-primary` |
+| ลิงก์ | color/action/link | blue/700 #0066b3 | `--p-action-link` |
+| เส้นโฟกัส | color/focus-ring + focus-ring-halo | blue/700 + navy/200 | `--p-focus-ring`, `--p-focus-ring-halo` |
+| เส้นการ์ด เส้นแบ่ง ตาราง | color/border/subtle | neutral/200 #e6e6e6 | `--p-border-subtle` |
+| ขอบช่องกรอก | color/border/input | cool-gray/500 #64748b (4.76:1) | `--p-border-input` |
+| เส้นองค์ประกอบที่ต้องเห็นชัด (Segmented Control) | color/border/default | cool-gray/300 #cbd5e1 | `--p-border-default` |
+| สีแต้ม (จุด แถบ ไอคอนใหญ่ ไม่ใช้กับข้อความ) | color/accent/blue, decor/* | cyan/500 #00a0e9 | `--p-accent-blue`, `--p-decor-*` |
+| เมนูซ้าย | nav/sidebar/bg | navy/900 #003366 | `--p-sidebar-bg` |
+| หัวตาราง | table/header/bg | surface/tint (cyan/50) | `--p-table-header-bg` |
 
-**Feedback** (พื้น / ตัวอักษร / เส้นขอบ): success = green 50/700/200, warning = yellow 50/800/200, danger = red 50/700/200, info = blue 50/700/200
+**Feedback** (พื้น / ตัวอักษร / เส้นขอบ): success = green 50/700/200, warning = yellow 50/800/200, danger = red 50/700/200, info = cyan 50/700/200
+
+**Component** ที่มีใน Figma และโค้ดแล้ว: button, input, card, nav, table, tag (`--p-tag-<tone>-<soft|solid>-*`), toast (`--p-toast-<tone>-bg/-text`), ป้ายสถานะ (`--p-status-<status>-background/-border/-color`)
 
 ### 2.2 ตัวอักษร
 
@@ -151,11 +163,11 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Forms/Radio | `p-radiobutton` | PrimeNG | 24px |
 | Forms/Toggle | `p-toggleswitch` | PrimeNG | 44x24 ตอนปิดพื้นขาวปุ่มเทา |
 | Forms/Segmented Control | `p-selectbutton` | PrimeNG | ปรับแล้ว (preset + `styles.scss`) |
-| DataDisplay/Tag | `p-tag` / `p-chip` | PrimeNG | Tone neutral = `severity="secondary"` มุม 4 สูง 32 มีเส้นขอบ ตัวกรองที่ใช้อยู่ใช้ `p-chip removable` + `<ng-template #removeicon><p-ui-icon name="x" size="14" /></ng-template>` |
+| DataDisplay/Tag | `p-tag` / `p-chip` | PrimeNG | Tone secondary = `severity="secondary"` มุม 8 (`radius/tag`) มีเส้นขอบ สี soft มาจาก `--p-tag-*` Tone purple/pink/cyan/orange ยังไม่มี severity ใน PrimeNG ตัวกรองที่ใช้อยู่ใช้ `p-chip removable` + `<ng-template #removeicon><p-ui-icon name="x" size="14" /></ng-template>` |
 | DataDisplay/Avatar | `p-avatar` | PrimeNG | S 32 = ค่าเริ่มต้น, M 40 = `size="large"`, L 48 = `size="xlarge"` |
-| Feedback/Tooltip | `pTooltip` | PrimeNG | พื้น navy/900 ตัวอักษร 12 |
+| Feedback/Tooltip | `pTooltip` | PrimeNG | พื้น bg/inverse (navy/900) ตัวอักษร 12 |
 | Navigation/Breadcrumb | HTML ในหน้า | ทำแล้ว | `p-breadcrumb` ต้องใช้ข้อมูลแบบ binding จึงไม่ใช้ในหน้าหุ่นจำลอง |
-| Navigation/Tabs | `p-tabs` | PrimeNG | ตัวอักษร 16 แท็บที่เลือก Medium blue/600 เส้นใต้ 3px |
+| Navigation/Tabs | `p-tabs` | PrimeNG | ตัวอักษร 16 แท็บที่เลือก Medium action/primary (blue/700) เส้นใต้ 3px |
 | Navigation/Pagination | `p-paginator` | PrimeNG | ปุ่ม 32 มุม 8 |
 | Navigation/Sidebar, NavItem, NavSubItem | `p-sidebar` | ทำแล้ว (เจ้าหน้าที่) | ผู้บริหารและผู้ดูแลระบบยังไม่ทำ, NavSubItem ยังไม่ทำ |
 | Navigation/TopBar | `p-topbar`, `p-public-topbar` | ทำแล้ว (back-office, front-office-guest) | front-office หลังเข้าสู่ระบบและแบบมือถือยังไม่ทำ |
@@ -195,6 +207,13 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Public/CTA Banner, Footer, Cookie Consent | ในหน้าแรก, `p-public-footer`, `p-public-layout` | ทำแล้ว | |
 | Public/Objective Card, Announcement Bar, Utility Bar | | ต้องทำ | |
 | Drawer (ใน Figma วาดในหน้า B-20.2) | `p-drawer` + `DrawerDefaults` | ทำแล้ว | ตั้งค่าตามระบบ เปิดค้างด้วย attribute `open` ได้ |
+| Domain/Call Status | | ต้องทำ | จุดสถานะการเปิดรับทุน 5 ค่า: open, upcoming, closed, closing-soon, closing-today (CI ธ.ค. 2569) |
+| Domain/Deadline Badge | | ต้องทำ | กล่องวันปิดรับ สถานะเดียวกับ Call Status |
+| Domain/Grant Card List | | ต้องทำ | การ์ดประกาศทุนแนวนอนในหน้าแรก State default/hover/focus |
+| Domain/Grant Card Grid | | ต้องทำ | การ์ดประกาศทุนแบบมีภาพ 16:9 รอ stakeholder เลือกระหว่าง List กับ Grid |
+| Public/Site Header, Public/Site Footer | | ต้องทำ | หัวและท้ายเว็บสาธารณะ 3 ชั้นตามเว็บเดิม กทปส. ใช้แทน `p-public-topbar`, `p-public-footer` เมื่อย้ายหน้า |
+| Navigation/System Navbar, System Footer | | ต้องทำ | หัวและท้ายระบบหลังเข้าสู่ระบบ โลโก้ กทปส. แนวนอน (ภาพชั่วคราว รอ vector) |
+| Brand/Supergraphic, Brand/Decor Edge Lines | | ต้องทำ | ลายกราฟิก CI SG-01/02/03 และเส้นขอบซ้ายบนพื้นน้ำเงิน |
 
 ---
 
@@ -271,7 +290,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 
 - ปุ่มที่มีแต่ไอคอนต้องมี `ariaLabel`
 - ช่องกรอกทุกช่องมี `<label for>` ผูกกับ `inputId`
-- กดแป้นพิมพ์ได้ทุกปุ่ม เส้นโฟกัส 2 px สี blue/600
+- กดแป้นพิมพ์ได้ทุกปุ่ม เส้นโฟกัส 2 px สี focus-ring (blue/700) และวงนอก focus-ring-halo (navy/200)
 - สีไม่ใช่สิ่งเดียวที่บอกสถานะ ป้ายสถานะมีข้อความและไอคอนเสมอ
 
 ---

@@ -92,7 +92,7 @@ section[data-revealed] .reveal-stagger > * {
 // ---------- แถบบน ----------
 .topbar {
   background: var(--p-surface-raised);
-  border-bottom: 1px solid var(--p-border-default);
+  border-bottom: 1px solid var(--p-border-subtle);
 }
 
 .topbar__link,
@@ -211,7 +211,7 @@ section[data-revealed] .reveal-stagger > * {
 
 .topbar__mini-divider,
 .brandbar__divider {
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 }
 
 .topbar__mini-title,
@@ -315,7 +315,7 @@ section[data-revealed] .reveal-stagger > * {
 // การ์ดประกาศทุน hover ตาม Figma (Card/Grant Call: State=Hover): การ์ดไม่ยก เส้นขอบเข้มขึ้น เงาเข้มขึ้น
 // รูปขยายเล็กน้อยในกรอบ และปุ่มวงกลมลูกศรเฉียงลอยขึ้นมาที่มุมขวาล่างของรูป
 .call-card {
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: 28px;
   background: var(--p-surface-raised);
   box-shadow: var(--p-shadow-1);
@@ -379,7 +379,7 @@ section[data-revealed] .reveal-stagger > * {
 
 .row-dot {
   border-radius: var(--p-radius-full);
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 
   &[data-active] {
     background: var(--p-action-primary);
@@ -392,7 +392,7 @@ section[data-revealed] .reveal-stagger > * {
 }
 
 .call-card__dash {
-  border-top: 2px dashed var(--p-blue-200);
+  border-top: 2px dashed var(--p-cyan-200);
 }
 
 .call-card__title {
@@ -432,7 +432,7 @@ section[data-revealed] .reveal-stagger > * {
 
 // ---------- ประเภททุน ----------
 .types {
-  background: var(--p-blue-50); // Figma ผูก color/blue/50 ตรง ยังไม่มี semantic (รอ token กลุ่ม 2)
+  background: var(--p-cyan-50); // Figma ผูก color/blue/50 ตรง ยังไม่มี semantic (รอ token กลุ่ม 2)
 }
 
 .type-card {
@@ -444,7 +444,7 @@ section[data-revealed] .reveal-stagger > * {
 
 .type-card--1 {
   border-radius: 40px 12px 12px 12px;
-  background: var(--p-blue-300);
+  background: var(--p-cyan-300);
   transform: rotate(-2deg);
 }
 
@@ -483,7 +483,7 @@ section[data-revealed] .reveal-stagger > * {
 // ---------- ข้อมูลกองทุน ----------
 .stats {
   border-radius: 40px;
-  background: var(--p-blue-50);
+  background: var(--p-cyan-50);
   box-shadow: var(--p-shadow-2);
 }
 
@@ -664,7 +664,7 @@ section[data-revealed] .reveal-stagger > * {
 }
 
 .spot__sep {
-  background: var(--p-border-default);
+  background: var(--p-border-subtle);
 }
 
 .spot__btn {
@@ -747,7 +747,7 @@ section[data-revealed] .reveal-stagger > * {
 
 .faq p-accordion-panel {
   overflow: hidden;
-  border: 1px solid var(--p-border-default);
+  border: 1px solid var(--p-border-subtle);
   border-radius: var(--p-radius-card);
 }
 

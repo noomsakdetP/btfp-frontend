@@ -46,7 +46,7 @@ import { PublicTopbar } from './public-topbar';
   styles: `
     .cookie {
       background: var(--p-surface-raised);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
       box-shadow: var(--p-shadow-3);
     }

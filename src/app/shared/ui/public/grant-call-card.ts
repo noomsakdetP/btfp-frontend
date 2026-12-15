@@ -45,7 +45,7 @@ export type GrantCallState = 'open' | 'closing-soon' | 'closed';
       gap: 12px;
       padding: 20px;
       background: var(--p-surface-raised);
-      border: 1px solid var(--p-border-default);
+      border: 1px solid var(--p-border-subtle);
       border-radius: var(--p-radius-card);
     }
     .cover {
@@ -83,7 +83,7 @@ export type GrantCallState = 'open' | 'closing-soon' | 'closed';
     .chip--info { background: var(--p-info-bg); border-color: var(--p-info-border); color: var(--p-info-text); }
     .chip--open { background: var(--p-success-bg); border-color: var(--p-success-border); color: var(--p-success-text); }
     .chip--closing-soon { background: var(--p-warning-bg); border-color: var(--p-warning-border); color: var(--p-warning-text); }
-    .chip--closed { background: var(--p-gray-50); border-color: var(--p-border-default); color: var(--p-text-secondary); }
+    .chip--closed { background: var(--p-gray-50); border-color: var(--p-border-subtle); color: var(--p-text-secondary); }
     .title {
       font-size: var(--p-typography-body-l-size);
       line-height: 1.35;

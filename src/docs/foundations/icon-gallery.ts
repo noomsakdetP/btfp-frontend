@@ -79,18 +79,18 @@ import { PRIMEICONS_NAMES } from './primeicons-names';
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 16px; font-family: var(--p-font-body); color: var(--p-text-primary); }
-    details { border: 1px solid var(--p-border-default); border-radius: var(--p-radius-card); background: var(--p-surface-raised); }
+    details { border: 1px solid var(--p-border-subtle); border-radius: var(--p-radius-card); background: var(--p-surface-raised); }
     summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; padding: 16px 20px; cursor: pointer; list-style: none; }
     summary::-webkit-details-marker { display: none; }
     summary::before { content: '›'; display: inline-block; width: 12px; font-size: 20px; line-height: 1; color: var(--p-text-secondary); transition: transform 0.15s; }
     details[open] > summary::before { transform: rotate(90deg); }
-    details[open] > summary { border-bottom: 1px solid var(--p-border-default); }
+    details[open] > summary { border-bottom: 1px solid var(--p-border-subtle); }
     .title { font-family: var(--p-font-heading); font-size: 18px; font-weight: 600; color: var(--p-text-heading); }
     .count { font-size: 14px; color: var(--p-action-link); font-weight: 500; }
     .hint { font-size: 14px; color: var(--p-text-secondary); }
     .empty { margin: 16px 20px 0; font-size: 14px; color: var(--p-text-secondary); line-height: 1.6; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; padding: 16px 20px 20px; }
-    .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border: 1px solid var(--p-border-default); border-radius: var(--p-radius-inner); background: var(--p-surface-raised); color: var(--p-icon-default); cursor: pointer; font: inherit; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border: 1px solid var(--p-border-subtle); border-radius: var(--p-radius-inner); background: var(--p-surface-raised); color: var(--p-icon-default); cursor: pointer; font: inherit; }
     .cell:hover { border-color: var(--p-action-primary); color: var(--p-action-primary); }
     .cell:focus-visible { outline: 2px solid var(--p-focus-ring); outline-offset: 2px; }
     .cell.copied { border-color: var(--p-success-border); background: var(--p-success-bg); }

@@ -67,7 +67,7 @@ import { UiIcon } from '../../shared/ui/icon/icon';
   styles: `
     .footer {
       background: var(--p-navy-900);
-      color: var(--p-text-on-dark);
+      color: var(--p-text-inverse-secondary);
       font-size: var(--p-typography-body-s-size);
     }
     .brand {
@@ -92,7 +92,7 @@ import { UiIcon } from '../../shared/ui/icon/icon';
       color: var(--p-text-inverse);
     }
     a {
-      color: var(--p-text-on-dark);
+      color: var(--p-text-inverse-secondary);
       text-decoration: none;
     }
     a:hover {
