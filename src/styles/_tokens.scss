@@ -446,10 +446,10 @@
 
   --p-badge-on-image: rgba(255, 255, 255, 0.92); // ป้ายที่วางทับรูป
 
-  // elevation (Figma: Effect Style Elevation/01-03)
-  --p-shadow-1: 0 1px 3px rgba(9, 42, 72, 0.08);
-  --p-shadow-2: 0 4px 12px -2px rgba(9, 42, 72, 0.1);
-  --p-shadow-3: 0 12px 28px -6px rgba(9, 42, 72, 0.14);
+  // elevation (Figma: Effect Style Elevation/01-03 สี navy/900 #003366 โปร่งตามระดับ)
+  --p-shadow-1: 0 1px 3px rgba(0, 51, 102, 0.08);
+  --p-shadow-2: 0 4px 12px -2px rgba(0, 51, 102, 0.1);
+  --p-shadow-3: 0 12px 28px -6px rgba(0, 51, 102, 0.14);
 
   --p-table-row: 56px;
   --p-sidebar-width: 264px;
