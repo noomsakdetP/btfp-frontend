@@ -1,0 +1,51 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// =====================================================================
+// 1. พื้นฐาน
+// =====================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// ไอคอน svg ของ PrimeNG ตั้งไว้ 14px ปรับเป็น 16 ตาม Figma
+// 1. ลูกศรลงและลูกศรขึ้น (chevron-down, chevron-up) ทุกที่
+// 2. ไอคอนในช่องกรอก (ลูกศร ปฏิทิน วงหมุนตอนโหลด) และปุ่มเลื่อนเดือนในปฏิทิน ยกเว้นปุ่มลบในชิป (14 ตาม Figma)
+svg[data-p-icon='chevron-down'],
+svg[data-p-icon='chevron-up'],
+:is(.p-select, .p-multiselect, .p-autocomplete, .p-datepicker, .p-inputnumber) svg.p-icon:not(:is(.p-chip, .p-autocomplete-chip, .p-multiselect-chip) *),
+.p-datepicker-header svg.p-icon {
+  width: 16px;
+  height: 16px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--p-font-body);
+  font-size: var(--p-typography-body-s-size);
+  line-height: var(--p-line-height-body);
+  color: var(--p-text-primary);
+  background: var(--p-bg-subtle);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--p-font-heading);
+  font-weight: var(--p-font-weight-semibold);
+  color: var(--p-text-heading);
+}
+
+a {
+  color: var(--p-action-link);
+}

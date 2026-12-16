@@ -34,7 +34,7 @@ export class MyPage {}
 | State=error | \`class="ng-invalid ng-dirty"\` (ฟอร์มจริงใส่ให้อัตโนมัติ) + \`.p-field__error\` |
 | Textarea | \`<textarea pTextarea rows="3">\` |
 
-**ป้ายชื่อ ข้อความช่วย ข้อความผิดพลาด** ครอบด้วย \`.p-field\` (กำหนดใน \`styles.scss\`)
+**ป้ายชื่อ ข้อความช่วย ข้อความผิดพลาด** ครอบด้วย \`.p-field\` (กำหนดใน \`src/styles/_field.scss\`)
 
 \`\`\`html
 <div class="p-field">

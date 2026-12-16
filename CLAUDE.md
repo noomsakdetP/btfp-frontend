@@ -61,8 +61,16 @@ public/
   images/landing/                    รูปของหน้าแรกสาธารณะ
 src/
   tailwind.css                       Tailwind + ลำดับ CSS layer
-  styles.scss                        สไตล์พื้นฐานและ class กลาง (.p-field, .p-simple-table, .p-text-* ฯลฯ)
-  styles/_tokens.scss                token จาก Figma เป็น CSS variable --p-*
+  styles.scss                        จุดรวมสไตล์กลาง: @use tokens แล้วโหลดไฟล์ย่อยเข้า @layer app ตามลำดับ (ห้ามสลับลำดับ)
+  styles/
+    _tokens.scss                     token จาก Figma เป็น CSS variable --p-* (อยู่นอก layer)
+    _base.scss                       box-sizing, html, body, หัวข้อ, ลิงก์, ขนาดไอคอนของ PrimeNG
+    _typography.scss                 .p-text-* ตาม Text Style ใน Figma
+    _field.scss                      .p-field, .p-required, ข้อความช่วย/ผิดพลาด, .p-input-money, .p-link-button
+    _table.scss                      .p-simple-table และเซลล์แต่ละแบบ
+    _button.scss _input.scss _checkbox.scss _tag.scss _tabs.scss _segmented.scss _avatar.scss
+                                     ปรับ PrimeNG เฉพาะสิ่งที่ preset ทำไม่ได้ (ไฟล์ละ component)
+    _mock.scss                       class ของหน้าหุ่นจำลอง: .p-mock-value, .p-native-checkbox
   app/
     app.config.ts                    ตั้งค่า PrimeNG (preset ภาษาไทย) และ loader ใช้ร่วมกับ Storybook
     app.routes.ts                    เส้นทางหน้า
@@ -76,11 +84,13 @@ src/
       staff-layout/                  p-staff-layout
       sidebar/  topbar/              เมนูซ้ายและแถบบนของเจ้าหน้าที่
       layout-parts.ts, layout.stories.ts
-    shared/ui/                       component และ directive กลาง export ทั้งหมดใน index.ts
+    shared/ui/                       component และ directive กลาง 1 โฟลเดอร์ต่อ 1 component (ไฟล์ .ts + .stories.ts)
+                                     export ทั้งหมดใน index.ts ในหน้า import จาก shared/ui เท่านั้น
       status-tag/  row-actions/  kpi-card/  empty-state/  export-button/
       icon/ (p-ui-icon)  datepicker/ (DatePickerDefaults)  drawer/ (DrawerDefaults)
       route-progress/ (p-route-progress + loaderProviders)  table/ (เอกสาร .p-simple-table)
-      public/                        section-header, grant-call-card, hero-banner, public-cards
+      hero-banner/ (p-hero-banner + p-hero-slide)  section-header/  grant-call-card/
+      process-step/  showcase-card/  result-card/  news-card/      ใช้ในหน้าแรกสาธารณะ (Storybook: Components/Public website)
     pages/                           หน้าหุ่นจำลอง (ดูตารางหน้าที่ทำแล้ว) story อยู่ใน *.stories.ts ของแต่ละหมวด
   docs/
     introduction.mdx, components-overview.mdx   หน้าแรกของ Storybook

@@ -1,0 +1,24 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// =====================================================================
+// 2. ตัวอักษร (Figma: Typography/*)
+// ชื่อ class ตรงกับ Text Style เช่น Typography/Body/S = .p-text-body-s
+// รูปแบบ font: น้ำหนัก ขนาด/ระยะบรรทัด ชนิดตัวอักษร
+// =====================================================================
+
+// หัวข้อ IBM Plex Sans Thai
+.p-text-display-xl { font: var(--p-typography-display-xl-weight) var(--p-typography-display-xl-size)/var(--p-line-height-display-xl) var(--p-font-heading); }
+.p-text-display    { font: var(--p-typography-display-weight) var(--p-typography-display-size)/var(--p-line-height-heading) var(--p-font-heading); }
+.p-text-h1         { font: var(--p-typography-h1-weight) var(--p-typography-h1-size)/var(--p-line-height-heading) var(--p-font-heading); }
+.p-text-h2         { font: var(--p-typography-h2-weight) var(--p-typography-h2-size)/var(--p-line-height-heading) var(--p-font-heading); }
+.p-text-h3         { font: var(--p-typography-h3-weight) var(--p-typography-h3-size)/var(--p-line-height-heading) var(--p-font-heading); }
+.p-text-h4         { font: var(--p-typography-h4-weight) var(--p-typography-h4-size)/var(--p-line-height-heading) var(--p-font-heading); }
+
+// เนื้อหา Sarabun
+.p-text-body-l        { font: var(--p-typography-body-l-weight) var(--p-typography-body-l-size)/var(--p-line-height-body) var(--p-font-body); }
+.p-text-body          { font: var(--p-typography-body-weight) var(--p-typography-body-size)/var(--p-line-height-body) var(--p-font-body); }
+.p-text-body-medium   { font: var(--p-typography-body-medium-weight) var(--p-typography-body-medium-size)/var(--p-line-height-body) var(--p-font-body); }
+.p-text-body-s        { font: var(--p-typography-body-s-weight) var(--p-typography-body-s-size)/var(--p-line-height-body) var(--p-font-body); }
+.p-text-body-s-medium { font: var(--p-typography-body-s-medium-weight) var(--p-typography-body-s-medium-size)/var(--p-line-height-body) var(--p-font-body); }
+.p-text-table         { font: var(--p-typography-table-weight) var(--p-typography-table-size)/var(--p-line-height-compact) var(--p-font-body); }
+.p-text-caption       { font: var(--p-typography-caption-weight) var(--p-typography-caption-size)/var(--p-line-height-compact) var(--p-font-body); }

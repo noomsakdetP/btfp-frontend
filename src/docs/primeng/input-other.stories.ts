@@ -38,7 +38,7 @@ export class MyPage {}
 | Forms/SearchField | \`<p-iconfield><p-inputicon><p-ui-icon name="pi-search" size="16" /></p-inputicon><input pInputText /></p-iconfield>\` |
 | Forms/OtpInput | \`<p-inputotp [length]="6" [integerOnly]="true" />\` |
 
-**ป้ายชื่อ ข้อความช่วย ข้อความผิดพลาด** ครอบด้วย \`.p-field\` (กำหนดใน \`styles.scss\`)
+**ป้ายชื่อ ข้อความช่วย ข้อความผิดพลาด** ครอบด้วย \`.p-field\` (กำหนดใน \`src/styles/_field.scss\`)
 
 \`\`\`html
 <div class="p-field">

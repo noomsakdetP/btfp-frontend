@@ -6,7 +6,7 @@ import { StatusTag } from '../status-tag/status-tag';
 
 /**
  * ตาราง (Figma: Domain/Data Table, Table Header Cell, Table Cell)
- * ไม่ใช่ component แต่เป็น class ใน src/styles.scss หน้า Docs อยู่ใน table.mdx
+ * ไม่ใช่ component แต่เป็น class ใน src/styles/_table.scss หน้า Docs อยู่ใน table.mdx
  */
 const meta: Meta = {
   title: 'Components/Data Display/Table',

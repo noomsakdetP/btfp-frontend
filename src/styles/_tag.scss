@@ -1,0 +1,20 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// ---------- 5.4 Tag และ Chip (Figma: DataDisplay/Tag) ----------
+
+// Tag มีเส้นขอบตามสี (p-tag ไม่มี token เส้นขอบ)
+.p-tag {
+  border: 1px solid var(--p-info-border);
+  line-height: var(--p-line-height-body);
+}
+.p-tag-success   { border-color: var(--p-success-border); }
+.p-tag-warn      { border-color: var(--p-warning-border); }
+.p-tag-danger    { border-color: var(--p-danger-border); }
+.p-tag-secondary { border-color: var(--p-border-subtle); }
+
+// ตัวกรองที่ใช้อยู่ (p-chip) หน้าตาเหมือน Tag Tone=info
+.p-chip {
+  border: 1px solid var(--p-info-border);
+  font-size: var(--p-typography-body-s-size);
+  line-height: 22px; // ไม่ใช่ token: 22 + ขอบบนล่าง 4 + 4 + เส้น 2 = สูง 32px ตาม Figma
+}

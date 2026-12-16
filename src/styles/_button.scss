@@ -1,0 +1,26 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// ---------- 5.1 Button (Figma: Actions/Button, Actions/IconButton) ----------
+
+// PrimeNG สืบ line-height 1.6 จาก body ทำให้ปุ่มสูง 44px ตั้งเป็น 1.5 ให้ได้ 40px (M) และ 48px (L)
+.p-button {
+  line-height: var(--p-line-height-compact);
+}
+
+// ปุ่มขนาด S ใช้ตัวอักษร Regular
+.p-button-sm .p-button-label {
+  font-weight: var(--p-font-weight-regular);
+}
+
+// ปุ่มไอคอนอย่างเดียว (ใส่ไอคอนใน <ng-template #icon>) สูงเท่ากว้าง S 32 M 40 L 48
+.p-button-icon-only {
+  height: var(--p-button-icon-only-width);
+  padding: 0;
+}
+.p-button-icon-only.p-button-sm {
+  height: var(--p-button-sm-icon-only-width);
+}
+.p-button-icon-only.p-button-lg {
+  width: var(--p-button-lg-icon-only-width);
+  height: var(--p-button-lg-icon-only-width);
+}

@@ -1,0 +1,55 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// =====================================================================
+// 6. หน้าหุ่นจำลอง (ไม่มี binding) ใช้ใน src/app/pages เท่านั้น
+// =====================================================================
+
+// ค่าที่ "เลือกไว้แล้ว" ใน p-select / p-multiselect ผ่าน placeholder ให้เป็นสีปกติ ไม่ใช่สีจาง
+// ใช้: <p-select placeholder="2569" styleClass="p-mock-value" />
+.p-mock-value .p-placeholder {
+  color: var(--p-text-primary);
+}
+
+// checkbox ของ HTML ที่ตกแต่งให้เหมือน p-checkbox แสดงสถานะติ๊กด้วย attribute checked
+// ใช้: <input type="checkbox" class="p-native-checkbox" checked aria-label="..." />
+// ตอนต่อ API ให้เปลี่ยนเป็น <p-checkbox [binary]="true" [(ngModel)]="..." />
+.p-native-checkbox {
+  appearance: none;
+  flex-shrink: 0;
+  width: 24px; // Figma Forms/Checkbox 24px เครื่องหมาย 16px
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--p-border-strong);
+  border-radius: var(--p-radius-input);
+  background: var(--p-surface-raised) center / 16px no-repeat;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--p-action-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--p-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:checked {
+    border-color: var(--p-action-primary);
+    background-color: var(--p-action-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  // หัวตาราง (เลือกบางแถว) ใส่ class is-indeterminate แทน checked
+  &.is-indeterminate {
+    border-color: var(--p-action-primary);
+    background-color: var(--p-action-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
