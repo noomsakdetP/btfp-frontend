@@ -17,20 +17,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/auth/login/login').then((m) => m.LoginPage),
   },
   {
-    // หน้าแรก แนวใหม่ (ทดลอง รอลูกค้าเลือก)  Figma 827:61
-    path: 'new',
-    pathMatch: 'full',
-    title: `ระบบประกาศทุนและผลงานทุน กทปส. | ${SITE}`,
-    loadComponent: () => import('./pages/public/landing-new/landing-new').then((m) => m.LandingNewPage),
-  },
-  {
-    // เข้าสู่ระบบ แนวใหม่ (ทดลอง รอลูกค้าเลือก)  Figma 967:2965
-    path: 'new/login',
-    pathMatch: 'full',
-    title: `เข้าสู่ระบบ | ${SITE}`,
-    loadComponent: () => import('./pages/auth/login-new/login-new').then((m) => m.LoginNewPage),
-  },
-  {
     // ===== เว็บไซต์สาธารณะ (ผู้เยี่ยมชม / ผู้ขอรับทุนที่ยังไม่เข้าสู่ระบบ) =====
     path: '',
     component: PublicLayout,
