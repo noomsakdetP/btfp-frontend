@@ -5,6 +5,18 @@
 
 ---
 
+## 16 ธ.ค. 2569: เพิ่มเทสต์ component กลาง และให้ GitLab CI รันเทสต์ทุก MR
+
+- เทสต์ใช้ Vitest ที่ตั้งไว้แล้วใน `angular.json` (target `test`) ไม่ได้เพิ่มแพ็กเกจ รัน `npm test -- --watch=false`
+- มีเทสต์ 113 กรณี 5 ไฟล์ใน `src/app/shared/ui/`
+  - `row-actions`: ลำดับปุ่ม ดู แก้ไข ลบ เสมอ, ลบต้องเปิดป๊อปอัปยืนยันก่อน และส่ง event `delete` หลังกดยืนยันเท่านั้น, ข้อความในป๊อปอัปมี `itemLabel`, `aria-label` ของปุ่ม
+  - `status-tag`: ทั้ง 14 สถานะแสดงข้อความ ไอคอน และสีตาม `BTFP_STATUS`, ใส่ severity + icon + ข้อความเองได้
+  - `icon` (p-ui-icon): PrimeIcons กับ Icon กลาง ขนาด ความหนาเส้น และชื่อที่ไม่มีอยู่
+  - `empty-state`: ไอคอนตาม type, ปุ่มและ event `action`
+  - `export-button`: เมนู Excel PDF CSV และ event `export`
+- `.gitlab-ci.yml` เพิ่ม job `test` (stage test) รัน `npm ci`, เทสต์ และ `npm run build` ทุก MR และทุกครั้งที่ push เข้า main ถ้าไม่ผ่านอย่า merge
+  - job `pages` ไม่ได้แก้ แต่อยู่ stage deploy ซึ่งรันหลัง stage test บน main ถ้าเทสต์ไม่ผ่าน Storybook บน GitLab Pages จะไม่อัปเดตรอบนั้น
+- แก้ logic ของ component กลางแล้วต้องแก้เทสต์ให้ตรงด้วย
 ## 16 ธ.ค. 2569: ลบส่วนผลงานทุนและข่าวสารออกจากหน้าแรก
 
 ลูกค้าตัดหน้าข่าวสารและผลงานทุนออกจากเว็บไซต์ (ซ้ำกับเว็บหลักของ กทปส.)
