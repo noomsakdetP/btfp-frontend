@@ -1,0 +1,51 @@
+# Deploy แอปและ Storybook ขึ้น GitHub Pages
+# repo หลักอยู่ที่ GitLab ของบริษัท GitHub เป็นสำเนาที่ GitLab push mirror มาให้
+# ทำงานทุกครั้งที่ main เปลี่ยน (หลัง merge MR บน GitLab แล้ว mirror ส่งมา) และกดรันเองได้ที่แท็บ Actions
+#   แอป       https://noomsakdetp.github.io/btfp-frontend/
+#   Storybook https://noomsakdetp.github.io/btfp-frontend/storybook/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # เว็บอยู่ใต้ /btfp-frontend/ จึงต้องตั้ง base href ให้ตรงชื่อ repo
+      - run: npx ng build --base-href /btfp-frontend/
+      # GitHub Pages ไม่รู้จัก route ของ Angular เปิดลิงก์ย่อยตรง ๆ จะเจอ 404 ใช้ index.html เป็นหน้า 404 แทน
+      - run: cp dist/btfp-frontend/browser/index.html dist/btfp-frontend/browser/404.html
+      # Storybook วางไว้ในโฟลเดอร์ย่อย storybook/ ของแอป เปิดได้ที่ /btfp-frontend/storybook/
+      - run: npm run build-storybook
+      - run: cp -r storybook-static dist/btfp-frontend/browser/storybook
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/btfp-frontend/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
