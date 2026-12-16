@@ -29,14 +29,77 @@ npm run check:tokens      # ต้องผ่านเมื่อเพิ่�
 
 - ไฟล์หลัก `pGyEKPXYJ054QjRLVHu2FD`
 - หน้า: Design System `0:1`, Front-end `32:1388` (ผู้ขอรับทุน), Back-end `60:7994` (เจ้าหน้าที่/ผู้บริหาร/admin), Mobile App `476:25411`
-- หน้าที่ทำแล้ว
-  - F-01 หน้าแรกสาธารณะ `50:6410` (/) ใช้ `p-public-layout`
-  - B-20 `60:7997` (/proposals), B-20.2 Drawer `479:132339` (/proposals/filters), B-20.3 `480:66623` (/proposals/empty) ใช้ `p-staff-layout`
-  - F-10 เข้าสู่ระบบ ขั้นที่ 1 `42:9007` (/login) หน้าเต็มจอ ไม่มี layout ลิงก์จากปุ่ม "เข้าสู่ระบบ" ในแถบบนของหน้าแรก
+- หน้าที่ทำแล้ว ดูตาราง "หน้าที่ทำแล้ว" ด้านล่าง
 - รหัสหน้าจอ (ชื่อเฟรม): F- ฝั่งผู้ขอรับทุน, B- หลังบ้าน, M- แอปมือถือ เลขเรียงตามลำดับใน Site Tree ป๊อปอัปและหน้าสถานะใช้เลขย่อยของหน้าหลัก (เช่น B-20.2 Drawer ของ B-20) เฟรมที่เลิกใช้ขึ้นต้นด้วย [เดิม] ไม่มีรหัส
   ชื่อเฟรมรูปแบบ `รหัส เรื่อง: หน้าจอหรือสถานะ` ห้ามใช้ "—" ในชื่อ
 - รูปภาพจาก Figma ดาวน์โหลดตรงไม่ได้ วิธีที่ใช้: สร้างหน้าชั่วคราวใน Figma ก๊อปเฉพาะรูปไปวาง แคปภาพ ตัดเป็นไฟล์ แล้วลบหน้าชั่วคราวทิ้ง เก็บใน `public/images/<หน้า>/`
 - เวลาขึ้นหน้าใหม่ ใช้ Figma MCP อ่าน frame (get_metadata / get_design_context / get_screenshot) แล้วแปลงเป็นโค้ดตามกฎด้านล่าง โค้ดที่ Figma ให้มาเป็นแค่ตัวอ้างอิง ห้ามวางตรง ๆ
+
+## หน้าที่ทำแล้ว
+
+| หน้า | URL | Figma | Layout | ไฟล์ |
+| --- | --- | --- | --- | --- |
+| F-01 หน้าแรกสาธารณะ | `/` | `50:6410` | `p-public-layout` | `pages/public/landing/` |
+| F-10 เข้าสู่ระบบ ขั้นที่ 1: อีเมลหรือเบอร์มือถือ | `/login` | `42:9007` | เต็มจอ ไม่มี layout (ลิงก์จากปุ่ม "เข้าสู่ระบบ" ในแถบบนของหน้าแรก) | `pages/auth/login/` |
+| B-20 ข้อเสนอโครงการ (เจ้าหน้าที่) | `/proposals` | `60:7997` | `p-staff-layout` | `pages/proposals/proposal-list/` |
+| B-20.2 ตัวกรองเพิ่มเติม (Drawer) | `/proposals/filters` | `479:132339` | route ลูกของ B-20 | `pages/proposals/proposal-filter-drawer/` |
+| B-20.3 ยังไม่มีข้อมูล | `/proposals/empty` | `480:66623` | `p-staff-layout` | `pages/proposals/proposal-list-empty/` |
+| เมนูหน้าบ้านที่ยังไม่ทำ | `/grants` `/register` ฯลฯ (`PUBLIC_PENDING` ใน `app.routes.ts`) | | `p-public-layout` | `pages/public/placeholder/` |
+| เมนูเจ้าหน้าที่ที่ยังไม่ทำ | route `**` | | `p-staff-layout` | `pages/placeholder/` |
+
+## โครงสร้างโฟลเดอร์
+
+```
+.github/workflows/deploy-pages.yml   deploy แอป + Storybook ขึ้น GitHub Pages เมื่อ main เปลี่ยน
+.gitlab-ci.yml                       Storybook ขึ้น GitLab Pages เมื่อ branch หลักของ GitLab เปลี่ยน
+.storybook/                          ตั้งค่า Storybook (main.ts, preview.ts, theme.ts, fonts/)
+.mcp.json                            MCP ของ Claude Code: Storybook MCP (http://localhost:6006/mcp)
+.vscode/mcp.json                     MCP ของ VS Code: Angular CLI MCP (npx @angular/cli mcp)
+scripts/check-tokens.mjs             npm run check:tokens ตรวจชื่อ token ชนกับ PrimeNG
+public/
+  brand/                             โลโก้ กสทช. และ กทปส. (PNG ชั่วคราว รอ SVG)
+  images/landing/                    รูปของหน้าแรกสาธารณะ
+src/
+  tailwind.css                       Tailwind + ลำดับ CSS layer
+  styles.scss                        สไตล์พื้นฐานและ class กลาง (.p-field, .p-simple-table, .p-text-* ฯลฯ)
+  styles/_tokens.scss                token จาก Figma เป็น CSS variable --p-*
+  app/
+    app.config.ts                    ตั้งค่า PrimeNG (preset ภาษาไทย) และ loader ใช้ร่วมกับ Storybook
+    app.routes.ts                    เส้นทางหน้า
+    app.ts                           root component มี p-route-progress
+    theme/
+      theme-preset.ts                ธีม PrimeNG ที่ปรับตาม Figma
+      th-locale.ts                   ข้อความภาษาไทยของ PrimeNG
+      central-icons.ts               Icon กลาง (ตัวที่ PrimeIcons ไม่มี)
+    layout/
+      public-layout/                 p-public-layout, p-public-topbar, p-public-footer
+      staff-layout/                  p-staff-layout
+      sidebar/  topbar/              เมนูซ้ายและแถบบนของเจ้าหน้าที่
+      layout-parts.ts, layout.stories.ts
+    shared/ui/                       component และ directive กลาง export ทั้งหมดใน index.ts
+      status-tag/  row-actions/  kpi-card/  empty-state/  export-button/
+      icon/ (p-ui-icon)  datepicker/ (DatePickerDefaults)  drawer/ (DrawerDefaults)
+      route-progress/ (p-route-progress + loaderProviders)  table/ (เอกสาร .p-simple-table)
+      public/                        section-header, grant-call-card, hero-banner, public-cards
+    pages/                           หน้าหุ่นจำลอง (ดูตารางหน้าที่ทำแล้ว) story อยู่ใน *.stories.ts ของแต่ละหมวด
+  docs/
+    introduction.mdx, components-overview.mdx   หน้าแรกของ Storybook
+    foundations/                     Storybook หมวด Foundations (สี ตัวอักษร ระยะ ไอคอน)
+    primeng/                         Storybook หมวด PrimeNG (ธีม กทปส.) ไฟล์ละ component
+```
+
+## MCP
+
+- `.mcp.json` ใช้กับ **Claude Code**: Storybook MCP ต้องเปิด `npm run storybook` ไว้ก่อน (ดูหัวข้อ Storybook MCP ด้านล่าง)
+- `.vscode/mcp.json` ใช้กับ **VS Code**: Angular CLI MCP (`npx @angular/cli mcp`)
+
+## Git
+
+- repo หลักอยู่ที่ GitLab ของบริษัท GitHub เป็นสำเนา push mirror ห้าม commit หรือ merge ที่ GitHub เพราะ mirror จะเขียนทับ
+- ทำงานใน branch แล้วเปิด MR บน GitLab ห้าม push ตรงเข้า `main`
+- ชื่อ MR และ commit ขึ้นต้นด้วย `design:` `refactor:` `docs:` `chore:` `test:`
+- ชุดงานออกแบบที่นิ่งแล้วติด tag `design-YYYY-MM-DD` (ปี ค.ศ.) ให้ dev ยึดตาม tag ส่วน `archive/*` เก็บงานที่เลิกใช้
+- เปลี่ยนอะไรที่ dev ต้องรู้ ให้เพิ่มรายการใน `CHANGELOG.md` (ล่าสุดไว้บน)
 
 ## กฎการเขียนหน้า (ตกลงกับทีมแล้ว)
 
