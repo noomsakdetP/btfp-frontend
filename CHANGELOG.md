@@ -5,6 +5,13 @@
 
 ---
 
+## 16 ธ.ค. 2569: ลบส่วนผลงานทุนและข่าวสารออกจากหน้าแรก
+
+ลูกค้าตัดหน้าข่าวสารและผลงานทุนออกจากเว็บไซต์ (ซ้ำกับเว็บหลักของ กทปส.)
+- หน้าแรก `/` ลบส่วน "ฐานข้อมูลผลงานทุน" และ "ข่าวสาร" ส่วนอื่นเหมือนเดิม หน้าสั้นลง
+- ลบ `p-result-card` และ `p-news-card` (โฟลเดอร์ `shared/ui/result-card/`, `shared/ui/news-card/` และ export ใน `index.ts`) รวมรูป `public/images/landing/news-*.jpg`, `result-*.jpg`
+- ยังไม่แตะ: ส่วน "ผลงานเด่น" (`p-showcase-card`) และเมนู "ผลงานทุน" "ข่าวสาร" ในแถบบนและท้ายเว็บ รอยืนยัน
+
 ## 16 ธ.ค. 2569: จัดโครงสร้าง shared/ui และ styles.scss (หน้าตาไม่เปลี่ยน)
 
 **import จาก `shared/ui` เหมือนเดิม ไม่ต้องแก้หน้าไหน** เปลี่ยนแค่ path ของไฟล์ ตรวจแล้วภาพทุกหน้า (/, /login, /proposals, /proposals/filters, /proposals/empty) ที่ 1920, 1440, 1024, 390 ต่างกัน 0 พิกเซล และ CSS ที่ build ได้เหมือนเดิมทุกไบต์
@@ -17,7 +24,7 @@
 | `public/hero-banner.ts` | `hero-banner/hero-banner.ts` (p-hero-banner + p-hero-slide) |
 | `public/section-header.ts` | `section-header/section-header.ts` |
 | `public/grant-call-card.ts` | `grant-call-card/grant-call-card.ts` |
-| `public/public-cards.ts` | `process-step/`, `showcase-card/`, `result-card/`, `news-card/` (ไฟล์ละตัว) |
+| `public/public-cards.ts` | `process-step/`, `showcase-card/`, `result-card/`, `news-card/` (ไฟล์ละตัว สองตัวหลังลบในรายการถัดไป) |
 | `public/public.stories.ts` | `.stories.ts` ในโฟลเดอร์ของแต่ละตัว |
 
 ถ้าเคย import ตรงจาก path เดิม (เช่น `shared/ui/public/hero-banner`) ให้เปลี่ยนเป็น `shared/ui`

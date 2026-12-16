@@ -11,8 +11,6 @@ export * from './section-header/section-header';
 export * from './grant-call-card/grant-call-card';
 export * from './process-step/process-step';
 export * from './showcase-card/showcase-card';
-export * from './result-card/result-card';
-export * from './news-card/news-card';
 export * from './hero-banner/hero-banner';
 export * from './route-progress/route-progress';
 export * from './route-progress/loader-providers';

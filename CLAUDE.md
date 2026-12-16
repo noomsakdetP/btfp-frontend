@@ -90,7 +90,7 @@ src/
       icon/ (p-ui-icon)  datepicker/ (DatePickerDefaults)  drawer/ (DrawerDefaults)
       route-progress/ (p-route-progress + loaderProviders)  table/ (เอกสาร .p-simple-table)
       hero-banner/ (p-hero-banner + p-hero-slide)  section-header/  grant-call-card/
-      process-step/  showcase-card/  result-card/  news-card/      ใช้ในหน้าแรกสาธารณะ (Storybook: Components/Public website)
+      process-step/  showcase-card/       ใช้ในหน้าแรกสาธารณะ (Storybook: Components/Public website)
     pages/                           หน้าหุ่นจำลอง (ดูตารางหน้าที่ทำแล้ว) story อยู่ใน *.stories.ts ของแต่ละหมวด
   docs/
     introduction.mdx, components-overview.mdx   หน้าแรกของ Storybook

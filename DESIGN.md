@@ -203,8 +203,8 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Public/Section Header | `p-section-header` | ทำแล้ว | theme light / dark |
 | Public/Process Step | `p-process-step` | ทำแล้ว | |
 | Public/Project Showcase Card | `p-showcase-card` | ทำแล้ว | |
-| Public/Project Result Card | `p-result-card` | ทำแล้ว | |
-| Public/News Card | `p-news-card` | ทำแล้ว | |
+| Public/Project Result Card | | ลบแล้ว | ลูกค้าตัดหน้าผลงานทุน ลบออกจากหน้าแรกและโค้ด 16 ธ.ค. 2569 |
+| Public/News Card | | ลบแล้ว | ลูกค้าตัดหน้าข่าวสาร ลบออกจากหน้าแรกและโค้ด 16 ธ.ค. 2569 |
 | Public/Accordion Item | `<details>` ในหน้า | ทำแล้ว | หน้าหุ่นจำลองใช้ HTML ล้วน ต่อ API แล้วใช้ `p-accordion` ได้ |
 | Public/CTA Banner, Footer, Cookie Consent | ในหน้าแรก, `p-public-footer`, `p-public-layout` | ทำแล้ว | |
 | Public/Objective Card, Announcement Bar, Utility Bar | | ต้องทำ | |
