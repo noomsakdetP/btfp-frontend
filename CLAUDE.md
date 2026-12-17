@@ -19,7 +19,7 @@ npm run check:tokens      # ต้องผ่านเมื่อเพิ่�
 npm test -- --watch=false # ต้องผ่านก่อนบอกว่างานเสร็จ (Vitest + jsdom ผ่าน @angular/build:unit-test)
 ```
 
-**เทสต์** อยู่ข้างไฟล์ชื่อ `*.spec.ts` (ตอนนี้มีที่ `shared/ui/` row-actions, status-tag, icon, empty-state, export-button)
+**เทสต์** อยู่ข้างไฟล์ชื่อ `*.spec.ts` (ตอนนี้มีที่ `shared/ui/` row-actions, status-tag, icon, empty-state, export-button, datepicker)
 - component กลาง `p-*` ที่มี logic ต้องมีเทสต์ แก้ logic แล้วเพิ่มหรือแก้เทสต์ให้ตรง ตัวที่เป็นแค่ markup ไม่ต้องมี
 - กฎของระบบที่เทสต์คุมไว้ เช่น ลำดับปุ่ม ดู แก้ไข ลบ, ลบต้องยืนยันก่อน, 14 สถานะตาม `BTFP_STATUS` ถ้าเทสต์ไม่ผ่านให้แก้โค้ด ห้ามแก้เทสต์ให้ผ่านโดยไม่ถามผู้ใช้
 - GitLab CI (job `test` ใน `.gitlab-ci.yml`) รัน `npm test -- --watch=false` และ `npm run build` ทุก MR
@@ -182,6 +182,7 @@ src/
 - DatePicker ใช้แพ็กเกจ `primeng-buddhist-year-datepicker` ล็อกรุ่น 21.0.2 (ทีม dev ใช้อยู่แล้ว) เป็นสำเนา DatePicker ของ PrimeNG 21.0.6 ใช้แท็ก `p-datepicker` เหมือน PrimeNG ห้าม import คู่กับ `primeng/datepicker` ในหน้าเดียวกัน
   ไม่ได้รับการแก้บั๊กของ PrimeNG รุ่นหลัง และรองรับ PrimeNG 21 เท่านั้น ถ้าอัปเกรด PrimeNG ต้องเช็กว่าแพ็กเกจมีรุ่นที่รองรับ แล้วทดสอบหน้า Storybook "PrimeNG (ธีม กทปส.)/Forms/DatePicker" ซ้ำ
   `DatePickerDefaults` (ใน shared/ui) เกาะบนแท็ก `p-datepicker` ตั้งค่าตามระบบ: ปี พ.ศ. รูปแบบ 1 ม.ค. 2569 ไอคอนในช่อง ปุ่มวันนี้/ล้าง
+  และแก้การพิมพ์วันที่เอง (แพ็กเกจอ่านปีที่พิมพ์เป็น ค.ศ.) โดยครอบ `parseDateTime` แปลงปี 4 หลักตั้งแต่ 2400 เป็น ค.ศ. และรับ 1/1/2569 ถ้าอัปเกรดแพ็กเกจให้รันเทสต์ `datepicker.spec.ts` ซ้ำ
 - directive ที่เติมให้ PrimeNG (`DatePickerDefaults`, `DrawerDefaults`) ตั้งค่าได้เฉพาะ input แบบเดิมของ PrimeNG input ที่เป็น signal (เช่น `appendTo`, `position`) ต้องใส่เป็น attribute ในหน้าเอง
 - การโหลดตอนเปลี่ยนเมนูใช้ ngx-ui-loader (`loaderProviders()` ใน `app.config.ts` หน้าตาตามค่าที่ BA เลือกใน `BTFP_LOADER_CONFIG` สีผูก token `--p-loading-*`) แสดงผลผ่าน `p-route-progress` ใน `app.ts` เท่านั้น ห้ามใส่ `<ngx-ui-loader>` ในหน้า
 - การเรียก API ไม่มีตัวโหลดกลาง (ตกลงไม่ใช้วงหมุนมุมขวาล่าง) ให้แสดงสถานะที่ component ที่ผู้ใช้กด: ปุ่มใช้ `<p-button loading>` (กดซ้ำไม่ได้) ตารางใช้แถว `<p-skeleton>` ระหว่างรอข้อมูล ดู Storybook "PrimeNG (ธีม กทปส.)/Feedback/Progress และ Spinner"
