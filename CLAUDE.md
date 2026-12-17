@@ -113,7 +113,7 @@ src/
 
 - repo หลักอยู่ที่ GitLab ของบริษัท GitHub เป็นสำเนา push mirror ห้าม commit หรือ merge ที่ GitHub เพราะ mirror จะเขียนทับ
 - ทำงานใน branch แล้วเปิด MR บน GitLab ห้าม push ตรงเข้า `main`
-- ชื่อ MR และ commit ขึ้นต้นด้วย `design:` `refactor:` `docs:` `chore:` `test:`
+- ชื่อ MR และ commit ขึ้นต้นด้วย `design:` `fix:` `refactor:` `docs:` `chore:` `test:` (`fix:` ใช้กับงานแก้บั๊ก)
 - ชุดงานออกแบบที่นิ่งแล้วติด tag `design-YYYY-MM-DD` (ปี ค.ศ.) ให้ dev ยึดตาม tag ส่วน `archive/*` เก็บงานที่เลิกใช้
 - เปลี่ยนอะไรที่ dev ต้องรู้ ให้เพิ่มรายการใน `CHANGELOG.md` (ล่าสุดไว้บน)
 
