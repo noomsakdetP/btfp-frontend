@@ -15,9 +15,14 @@ const meta: Meta<ExportButton> = {
   },
   render: (args) => ({
     props: { ...args, onExport: (f: string) => console.log('export', f) },
-    template: `<div style="height:180px"><p-export-button [label]="label" (export)="onExport($event)" /></div>`,
+    template: `<div style="height:180px"><p-export-button [label]="label" [size]="size" (export)="onExport($event)" /></div>`,
   }),
   args: { label: 'ส่งออก' },
 };
 export default meta;
 export const Default: StoryObj<ExportButton> = { name: 'ปกติ' };
+export const Small: StoryObj<ExportButton> = {
+  name: 'ขนาดเล็ก (แถบรายการที่เลือก)',
+  args: { label: 'ส่งออกที่เลือก', size: 'small' },
+  parameters: { docs: { description: { story: 'ใช้คู่กับปุ่มขนาดเล็กในแถบจัดการรายการที่เลือก หน้าข้อเสนอโครงการ' } } },
+};

@@ -15,7 +15,8 @@
 - CLAUDE.md ชี้ Figma library `JYQ4JeosgcrRkzb3RYKU8q` เป็นแหล่งความจริงของ component
 - ผลการทดลองอยู่ใน `contracts/EXPERIMENT.md`
 - `check:contracts` ใส่ใน GitLab CI แล้ว แก้หน้าเดิม 2 จุดให้ผ่าน: หน้า placeholder ไม่แสดงรหัส B-20, ปุ่ม "รายงาน" ในหน้า `/proposals/empty` เป็น `outlined severity="secondary"` เหมือนหน้า `/proposals`
-- ปุ่ม "ส่งออกที่เลือก" ในแถบรายการที่เลือกของ `/proposals` ยกเว้นกฎ `export-button` ไว้ เพราะ Figma ใช้ปุ่มธรรมดา รอตัดสินว่าจะเปลี่ยนเป็น `p-export-button` ไหม
+- ปุ่ม "ส่งออกที่เลือก" ในแถบรายการที่เลือกของ `/proposals` เปลี่ยนเป็น `<p-export-button label="ส่งออกที่เลือก" size="small" />` (เลือกรูปแบบไฟล์ได้เหมือนทุกที่) `p-export-button` เพิ่ม input `size` ("small" สูง 32px)
+- `p-row-actions` ตามที่ตกลง: คำสั่งที่เกิน ดู แก้ไข ลบ (เช่น คัดลอก) อยู่ในเมนู ⋮ ไม่ทำเป็นปุ่มแยก เปิด ⋮ แล้วคอลัมน์กว้าง 160px (ปกติ 140px) Figma แก้แล้ว โค้ดยังไม่มี ⋮
 - เจ้าของ contract คือ Design Technologist (Noom) dev อยากเพิ่มหรือเปลี่ยน prop ให้เสนอที่เจ้าของ
 
 ---

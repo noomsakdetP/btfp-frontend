@@ -340,6 +340,10 @@
       "items": {
         "type": "string"
       }
+    },
+    "layout": {
+      "type": "object",
+      "description": "ขนาดหรือการจัดวางที่โค้ดต้องตาม"
     }
   }
 }
