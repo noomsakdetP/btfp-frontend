@@ -22,6 +22,7 @@
     { "id": "date-format", "enforcement": "agent", "statement": "วันที่ในหน้าเขียนแบบ 1 ม.ค. 2569 ช่วงวันที่ 1 ก.ย. 2569 - 30 ก.ย. 2569" },
     { "id": "money-align", "enforcement": "agent", "statement": "จำนวนเงินชิดขวา (p-simple-table__money, p-input-money) ตัวเลขอื่นชิดซ้าย" },
     { "id": "kpi-single-row", "enforcement": "agent", "statement": "กลุ่มที่ Figma วางแถวเดียว เช่นการ์ด KPI ให้คงแถวเดียว จอแคบเลื่อนซ้ายขวา" },
+    { "id": "allow-needs-reason", "enforcement": "judge", "statement": "ยกเว้นกฎได้ทีละจุดด้วย <!-- check-contracts: allow <rule> เหตุผล --> ต้องมีเหตุผลเสมอ ใช้เมื่อแบบใน Figma ต่างจากกฎโดยตั้งใจ และแจ้งเจ้าของ contract" },
     { "id": "gap-report", "enforcement": "agent", "statement": "ถ้าไม่มี component หรือ prop ที่ต้องใช้ ให้ใส่ comment <!-- GAP: สิ่งที่ขาด และเหตุผล --> แล้วรายงานผู้ใช้ อย่าแต่งเองให้ดูเหมือน" }
   ]
 }

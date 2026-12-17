@@ -16,7 +16,7 @@ npm run build             # ต้องผ่านก่อนบอกว่�
 npm run storybook         # :6006
 npm run build-storybook   # ต้องผ่านก่อนบอกว่างานเสร็จ
 npm run check:tokens      # ต้องผ่านเมื่อเพิ่ม/เปลี่ยน token หรืออัปเกรด PrimeNG
-npm run check:contracts   # ตรวจหน้าใน src/app/pages ตาม contracts/ (ทดลอง) ระบุไฟล์ได้ npm run check:contracts -- src/app/pages/<เมนู>
+npm run check:contracts   # ตรวจหน้าใน src/app/pages ตาม contracts/ (CI รันทุก MR) ระบุไฟล์ได้ npm run check:contracts -- src/app/pages/<เมนู>
 npm run check:figma       # เทียบ contracts/ กับ snapshot ของ Figma library (CI รันทุก MR) วิธีอ่าน snapshot ใหม่ดู contracts/FIGMA-CHECK.md
 npm test -- --watch=false # ต้องผ่านก่อนบอกว่างานเสร็จ (Vitest + jsdom ผ่าน @angular/build:unit-test)
 ```
@@ -169,6 +169,8 @@ src/
 ## Component contracts (ทดลอง)
 
 `contracts/` เก็บสัญญาของ component กลาง (ตอนนี้มี `p-status-tag` และ `p-row-actions`) และ `rules.json` กฎของหน้าหุ่นจำลอง ดัดแปลงจาก Southleft ds-contracts
+- **เจ้าของ contract คือ Design Technologist (Noom)** แก้ contract ต้องผ่านเจ้าของ dev รับผิดชอบโค้ดให้ตรง contract ถ้าอยากเพิ่มหรือเปลี่ยน prop ให้เสนอมาที่เจ้าของ อย่าแก้เอง
+- แบบใน Figma ต่างจากกฎโดยตั้งใจ ยกเว้นทีละจุดด้วย `<!-- check-contracts: allow <rule> เหตุผล -->` เหนือแท็กนั้น แล้วแจ้งเจ้าของ contract
 - ก่อนใช้ component ที่มี contract อ่าน `contracts/<ชื่อ>.contract.json` ก่อน: prop ที่ใช้ได้ ค่า enum ความหมายของแต่ละค่า (`values`) ข้อห้าม (`usage.dont`, `constraints`) และตัวอย่าง
 - เขียนหรือแก้หน้าเสร็จ รัน `npm run check:contracts -- <โฟลเดอร์ของหน้า>` แล้วแก้ตามข้อความ "แก้:" จนผ่าน ก่อนบอกว่าเสร็จ
 - ถ้าไม่มี component หรือค่าที่ต้องใช้ ใส่ `<!-- GAP: สิ่งที่ขาด และเหตุผล -->` แล้วรายงานผู้ใช้ อย่าสร้างแท็กหรือแต่งสีเองให้ดูเหมือน

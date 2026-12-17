@@ -1,6 +1,6 @@
 # เทียบ Figma library กับ contract
 
-contract (`contracts/*.contract.json`) เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนาของ contract
+contract (`contracts/*.contract.json`) เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนาของ contract เจ้าของ contract คือ Design Technologist (Noom)
 
 | เทียบ | ด้วย | รันเมื่อ |
 | --- | --- | --- |

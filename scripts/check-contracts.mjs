@@ -101,9 +101,26 @@ const innerText = (html, t) => {
 
 // ---------- ตรวจ ----------
 const findings = [];
+let allowedCount = 0;
 const add = (rule, file, line, message, fix) => findings.push({ rule, file: relative(ROOT, file), line, message, fix: fix ?? ruleText[rule] ?? '' });
 
 function checkHtml(file, raw, offsetLine = 0) {
+  // ยกเว้นกฎทีละจุด: <!-- check-contracts: allow <rule> เหตุผล --> ใช้กับแท็กถัดไปแท็กเดียว ต้องมีเหตุผลเสมอ
+  const allowed = [];
+  for (const m of raw.matchAll(/<!--\s*check-contracts:\s*allow\s+([\w-]+)\s*([\s\S]*?)-->/g)) {
+    const next = raw.indexOf('<', m.index + m[0].length);
+    if (!m[2].trim()) add('allow-needs-reason', file, lineOf(raw, m.index) + offsetLine, `ยกเว้นกฎ ${m[1]} โดยไม่มีเหตุผล`, 'เขียนเหตุผลต่อท้ายชื่อกฎ');
+    else if (next !== -1) allowed.push({ rule: m[1], line: lineOf(raw, next) + offsetLine });
+  }
+  const before = findings.length;
+  checkHtmlInner(file, raw, offsetLine);
+  for (let i = findings.length - 1; i >= before; i--) {
+    const f = findings[i];
+    if (allowed.some((a) => a.rule === f.rule && a.line === f.line)) { findings.splice(i, 1); allowedCount++; }
+  }
+}
+
+function checkHtmlInner(file, raw, offsetLine = 0) {
   const html = blankComments(raw);
   const L = (i) => lineOf(html, i) + offsetLine;
   const all = tags(html);
@@ -267,7 +284,7 @@ for (const f of files) {
 if (asJson) {
   console.log(JSON.stringify({ files: files.length, findings }, null, 2));
 } else if (findings.length === 0) {
-  console.log(`check:contracts ผ่าน (${files.length} ไฟล์ ${contracts.size} contract)`);
+  console.log(`check:contracts ผ่าน (${files.length} ไฟล์ ${contracts.size} contract${allowedCount ? ` ยกเว้นกฎ ${allowedCount} จุดตาม comment` : ''})`);
 } else {
   for (const f of findings) console.log(`${f.file}:${f.line}  [${f.rule}] ${f.message}\n    แก้: ${f.fix}`);
   console.log(`\ncheck:contracts ไม่ผ่าน ${findings.length} จุด ใน ${new Set(findings.map((f) => f.file)).size} ไฟล์`);

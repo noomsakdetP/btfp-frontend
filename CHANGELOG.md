@@ -14,6 +14,9 @@
 - **งานค้างของ dev จาก Figma:** `p-row-actions` ยังไม่มีปุ่มลบแบบกดไม่ได้พร้อม tooltip (`deleteDisabledReason`) และปุ่ม ⋮ (`more`) ชื่อ input ยังเป็นข้อเสนอ คุยกันก่อนทำ
 - CLAUDE.md ชี้ Figma library `JYQ4JeosgcrRkzb3RYKU8q` เป็นแหล่งความจริงของ component
 - ผลการทดลองอยู่ใน `contracts/EXPERIMENT.md`
+- `check:contracts` ใส่ใน GitLab CI แล้ว แก้หน้าเดิม 2 จุดให้ผ่าน: หน้า placeholder ไม่แสดงรหัส B-20, ปุ่ม "รายงาน" ในหน้า `/proposals/empty` เป็น `outlined severity="secondary"` เหมือนหน้า `/proposals`
+- ปุ่ม "ส่งออกที่เลือก" ในแถบรายการที่เลือกของ `/proposals` ยกเว้นกฎ `export-button` ไว้ เพราะ Figma ใช้ปุ่มธรรมดา รอตัดสินว่าจะเปลี่ยนเป็น `p-export-button` ไหม
+- เจ้าของ contract คือ Design Technologist (Noom) dev อยากเพิ่มหรือเปลี่ยน prop ให้เสนอที่เจ้าของ
 
 ---
 
