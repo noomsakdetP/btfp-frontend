@@ -1,0 +1,57 @@
+{
+  "readAt": "2026-12-17",
+  "readBy": "Figma MCP use_figma + contracts/figma/read-snapshot.js",
+  "fileKey": "JYQ4JeosgcrRkzb3RYKU8q",
+  "nodeId": "250:104487",
+  "name": "Domain/Table Row Actions",
+  "properties": {
+    "Show view": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "Show edit": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "Show delete": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "Show more": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "Delete": {
+      "type": "VARIANT",
+      "default": "enabled",
+      "options": [
+        "enabled",
+        "disabled"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "Delete": "enabled"
+      },
+      "texts": [],
+      "icons": [
+        "pi-eye",
+        "pi-pencil",
+        "pi-trash"
+      ]
+    },
+    {
+      "props": {
+        "Delete": "disabled"
+      },
+      "texts": [],
+      "icons": [
+        "pi-eye",
+        "pi-pencil",
+        "pi-trash"
+      ]
+    }
+  ]
+}

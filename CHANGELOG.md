@@ -5,6 +5,16 @@
 
 ---
 
+## 17 ธ.ค. 2569: ทดลอง component contract (p-status-tag, p-row-actions)
+
+- `contracts/` เก็บสัญญาของ component กลาง ใช้แนวคิดจาก Southleft: contract เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนา
+- `npm run check:contracts` ตรวจหน้าใน `src/app/pages` ตาม contract และกฎของหน้าหุ่นจำลอง บอกจุดผิดพร้อมวิธีแก้ (ยังไม่ใส่ใน CI เพราะหน้าเดิมมีจุดผิด 3 จุด)
+- `npm run check:figma` เทียบ contract กับ snapshot ของ Figma library ใส่ใน GitLab CI job test แล้ว
+- เทสต์ `status-tag.contract.spec.ts` และ `row-actions.contract.spec.ts` เทียบโค้ดกับ contract
+- **งานค้างของ dev จาก Figma:** `p-row-actions` ยังไม่มีปุ่มลบแบบกดไม่ได้พร้อม tooltip (`deleteDisabledReason`) และปุ่ม ⋮ (`more`) ชื่อ input ยังเป็นข้อเสนอ คุยกันก่อนทำ
+- CLAUDE.md ชี้ Figma library `JYQ4JeosgcrRkzb3RYKU8q` เป็นแหล่งความจริงของ component
+- ผลการทดลองอยู่ใน `contracts/EXPERIMENT.md`
+
 ## 17 ธ.ค. 2569: แก้การพิมพ์วันที่ ปี พ.ศ. ใน p-datepicker
 
 - บั๊กเดิม: พิมพ์ "1 ม.ค. 2569" ระบบเก็บปี ค.ศ. 2569 (แสดงเป็น 3112) พิมพ์ "1/1/2569" หรือ "29 ก.พ. 2567" ไม่รับค่า (เลือกจากปฏิทินถูกอยู่แล้ว)

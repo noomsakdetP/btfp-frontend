@@ -17,6 +17,7 @@ npm run storybook         # :6006
 npm run build-storybook   # ต้องผ่านก่อนบอกว่างานเสร็จ
 npm run check:tokens      # ต้องผ่านเมื่อเพิ่ม/เปลี่ยน token หรืออัปเกรด PrimeNG
 npm run check:contracts   # ตรวจหน้าใน src/app/pages ตาม contracts/ (ทดลอง) ระบุไฟล์ได้ npm run check:contracts -- src/app/pages/<เมนู>
+npm run check:figma       # เทียบ contracts/ กับ snapshot ของ Figma library (CI รันทุก MR) วิธีอ่าน snapshot ใหม่ดู contracts/FIGMA-CHECK.md
 npm test -- --watch=false # ต้องผ่านก่อนบอกว่างานเสร็จ (Vitest + jsdom ผ่าน @angular/build:unit-test)
 ```
 
@@ -64,6 +65,9 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 .mcp.json                            MCP ของ Claude Code: Storybook MCP (http://localhost:6006/mcp)
 .vscode/mcp.json                     MCP ของ VS Code: Angular CLI MCP (npx @angular/cli mcp)
 scripts/check-tokens.mjs             npm run check:tokens ตรวจชื่อ token ชนกับ PrimeNG
+scripts/check-contracts.mjs          npm run check:contracts ตรวจหน้าตาม contracts/
+scripts/check-figma.mjs              npm run check:figma เทียบ contracts/ กับ snapshot ของ Figma
+contracts/                           contract ของ component กลาง, rules.json, figma/ (snapshot + โค้ดอ่าน Figma), FIGMA-CHECK.md, EXPERIMENT.md
 public/
   brand/                             โลโก้ กสทช. และ กทปส. (PNG ชั่วคราว รอ SVG)
   images/landing/                    รูปของหน้าแรกสาธารณะ
@@ -169,6 +173,9 @@ src/
 - เขียนหรือแก้หน้าเสร็จ รัน `npm run check:contracts -- <โฟลเดอร์ของหน้า>` แล้วแก้ตามข้อความ "แก้:" จนผ่าน ก่อนบอกว่าเสร็จ
 - ถ้าไม่มี component หรือค่าที่ต้องใช้ ใส่ `<!-- GAP: สิ่งที่ขาด และเหตุผล -->` แล้วรายงานผู้ใช้ อย่าสร้างแท็กหรือแต่งสีเองให้ดูเหมือน
 - แก้ `BTFP_STATUS` ต้องแก้ contract ให้ตรง เทสต์ `status-tag.contract.spec.ts` จะไม่ผ่านถ้าไม่ตรง
+- contract เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนา: เทสต์ `*.contract.spec.ts` เทียบโค้ด, `npm run check:figma` เทียบ Figma (ผ่าน snapshot ใน `contracts/figma/`)
+- prop ที่มี `"availability": { "code": false }` คือ Figma มีแล้วแต่โค้ดยังไม่ทำ ห้ามใช้ในหน้า ห้ามแก้ component กลางเพื่อเพิ่มเอง ให้ใส่ GAP แล้วรายงาน (ทำเสร็จแล้วค่อยลบ availability ออก)
+- ก่อนติด tag `design-*` อ่าน snapshot ของ Figma ใหม่ตาม `contracts/FIGMA-CHECK.md` แล้วรัน `npm run check:figma`
 
 ## Storybook MCP (ทดลอง)
 
