@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "id": "btfp.status-tag",
   "name": "Status Tag",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "description": "ป้ายสถานะของข้อเสนอโครงการ ใส่ status อย่างเดียวได้สี ไอคอน และข้อความตาม Figma ครบ ห้ามเลือกสีเอง",
   "selector": "p-status-tag",
@@ -112,7 +112,7 @@
     },
     {
       "name": "severity",
-      "description": "สีของป้าย ใช้เฉพาะป้ายที่ไม่ใช่ 14 สถานะ",
+      "description": "สีของป้าย ใช้เฉพาะป้ายที่โค้ดเดิมใช้อยู่ ป้ายใหม่ที่ไม่ใช่สถานะให้ใช้ p-tag",
       "type": {
         "enum": [
           "info",
@@ -152,13 +152,14 @@
     "do": [
       "ใช้ <p-status-tag status=\"...\" /> อย่างเดียว ไม่ต้องใส่ข้อความ ระบบแสดงข้อความตาม values",
       "เลือก status จากข้อความ (label) ที่ตรงกับ Figma หรือที่โจทย์ให้มา",
-      "ป้ายที่ไม่ใช่สถานะของข้อเสนอโครงการ (เช่น ประเภททุน) ใช้ severity + ข้อความระหว่างแท็ก"
+      "ป้ายที่ไม่ใช่สถานะของข้อเสนอโครงการ (ประเภททุน หมวดหมู่ ใช้งาน/ปิดใช้งาน) ใช้ <p-tag value=\"...\" severity=\"...\" /> ตาม Figma DataDisplay/Tag"
     ],
     "dont": [
       "ใส่ severity หรือ icon คู่กับ status",
       "ใส่ข้อความระหว่างแท็กคู่กับ status",
       "ใช้ p-tag, pTag หรือ span แต่งสีเองแทนป้ายสถานะ",
-      "ตั้ง status ใหม่ที่ไม่อยู่ใน values ถ้าไม่มีสถานะที่ต้องการให้ใส่ comment GAP แล้วรายงาน"
+      "ตั้ง status ใหม่ที่ไม่อยู่ใน values ถ้าไม่มีสถานะที่ต้องการให้ใส่ comment GAP แล้วรายงาน",
+      "ใช้ p-status-tag severity กับป้ายประเภททุนหรือหมวดหมู่ (Figma กำหนดให้ใช้ DataDisplay/Tag)"
     ]
   },
   "bindings": {
@@ -182,10 +183,14 @@
     {
       "id": "severity-needs-label",
       "rule": "ไม่ใส่ status ต้องใส่ severity และข้อความระหว่างแท็ก"
+    },
+    {
+      "id": "non-status-use-tag",
+      "rule": "ป้ายที่ไม่ใช่ 14 สถานะใช้ p-tag (Figma DataDisplay/Tag) ไม่ใช่ p-status-tag"
     }
   ],
   "examples": [
     "<p-status-tag status=\"review\" />",
-    "<p-status-tag severity=\"info\">ทุนประเภท 1</p-status-tag>"
+    "<p-tag value=\"ทุนประเภท 1\" severity=\"info\" />"
   ]
 }

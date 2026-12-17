@@ -243,7 +243,7 @@ function checkHtmlInner(file, raw, offsetLine = 0) {
         const status = attr('status') ?? attr('[status]');
         const text = innerText(html, t);
         if (status && (attr('severity') || attr('icon') || text)) add('contract-constraints', file, line, '<p-status-tag> ใส่ status แล้วห้ามใส่ severity, icon หรือข้อความ', `เหลือแค่ <p-status-tag status="${status.value}" />`);
-        if (!status && !(attr('severity') && text)) add('contract-constraints', file, line, '<p-status-tag> ไม่มี status ต้องใส่ severity และข้อความ', 'สถานะข้อเสนอโครงการใช้ status ป้ายอื่นใช้ severity="..." พร้อมข้อความ');
+        if (!status) add('contract-constraints', file, line, `<p-status-tag> ไม่มี status ใช้เป็นป้ายทั่วไป`, 'ป้ายที่ไม่ใช่ 14 สถานะใช้ <p-tag value="..." severity="..." /> ตาม Figma DataDisplay/Tag');
         if (!status && text) {
           const hit = statusLabels.find(([label]) => label === text);
           if (hit) add('contract-constraints', file, line, `ป้าย "${text}" เป็นสถานะใน 14 แบบ`, `ใช้ <p-status-tag status="${hit[1]}" />`);
