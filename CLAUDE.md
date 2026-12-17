@@ -163,7 +163,7 @@ src/
 
 ## Component contracts (ทดลอง)
 
-`contracts/` เก็บสัญญาของ component กลาง (ตอนนี้มี `p-status-tag`) และ `rules.json` กฎของหน้าหุ่นจำลอง ดัดแปลงจาก Southleft ds-contracts
+`contracts/` เก็บสัญญาของ component กลาง (ตอนนี้มี `p-status-tag` และ `p-row-actions`) และ `rules.json` กฎของหน้าหุ่นจำลอง ดัดแปลงจาก Southleft ds-contracts
 - ก่อนใช้ component ที่มี contract อ่าน `contracts/<ชื่อ>.contract.json` ก่อน: prop ที่ใช้ได้ ค่า enum ความหมายของแต่ละค่า (`values`) ข้อห้าม (`usage.dont`, `constraints`) และตัวอย่าง
 - เขียนหรือแก้หน้าเสร็จ รัน `npm run check:contracts -- <โฟลเดอร์ของหน้า>` แล้วแก้ตามข้อความ "แก้:" จนผ่าน ก่อนบอกว่าเสร็จ
 - ถ้าไม่มี component หรือค่าที่ต้องใช้ ใส่ `<!-- GAP: สิ่งที่ขาด และเหตุผล -->` แล้วรายงานผู้ใช้ อย่าสร้างแท็กหรือแต่งสีเองให้ดูเหมือน

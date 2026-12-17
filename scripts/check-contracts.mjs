@@ -111,6 +111,8 @@ function checkHtml(file, raw, offsetLine = 0) {
   const rowActionRanges = elementRanges(html, 'p-row-actions');
   const exportRanges = elementRanges(html, 'p-export-button');
   const tableRanges = elementRanges(html, 'table');
+  // เซลล์ที่มี p-row-actions = คอลัมน์จัดการ
+  const actionCellRanges = elementRanges(html, 'td').filter(([a, b]) => /<p-row-actions\b/.test(html.slice(a, b)));
 
   // ข้อความและค่าที่ผู้ใช้เห็น
   for (const m of html.matchAll(/>([^<]+)</g)) {
@@ -157,6 +159,7 @@ function checkHtml(file, raw, offsetLine = 0) {
 
     if (['mat-icon', 'lucide-icon', 'lucide-angular', 'fa-icon'].includes(lname)) add('icon-set', file, line, `<${name}> ไม่ใช่ชุดไอคอนของระบบ`);
     if (lname === 'ngx-ui-loader' || lname === 'p-route-progress') add('no-page-loader', file, line, `<${name}> อยู่ในหน้า`);
+    if ((lname === 'p-confirmdialog' || lname === 'p-confirmpopup') ) add('row-actions', file, line, `<${name}> อยู่ในหน้า`, 'ป๊อปอัปยืนยันลบมาจาก p-staff-layout และ p-row-actions แล้ว ลบแท็กนี้ออก');
     if (lname === 'p-table') add('simple-table', file, line, '<p-table> ใช้ในหน้า', 'ใช้ <table class="p-simple-table">');
     if (lname === 'table' && !/(^|\s)p-simple-table(\s|$)/.test(attr('class')?.value ?? '')) add('simple-table', file, line, '<table> ไม่มี class p-simple-table');
 
@@ -167,7 +170,8 @@ function checkHtml(file, raw, offsetLine = 0) {
       const icon = attr('icon')?.value ?? '';
       const label = attr('label')?.value ?? innerText(html, t);
       if ((/ส่งออก|export/i.test(label) || /pi-download/.test(icon)) && !inside(exportRanges, t.index)) add('export-button', file, line, `<${name}> ปุ่มส่งออกสร้างเอง`, 'ใช้ <p-export-button />');
-      if (/pi-(eye|pencil|trash)\b/.test(icon) && inside(tableRanges, t.index) && !inside(rowActionRanges, t.index)) add('row-actions', file, line, 'ปุ่มดู แก้ไข ลบ ในตารางวางเอง', 'ใช้ <p-row-actions itemLabel="..." />');
+      if (inside(actionCellRanges, t.index)) add('row-actions', file, line, `<${name}> วางปุ่มเองในคอลัมน์จัดการ`, 'ใช้ <p-row-actions actions="..." itemLabel="..." /> อย่างเดียว ปุ่มที่ไม่รองรับให้ใส่ comment GAP');
+      else if (/pi-(eye|pencil|trash)\b/.test(icon) && inside(tableRanges, t.index) && !inside(rowActionRanges, t.index)) add('row-actions', file, line, 'ปุ่มดู แก้ไข ลบ ในตารางวางเอง', 'ใช้ <p-row-actions itemLabel="..." />');
     }
 
     // ป้ายสถานะที่ทำด้วย p-tag

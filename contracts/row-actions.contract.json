@@ -1,0 +1,116 @@
+{
+  "$schema": "./contract.schema.json",
+  "id": "btfp.row-actions",
+  "name": "Row Actions",
+  "version": "1.0.0",
+  "status": "stable",
+  "description": "ปุ่มจัดการท้ายแถวตาราง ดู แก้ไข ลบ เป็นปุ่มไอคอน ระบบเรียงลำดับ ดู แก้ไข ลบ ให้เสมอ ปุ่มลบเปิดป๊อปอัปยืนยันเอง",
+  "selector": "p-row-actions",
+  "props": [
+    {
+      "name": "actions",
+      "description": "ปุ่มที่แสดง คั่นด้วยจุลภาค ใส่ลำดับไหนก็ได้ ระบบเรียงเป็น ดู แก้ไข ลบ ให้ ไม่ใส่ = แสดงครบ 3 ปุ่ม",
+      "type": {
+        "list": [
+          "view",
+          "edit",
+          "delete"
+        ]
+      },
+      "default": "view,edit,delete",
+      "values": {
+        "view": {
+          "label": "ดูรายละเอียด",
+          "icon": "pi-eye",
+          "severity": "secondary"
+        },
+        "edit": {
+          "label": "แก้ไข",
+          "icon": "pi-pencil",
+          "severity": "secondary"
+        },
+        "delete": {
+          "label": "ลบ",
+          "icon": "pi-trash",
+          "severity": "danger",
+          "confirm": "ต้องการลบ {itemLabel} ใช่หรือไม่ ลบแล้วจะกู้คืนไม่ได้"
+        }
+      },
+      "bindings": {
+        "code": {
+          "input": "actions"
+        },
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Actions"
+        }
+      }
+    },
+    {
+      "name": "itemLabel",
+      "description": "ชื่อรายการที่แสดงในป๊อปอัปยืนยันลบ ใส่ชื่อหรือเลขที่ของแถวนั้น",
+      "type": {
+        "string": "text"
+      },
+      "default": "รายการนี้",
+      "bindings": {
+        "code": {
+          "input": "itemLabel"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "view"
+    },
+    {
+      "name": "edit"
+    },
+    {
+      "name": "delete",
+      "description": "ส่งหลังผู้ใช้กดยืนยันในป๊อปอัปเท่านั้น"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "only-three-actions",
+      "rule": "รองรับแค่ ดู แก้ไข ลบ ปุ่มอื่นยังไม่รองรับ"
+    },
+    {
+      "id": "no-disabled",
+      "rule": "ยังไม่มีสถานะปิดปุ่ม (disabled) หรือ tooltip เหตุผล ปุ่มที่ไม่ให้กดให้ไม่ใส่ใน actions"
+    },
+    {
+      "id": "confirm-built-in",
+      "rule": "ป๊อปอัปยืนยันลบมาจาก p-confirmdialog ใน p-staff-layout ห้ามใส่ p-confirmdialog หรือ p-dialog ยืนยันลบเองในหน้า"
+    }
+  ],
+  "usage": {
+    "do": [
+      "ใช้ในคอลัมน์ \"จัดการ\" ซึ่งเป็นคอลัมน์สุดท้ายของ .p-simple-table",
+      "ใส่ actions เฉพาะปุ่มที่แถวนั้นทำได้",
+      "ใส่ itemLabel เป็นชื่อหรือเลขที่ของแถวนั้น"
+    ],
+    "dont": [
+      "วางปุ่มไอคอน pi-eye pi-pencil pi-trash หรือ p-button เองในคอลัมน์จัดการ",
+      "เพิ่มปุ่มอื่นข้าง p-row-actions หรือทำเมนู ⋮ เอง ถ้าต้องการปุ่มที่ไม่รองรับให้ใส่ comment GAP แล้วรายงาน",
+      "สลับลำดับปุ่ม",
+      "ทำป๊อปอัปยืนยันลบเอง"
+    ]
+  },
+  "examples": [
+    "<td class=\"p-simple-table__actions\"><p-row-actions itemLabel=\"69-0012\" /></td>",
+    "<p-row-actions actions=\"view\" itemLabel=\"69-0015\" />"
+  ],
+  "bindings": {
+    "figma": {
+      "component": "Domain/Table Row Actions"
+    },
+    "code": {
+      "importPath": "src/app/shared/ui",
+      "export": "RowActions",
+      "source": "src/app/shared/ui/row-actions/row-actions.ts"
+    }
+  }
+}
