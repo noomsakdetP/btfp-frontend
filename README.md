@@ -26,7 +26,11 @@ npm run storybook         # เปิด Storybook ที่ http://localhost:60
 npm run build             # build แอปไว้ที่ dist/
 npm run build-storybook   # build Storybook ไว้ที่ storybook-static/
 npm run check:tokens      # ตรวจว่าชื่อ token ชนกับตัวแปรของ PrimeNG ไหม (รันเมื่อเพิ่ม token หรืออัปเกรด PrimeNG)
+npm test                  # รันเทสต์ (Vitest) แบบเฝ้าไฟล์ แก้แล้วรันซ้ำเอง กด q เพื่อออก
+npm test -- --watch=false # รันเทสต์รอบเดียวแล้วจบ (แบบเดียวกับ GitLab CI)
 ```
+
+เทสต์อยู่ข้างไฟล์ component ชื่อ `*.spec.ts` เช่น `src/app/shared/ui/row-actions/row-actions.spec.ts` GitLab CI รันเทสต์และ build ทุก MR ถ้าไม่ผ่าน ห้าม merge
 
 **ใช้ `npm ci` ไม่ใช้ `npm install`** ตอน clone ครั้งแรก หลัง `git pull` และหลังสลับ branch
 `npm ci` ลบ `node_modules` แล้วติดตั้งใหม่ตรงตาม `package-lock.json` ไม่แก้ lock file เอง ส่วน `npm install <ชื่อแพ็กเกจ>` ใช้เฉพาะตอนตั้งใจเพิ่มหรืออัปเดตแพ็กเกจ แล้ว commit `package-lock.json` ด้วย

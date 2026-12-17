@@ -223,24 +223,26 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 
 ป้ายสถานะมี 14 สถานะ ใช้ `<p-status-tag status="..." />` อย่างเดียว ได้สี ไอคอน และข้อความตาม Figma ไม่ต้องเลือกสีเอง ค่าทั้งหมดอยู่ที่ `BTFP_STATUS` ใน `status-tag.ts`
 
+ไอคอนตรงกับ Figma Library (Domain/Status Badge) ตรวจแล้ว 16 ธ.ค. 2569 และมีเทสต์ใน `status-tag.spec.ts` คุมให้ตรงกับ `BTFP_STATUS`
+
 ขนาดตาม Figma: สูง 32 มุมมน ขอบซ้ายขวา 8 ไอคอน 16 Sarabun Medium 14 สีพื้น /50 เส้นขอบ /200 ตัวอักษร /700 (yellow ใช้ /800)
 
 | สถานะ (Figma variant) | `status=` | ข้อความ | สี | ไอคอน |
 | --- | --- | --- | --- | --- |
-| Draft | `draft` | ฉบับร่าง | cool-gray | pencil |
-| Send | `send` | ส่งแล้ว รอการตรวจสอบ | blue (info) | send |
-| Review | `review` | รอการพิจารณา | navy | hourglass |
-| Suspend | `suspend` | ไม่ผ่าน รอแก้ไข | yellow (warn) | rotate-ccw |
-| Docs Incomplete | `docs-incomplete` | เอกสารไม่ครบ รอแก้ไข | yellow (warn) | circle-alert |
-| Not Qualified | `not-qualified` | ไม่ผ่านคุณสมบัติ | red (danger) | ban |
-| Reject | `reject` | ไม่อนุมัติ | red (danger) | circle-x |
-| Passed Check | `passed-check` | ผ่านการตรวจสอบ | teal | circle-check |
-| Board | `board` | ผ่านความเห็นชอบ เสนอบอร์ด กสทช. | teal | landmark |
-| Submitted | `submitted` | อนุมัติ | green (success) | circle-check |
-| In Progress | `in-progress` | ดำเนินโครงการ | teal | list-checks |
-| Awaiting Disbursement | `awaiting-disbursement` | รอเบิกจ่าย | navy | wallet |
-| Delayed | `delayed` | ล่าช้า | orange | calendar-clock |
-| Closed | `closed` | ปิดโครงการ | cool-gray | clipboard-check |
+| Draft | `draft` | ฉบับร่าง | cool-gray | `pi-pencil` |
+| Send | `send` | ส่งแล้ว รอการตรวจสอบ | blue (info) | `pi-send` |
+| Review | `review` | รอการพิจารณา | navy | `pi-hourglass` |
+| Suspend | `suspend` | ไม่ผ่าน รอแก้ไข | yellow (warn) | `pi-replay` |
+| Docs Incomplete | `docs-incomplete` | เอกสารไม่ครบ รอแก้ไข | yellow (warn) | `pi-exclamation-circle` |
+| Not Qualified | `not-qualified` | ไม่ผ่านคุณสมบัติ | red (danger) | `pi-ban` |
+| Reject | `reject` | ไม่อนุมัติ | red (danger) | `pi-times-circle` |
+| Passed Check | `passed-check` | ผ่านการตรวจสอบ | teal | `pi-check-circle` |
+| Board | `board` | ผ่านความเห็นชอบ เสนอบอร์ด กสทช. | teal | `pi-building-columns` |
+| Submitted | `submitted` | อนุมัติ | green (success) | `pi-check-circle` |
+| In Progress | `in-progress` | ดำเนินโครงการ | teal | `pi-list-check` |
+| Awaiting Disbursement | `awaiting-disbursement` | รอเบิกจ่าย | navy | `pi-wallet` |
+| Delayed | `delayed` | ล่าช้า | orange | `pi-calendar-clock` |
+| Closed | `closed` | ปิดโครงการ | cool-gray | `clipboard-check` (Icon กลาง icon/workflow/clipboard-check) |
 
 ---
 
