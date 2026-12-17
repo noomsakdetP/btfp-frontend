@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "btfp-component-contract",
+  "title": "สัญญาของ component กลาง (ดัดแปลงจาก Southleft ds-contracts)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "status",
+    "description",
+    "selector",
+    "props",
+    "usage",
+    "bindings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^btfp\\.[a-z0-9-]+$",
+      "description": "ชื่อถาวร ห้ามเปลี่ยน"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "selector": {
+      "type": "string",
+      "pattern": "^p-[a-z0-9-]+$"
+    },
+    "parent": {
+      "type": "string",
+      "description": "id ของ contract ที่ต้องครอบ component นี้"
+    },
+    "allowedIn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ไฟล์ที่ใช้ component นี้ได้ ไม่ใส่ = ใช้ได้ทุกที่"
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "type",
+          "bindings"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "enum"
+                ],
+                "properties": {
+                  "enum": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "list"
+                ],
+                "properties": {
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "string"
+                ],
+                "properties": {
+                  "string": {
+                    "enum": [
+                      "text",
+                      "icon",
+                      "url"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "boolean"
+                ],
+                "properties": {
+                  "boolean": {
+                    "const": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "number"
+                ],
+                "properties": {
+                  "number": {
+                    "const": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "default": {},
+          "required": {
+            "type": "boolean"
+          },
+          "bindings": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "input": {
+                    "type": "string"
+                  }
+                }
+              },
+              "figma": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "VARIANT",
+                      "BOOLEAN",
+                      "TEXT",
+                      "INSTANCE_SWAP"
+                    ]
+                  },
+                  "property": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "values": {
+            "type": "object",
+            "description": "ความหมายของค่า enum แต่ละค่า (ข้อความ สี ไอคอน)",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "payload": {}
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "accepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "do",
+        "dont"
+      ],
+      "properties": {
+        "do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dont": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "required": [
+        "figma",
+        "code"
+      ],
+      "properties": {
+        "figma": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "node": {
+              "type": "string"
+            },
+            "property": {
+              "type": "string"
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "required": [
+            "importPath",
+            "export",
+            "source"
+          ],
+          "properties": {
+            "importPath": {
+              "type": "string"
+            },
+            "export": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

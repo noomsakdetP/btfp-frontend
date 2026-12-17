@@ -16,6 +16,7 @@ npm run build             # ต้องผ่านก่อนบอกว่�
 npm run storybook         # :6006
 npm run build-storybook   # ต้องผ่านก่อนบอกว่างานเสร็จ
 npm run check:tokens      # ต้องผ่านเมื่อเพิ่ม/เปลี่ยน token หรืออัปเกรด PrimeNG
+npm run check:contracts   # ตรวจหน้าใน src/app/pages ตาม contracts/ (ทดลอง) ระบุไฟล์ได้ npm run check:contracts -- src/app/pages/<เมนู>
 npm test -- --watch=false # ต้องผ่านก่อนบอกว่างานเสร็จ (Vitest + jsdom ผ่าน @angular/build:unit-test)
 ```
 
@@ -159,6 +160,14 @@ src/
 11. **ฟอร์มเนื้อหา** ใช้หน้าเต็ม พร้อมแถบปุ่มบันทึกฉบับร่างด้านล่าง ไม่ใช้ Dialog
 12. ทุกลิงก์และปุ่มต้องไปที่ใดที่หนึ่ง เมนูที่ยังไม่ทำให้ไปหน้า placeholder (route `**`)
 13. ทุกหน้าใหม่ต้องมี route ใน `app.routes.ts` และ story ใน `Pages/`
+
+## Component contracts (ทดลอง)
+
+`contracts/` เก็บสัญญาของ component กลาง (ตอนนี้มี `p-status-tag`) และ `rules.json` กฎของหน้าหุ่นจำลอง ดัดแปลงจาก Southleft ds-contracts
+- ก่อนใช้ component ที่มี contract อ่าน `contracts/<ชื่อ>.contract.json` ก่อน: prop ที่ใช้ได้ ค่า enum ความหมายของแต่ละค่า (`values`) ข้อห้าม (`usage.dont`, `constraints`) และตัวอย่าง
+- เขียนหรือแก้หน้าเสร็จ รัน `npm run check:contracts -- <โฟลเดอร์ของหน้า>` แล้วแก้ตามข้อความ "แก้:" จนผ่าน ก่อนบอกว่าเสร็จ
+- ถ้าไม่มี component หรือค่าที่ต้องใช้ ใส่ `<!-- GAP: สิ่งที่ขาด และเหตุผล -->` แล้วรายงานผู้ใช้ อย่าสร้างแท็กหรือแต่งสีเองให้ดูเหมือน
+- แก้ `BTFP_STATUS` ต้องแก้ contract ให้ตรง เทสต์ `status-tag.contract.spec.ts` จะไม่ผ่านถ้าไม่ตรง
 
 ## Storybook MCP (ทดลอง)
 

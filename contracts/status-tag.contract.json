@@ -1,0 +1,188 @@
+{
+  "$schema": "./contract.schema.json",
+  "id": "btfp.status-tag",
+  "name": "Status Tag",
+  "version": "1.0.0",
+  "status": "stable",
+  "description": "ป้ายสถานะของข้อเสนอโครงการ ใส่ status อย่างเดียวได้สี ไอคอน และข้อความตาม Figma ครบ ห้ามเลือกสีเอง",
+  "selector": "p-status-tag",
+  "props": [
+    {
+      "name": "status",
+      "description": "สถานะของข้อเสนอโครงการตาม Figma 14 แบบ ระบบใส่ข้อความ สี และไอคอนให้เอง (ดู values) เลือกจากข้อความที่ต้องการแสดง",
+      "type": {
+        "enum": [
+          "draft",
+          "send",
+          "review",
+          "suspend",
+          "docs-incomplete",
+          "not-qualified",
+          "reject",
+          "passed-check",
+          "board",
+          "submitted",
+          "in-progress",
+          "awaiting-disbursement",
+          "delayed",
+          "closed"
+        ]
+      },
+      "bindings": {
+        "code": {
+          "input": "status"
+        },
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Status"
+        }
+      },
+      "values": {
+        "draft": {
+          "label": "ฉบับร่าง",
+          "severity": "secondary",
+          "icon": "pi-pencil"
+        },
+        "send": {
+          "label": "ส่งแล้ว รอการตรวจสอบ",
+          "severity": "info",
+          "icon": "pi-send"
+        },
+        "review": {
+          "label": "รอการพิจารณา",
+          "severity": "navy",
+          "icon": "pi-hourglass"
+        },
+        "suspend": {
+          "label": "ไม่ผ่าน รอแก้ไข",
+          "severity": "warn",
+          "icon": "pi-replay"
+        },
+        "docs-incomplete": {
+          "label": "เอกสารไม่ครบ รอแก้ไข",
+          "severity": "warn",
+          "icon": "pi-exclamation-circle"
+        },
+        "not-qualified": {
+          "label": "ไม่ผ่านคุณสมบัติ",
+          "severity": "danger",
+          "icon": "pi-ban"
+        },
+        "reject": {
+          "label": "ไม่อนุมัติ",
+          "severity": "danger",
+          "icon": "pi-times-circle"
+        },
+        "passed-check": {
+          "label": "ผ่านการตรวจสอบ",
+          "severity": "teal",
+          "icon": "pi-check-circle"
+        },
+        "board": {
+          "label": "ผ่านความเห็นชอบ เสนอบอร์ด กสทช.",
+          "severity": "teal",
+          "icon": "pi-building-columns"
+        },
+        "submitted": {
+          "label": "อนุมัติ",
+          "severity": "success",
+          "icon": "pi-check-circle"
+        },
+        "in-progress": {
+          "label": "ดำเนินโครงการ",
+          "severity": "teal",
+          "icon": "pi-list-check"
+        },
+        "awaiting-disbursement": {
+          "label": "รอเบิกจ่าย",
+          "severity": "navy",
+          "icon": "pi-wallet"
+        },
+        "delayed": {
+          "label": "ล่าช้า",
+          "severity": "orange",
+          "icon": "pi-calendar-clock"
+        },
+        "closed": {
+          "label": "ปิดโครงการ",
+          "severity": "secondary",
+          "icon": "clipboard-check"
+        }
+      }
+    },
+    {
+      "name": "severity",
+      "description": "สีของป้าย ใช้เฉพาะป้ายที่ไม่ใช่ 14 สถานะ",
+      "type": {
+        "enum": [
+          "info",
+          "success",
+          "warn",
+          "danger",
+          "secondary",
+          "navy",
+          "teal",
+          "orange"
+        ]
+      },
+      "bindings": {
+        "code": {
+          "input": "severity"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "description": "ไอคอน ใช้คู่กับ severity เท่านั้น",
+      "type": {
+        "string": "icon"
+      },
+      "bindings": {
+        "code": {
+          "input": "icon"
+        }
+      }
+    }
+  ],
+  "content": {
+    "allowed": true,
+    "description": "ข้อความของป้าย ใช้เฉพาะตอนไม่ใส่ status"
+  },
+  "usage": {
+    "do": [
+      "ใช้ <p-status-tag status=\"...\" /> อย่างเดียว ไม่ต้องใส่ข้อความ ระบบแสดงข้อความตาม values",
+      "เลือก status จากข้อความ (label) ที่ตรงกับ Figma หรือที่โจทย์ให้มา",
+      "ป้ายที่ไม่ใช่สถานะของข้อเสนอโครงการ (เช่น ประเภททุน) ใช้ severity + ข้อความระหว่างแท็ก"
+    ],
+    "dont": [
+      "ใส่ severity หรือ icon คู่กับ status",
+      "ใส่ข้อความระหว่างแท็กคู่กับ status",
+      "ใช้ p-tag, pTag หรือ span แต่งสีเองแทนป้ายสถานะ",
+      "ตั้ง status ใหม่ที่ไม่อยู่ใน values ถ้าไม่มีสถานะที่ต้องการให้ใส่ comment GAP แล้วรายงาน"
+    ]
+  },
+  "bindings": {
+    "figma": {
+      "component": "Domain/Status Badge"
+    },
+    "code": {
+      "importPath": "src/app/shared/ui",
+      "export": "StatusTag",
+      "source": "src/app/shared/ui/status-tag/status-tag.ts"
+    }
+  },
+  "constraints": [
+    {
+      "id": "status-xor-severity",
+      "rule": "ใส่ status แล้วห้ามใส่ severity, icon หรือข้อความระหว่างแท็ก"
+    },
+    {
+      "id": "severity-needs-label",
+      "rule": "ไม่ใส่ status ต้องใส่ severity และข้อความระหว่างแท็ก"
+    }
+  ],
+  "examples": [
+    "<p-status-tag status=\"review\" />",
+    "<p-status-tag severity=\"info\">ทุนประเภท 1</p-status-tag>"
+  ]
+}
