@@ -5,6 +5,12 @@
 
 ---
 
+## 17 ธ.ค. 2569: Tag สีหมวดหมู่ purple pink cyan orange
+
+- ตาม Figma `DataDisplay/Tag` Tone=purple / pink / cyan / orange ใช้กับหมวดหมู่ เช่น ประเภททุน (ไม่ใช่สถานะ)
+- PrimeNG ไม่มี severity เหล่านี้ ใช้ `<p-tag value="..." styleClass="p-tag-purple" />` (`p-tag-pink` `p-tag-cyan` `p-tag-orange`) สีมาจาก token `--p-tag-<tone>-soft-*` ที่มีอยู่แล้ว
+- ดูได้ที่ Storybook "PrimeNG (ธีม กทปส.)/Data Display/Tag และ Chip" ประเภททุนไหนใช้สีไหนยังไม่ได้กำหนด
+
 ## 17 ธ.ค. 2569: แก้การพิมพ์วันที่ ปี พ.ศ. ใน p-datepicker
 
 - บั๊กเดิม: พิมพ์ "1 ม.ค. 2569" ระบบเก็บปี ค.ศ. 2569 (แสดงเป็น 3112) พิมพ์ "1/1/2569" หรือ "29 ก.พ. 2567" ไม่รับค่า (เลือกจากปฏิทินถูกอยู่แล้ว)

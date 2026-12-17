@@ -31,6 +31,7 @@ export class MyPage {}
 | --- | --- |
 | Tone=neutral | \`<p-tag severity="secondary" value="ทุนประเภท 1" />\` |
 | Tone=info / success / warning / danger | \`severity="info"\` / \`"success"\` / \`"warn"\` / \`"danger"\` |
+| Tone=purple / pink / cyan / orange (หมวดหมู่ เช่น ประเภททุน) | \`<p-tag value="ทุนประเภท 2" styleClass="p-tag-purple" />\` (\`p-tag-pink\` \`p-tag-cyan\` \`p-tag-orange\`) ไม่ใส่ severity เพราะ PrimeNG ไม่มีสีเหล่านี้ |
 | ตัวกรองที่ใช้อยู่ (Tag + ปุ่มลบ) | \`<p-chip label="..." removable>\` + \`<ng-template #removeicon><p-ui-icon name="pi-times" size="14" /></ng-template>\` |
 
 ป้าย**สถานะ** 14 แบบของข้อเสนอโครงการไม่ใช้ \`p-tag\` ให้ใช้ \`p-status-tag\` (ดู Components > Data Display > Status Tag)
@@ -44,6 +45,12 @@ export const Playground: StoryObj = tagPlayground;
 export const Tones: StoryObj = {
   name: "Tone",
   render: () => ({ template: rowOf(`<p-tag severity="secondary" value="ทุนประเภท 1" /><p-tag severity="info" value="ทุนประเภท 1" /><p-tag severity="success" value="ทุนประเภท 1" /><p-tag severity="warn" value="ทุนประเภท 1" /><p-tag severity="danger" value="ทุนประเภท 1" />`) }),
+};
+
+export const CategoryTones: StoryObj = {
+  name: "Tone หมวดหมู่ (ประเภททุน)",
+  parameters: { docs: { description: { story: 'สีสำหรับหมวดหมู่ ไม่ใช่สถานะ ใส่ผ่าน styleClass ประเภททุนไหนใช้สีไหนยังไม่ได้กำหนด' } } },
+  render: () => ({ template: rowOf(`<p-tag value="purple" styleClass="p-tag-purple" /><p-tag value="pink" styleClass="p-tag-pink" /><p-tag value="cyan" styleClass="p-tag-cyan" /><p-tag value="orange" styleClass="p-tag-orange" />`) }),
 };
 
 export const Chip: StoryObj = {

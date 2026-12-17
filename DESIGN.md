@@ -165,7 +165,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Forms/Radio | `p-radiobutton` | PrimeNG | 24px |
 | Forms/Toggle | `p-toggleswitch` | PrimeNG | 44x24 ตอนปิดพื้นขาวปุ่มเทา |
 | Forms/Segmented Control | `p-selectbutton` | PrimeNG | ปรับแล้ว (preset + `src/styles/_segmented.scss`) |
-| DataDisplay/Tag | `p-tag` / `p-chip` | PrimeNG | Tone secondary = `severity="secondary"` มุม 8 (`radius/tag`) มีเส้นขอบ สี soft มาจาก `--p-tag-*` Tone purple/pink/cyan/orange ยังไม่มี severity ใน PrimeNG ตัวกรองที่ใช้อยู่ใช้ `p-chip removable` + `<ng-template #removeicon><p-ui-icon name="x" size="14" /></ng-template>` |
+| DataDisplay/Tag | `p-tag` / `p-chip` | PrimeNG | Tone secondary = `severity="secondary"` มุม 8 (`radius/tag`) มีเส้นขอบ สี soft มาจาก `--p-tag-*` Tone purple/pink/cyan/orange (หมวดหมู่) ใส่ `styleClass="p-tag-purple"` (`-pink` `-cyan` `-orange`) เพราะ PrimeNG ไม่มี severity นี้ ประเภททุนไหนใช้สีไหนยังไม่ได้กำหนด ตัวกรองที่ใช้อยู่ใช้ `p-chip removable` + `<ng-template #removeicon><p-ui-icon name="x" size="14" /></ng-template>` |
 | DataDisplay/Avatar | `p-avatar` | PrimeNG | S 32 = ค่าเริ่มต้น, M 40 = `size="large"`, L 48 = `size="xlarge"` |
 | Feedback/Tooltip | `pTooltip` | PrimeNG | พื้น bg/inverse (navy/900) ตัวอักษร 12 |
 | Navigation/Breadcrumb | HTML ในหน้า | ทำแล้ว | `p-breadcrumb` ต้องใช้ข้อมูลแบบ binding จึงไม่ใช้ในหน้าหุ่นจำลอง |

@@ -12,6 +12,17 @@
 .p-tag-danger    { border-color: var(--p-danger-border); }
 .p-tag-secondary { border-color: var(--p-border-subtle); }
 
+// สีหมวดหมู่ (Figma: DataDisplay/Tag Tone=purple / pink / cyan / orange) ใช้กับประเภททุนและหมวดหมู่ ไม่ใช่สถานะ
+// p-tag ของ PrimeNG ไม่มี severity เหล่านี้ จึงใส่ผ่าน styleClass เช่น <p-tag value="ทุนประเภท 2" styleClass="p-tag-purple" />
+// Figma ไม่มีเส้นขอบ ใช้สีเดียวกับพื้นเพื่อให้สูงเท่าป้ายสีอื่น
+@each $tone in purple, pink, cyan, orange {
+  .p-tag-#{$tone} {
+    background: var(--p-tag-#{$tone}-soft-background);
+    color: var(--p-tag-#{$tone}-soft-color);
+    border-color: var(--p-tag-#{$tone}-soft-background);
+  }
+}
+
 // ตัวกรองที่ใช้อยู่ (p-chip) หน้าตาเหมือน Tag Tone=info
 .p-chip {
   border: 1px solid var(--p-info-border);
