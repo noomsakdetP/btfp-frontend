@@ -1,0 +1,20 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// ---------- 5.6 Segmented Control (p-selectbutton) ----------
+
+// กรอบเดียวพื้น bg/subtle มุม 12px ช่องห่างกัน 4px
+.p-selectbutton {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--p-border-default);
+  border-radius: 12px;
+  background: var(--p-bg-subtle);
+
+  .p-togglebutton {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+}

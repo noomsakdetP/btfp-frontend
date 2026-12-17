@@ -77,7 +77,7 @@ primitive ถูกซ่อนจากตัวเลือกสีใน Fig
 | Table | Sarabun Regular | 14 / 150% | ข้อมูลในตาราง |
 | Caption | Sarabun Regular | 12 / 150% | ข้อความช่วย หมายเหตุ |
 
-ใช้ในโค้ดเป็น class `.p-text-<ชื่อ>` เช่น `.p-text-h2` `.p-text-body-s-medium` `.p-text-caption` (อยู่ใน `src/styles.scss`)
+ใช้ในโค้ดเป็น class `.p-text-<ชื่อ>` เช่น `.p-text-h2` `.p-text-body-s-medium` `.p-text-caption` (อยู่ใน `src/styles/_typography.scss`)
 
 Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอักษร ขนาด น้ำหนัก) ชุดเดียวกับ token ในโค้ด
 
@@ -123,7 +123,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 
 มีสองชุด สีตามข้อความรอบข้างทั้งคู่ ขนาด 16, 20, 24 px
 
-ลูกศรลงและลูกศรขึ้น `pi-chevron-down` `pi-chevron-up` ใช้ขนาด 16 ทุกที่ (ช่องเลือก ปุ่มเมนู หัว accordion) ไอคอนในช่องกรอกทุกแบบ (ค้นหา ปฏิทิน ลูกศร วงหมุนตอนโหลด) ก็ใช้ 16 ยกเว้นปุ่มลบในชิป 14 ไอคอน svg ของ PrimeNG ตั้งเป็น 16 ไว้ใน `styles.scss` แล้ว
+ลูกศรลงและลูกศรขึ้น `pi-chevron-down` `pi-chevron-up` ใช้ขนาด 16 ทุกที่ (ช่องเลือก ปุ่มเมนู หัว accordion) ไอคอนในช่องกรอกทุกแบบ (ค้นหา ปฏิทิน ลูกศร วงหมุนตอนโหลด) ก็ใช้ 16 ยกเว้นปุ่มลบในชิป 14 ไอคอน svg ของ PrimeNG ตั้งเป็น 16 ไว้ใน `src/styles/_base.scss` แล้ว
 
 | ชุด | ใน Figma | ในโค้ด | ใช้เมื่อ |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Forms/Checkbox | `p-checkbox` (หน้าหุ่นจำลองใช้ `.p-native-checkbox`) | PrimeNG | 24px |
 | Forms/Radio | `p-radiobutton` | PrimeNG | 24px |
 | Forms/Toggle | `p-toggleswitch` | PrimeNG | 44x24 ตอนปิดพื้นขาวปุ่มเทา |
-| Forms/Segmented Control | `p-selectbutton` | PrimeNG | ปรับแล้ว (preset + `styles.scss`) |
+| Forms/Segmented Control | `p-selectbutton` | PrimeNG | ปรับแล้ว (preset + `src/styles/_segmented.scss`) |
 | DataDisplay/Tag | `p-tag` / `p-chip` | PrimeNG | Tone secondary = `severity="secondary"` มุม 8 (`radius/tag`) มีเส้นขอบ สี soft มาจาก `--p-tag-*` Tone purple/pink/cyan/orange ยังไม่มี severity ใน PrimeNG ตัวกรองที่ใช้อยู่ใช้ `p-chip removable` + `<ng-template #removeicon><p-ui-icon name="x" size="14" /></ng-template>` |
 | DataDisplay/Avatar | `p-avatar` | PrimeNG | S 32 = ค่าเริ่มต้น, M 40 = `size="large"`, L 48 = `size="xlarge"` |
 | Feedback/Tooltip | `pTooltip` | PrimeNG | พื้น bg/inverse (navy/900) ตัวอักษร 12 |
@@ -181,7 +181,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | --- | --- | --- | --- |
 | Domain/Status Badge | `p-status-tag` | ทำแล้ว | ครบ 14 สถานะ ใส่ `status="review"` ได้สี ไอคอน ข้อความตาม Figma ดูข้อ 4 |
 | Domain/KPI Stat Card | `p-kpi-card` | ทำแล้ว | Tone และ Trend ยังไม่ทำ ใน Figma Trend=neutral ไม่มีไอคอนหน้าข้อความรอง (เอาไอคอนขีดออก 16 ธ.ค. 2569) up/down มีไอคอนแนวโน้ม |
-| Domain/Table Header Cell, Table Cell, Data Table | `.p-simple-table` ใน `styles.scss` + `__money` (จำนวนเงิน ชิดขวา) `__check` `__actions` `__2line` (ต่อ API ใช้ `p-table` หรือ `@for`) | ทำแล้ว | แถว 56 px บรรทัดเดียว Storybook: Components/Data Display/Table ยังไม่มี Sort, skeleton |
+| Domain/Table Header Cell, Table Cell, Data Table | `.p-simple-table` ใน `src/styles/_table.scss` + `__money` (จำนวนเงิน ชิดขวา) `__check` `__actions` `__2line` (ต่อ API ใช้ `p-table` หรือ `@for`) | ทำแล้ว | แถว 56 px บรรทัดเดียว Storybook: Components/Data Display/Table ยังไม่มี Sort, skeleton |
 | Feedback/Progress Bar, Feedback/Loading Spinner | `p-progressbar` `p-progressspinner` (สีใน preset) + `p-route-progress` ใน `app.ts` | ทำแล้ว | โหลดหน้าและ API ใช้ ngx-ui-loader ตามค่าที่ BA เลือก (`BTFP_LOADER_CONFIG`): สีจาก token `--p-loading-*` (ผูก `--p-action-primary` `--p-bg-inverse` `--p-text-inverse`) เปลี่ยนเมนูแถบบน 3px + ชั้นทับพื้นเข้มเบลอ + แท่งเด้งกลางจอ แสดงอย่างน้อย 300 ms เรียก API ไม่ใช้ตัวโหลดกลาง แสดงที่ component (`<p-button loading>`, แถว `p-skeleton`) |
 | Domain/Table Row Actions | `p-row-actions` | ทำแล้ว | ดู แก้ไข ลบ ลบต้องยืนยัน |
 | Domain/Empty State | `p-empty-state` | ทำแล้ว | 4 แบบ: general, no-results, no-files, error |
@@ -203,8 +203,8 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Public/Section Header | `p-section-header` | ทำแล้ว | theme light / dark |
 | Public/Process Step | `p-process-step` | ทำแล้ว | |
 | Public/Project Showcase Card | `p-showcase-card` | ทำแล้ว | |
-| Public/Project Result Card | `p-result-card` | ทำแล้ว | |
-| Public/News Card | `p-news-card` | ทำแล้ว | |
+| Public/Project Result Card | | ลบแล้ว | ลูกค้าตัดหน้าผลงานทุน ลบออกจากหน้าแรกและโค้ด 16 ธ.ค. 2569 |
+| Public/News Card | | ลบแล้ว | ลูกค้าตัดหน้าข่าวสาร ลบออกจากหน้าแรกและโค้ด 16 ธ.ค. 2569 |
 | Public/Accordion Item | `<details>` ในหน้า | ทำแล้ว | หน้าหุ่นจำลองใช้ HTML ล้วน ต่อ API แล้วใช้ `p-accordion` ได้ |
 | Public/CTA Banner, Footer, Cookie Consent | ในหน้าแรก, `p-public-footer`, `p-public-layout` | ทำแล้ว | |
 | Public/Objective Card, Announcement Bar, Utility Bar | | ต้องทำ | |

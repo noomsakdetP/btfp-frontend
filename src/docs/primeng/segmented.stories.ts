@@ -29,7 +29,7 @@ export class MyPage {}
 | --- | --- |
 | Selected=first / second | \`<p-selectbutton [options]="..." [(ngModel)]="..." optionLabel="label" optionValue="value" [allowEmpty]="false" />\` |
 
-ใช้สลับมุมมอง 2 ถึง 3 แบบ เช่น หน้าเข้าสู่ระบบ "สำหรับผู้ขอรับทุน / สำหรับเจ้าหน้าที่" กรอบและช่องว่างระหว่างตัวเลือกกำหนดใน \`styles.scss\`
+ใช้สลับมุมมอง 2 ถึง 3 แบบ เช่น หน้าเข้าสู่ระบบ "สำหรับผู้ขอรับทุน / สำหรับเจ้าหน้าที่" กรอบและช่องว่างระหว่างตัวเลือกกำหนดใน \`src/styles/_segmented.scss\`
 `),
 };
 export default meta;

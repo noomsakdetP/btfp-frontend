@@ -39,7 +39,7 @@ export class MyPage {}
 **ข้อควรระวัง**
 
 - ปุ่มรองต้องใส่ \`severity="secondary"\` คู่กับ \`outlined\` เสมอ ถ้าใส่ \`outlined\` อย่างเดียวจะเป็นขอบสีน้ำเงินซึ่งไม่มีใน Figma
-- ปุ่ม Size S ใช้ตัวอักษร Regular 14 ส่วน M และ L ใช้ Medium 16 (ตั้งไว้ใน \`styles.scss\` แล้ว)
+- ปุ่ม Size S ใช้ตัวอักษร Regular 14 ส่วน M และ L ใช้ Medium 16 (ตั้งไว้ใน \`src/styles/_button.scss\` แล้ว)
 - ปุ่มที่มีแต่ไอคอนดูที่ Icon Button
 `),
 };

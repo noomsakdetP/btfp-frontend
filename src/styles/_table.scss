@@ -1,0 +1,96 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// =====================================================================
+// 4. ตาราง (Figma: Domain/Data Table, Table Header Cell, Table Cell)
+// ตารางข้อมูลทั่วไปใช้ HTML <table> + class นี้ (p-table ต้องส่งข้อมูลผ่าน binding ใช้ในหน้าหุ่นจำลองไม่ได้)
+// ความกว้างคอลัมน์ใส่ที่ <col class="w-[160px]"> และครอบด้วย <div class="overflow-x-auto"> ให้จอแคบเลื่อนซ้ายขวาได้
+// =====================================================================
+
+.p-simple-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--p-typography-table-size);
+  font-weight: var(--p-typography-table-weight);
+  line-height: var(--p-line-height-compact);
+
+  // เซลล์: สูง 56px ข้อความบรรทัดเดียว ยาวเกินตัดด้วย ... (ใส่ title ให้อ่านข้อความเต็ม)
+  th,
+  td {
+    height: var(--p-table-row);
+    padding: 0 var(--p-table-cell-padding-x);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-bottom: 1px solid var(--p-border-subtle);
+  }
+
+  // หัวตาราง: สูง 44px Body/S Medium
+  th {
+    height: var(--p-table-header-height);
+    background: var(--p-table-header-bg);
+    font-size: var(--p-typography-body-s-medium-size);
+    font-weight: var(--p-typography-body-s-medium-weight);
+    color: var(--p-text-primary);
+  }
+
+  tbody tr:hover {
+    background: var(--p-table-row-hover-bg);
+  }
+
+  // แถวที่เลือก: พื้นฟ้าอ่อนตามช่องเลือกในแถว ติ๊กออกแล้วกลับเป็นพื้นขาวเอง (CSS ล้วน ไม่ต้องใส่ class)
+  // ตอนต่อ API ใช้ <p-table> แถวที่เลือกได้สีจาก preset datatable.row
+  tbody tr:has(> .p-simple-table__check .p-native-checkbox:checked) {
+    background: var(--p-table-row-selected-bg);
+  }
+}
+
+// Type=checkbox: กว้าง 56px อยู่กลาง (ใส่ <col class="w-14">)
+.p-simple-table__check {
+  .p-simple-table & {
+    padding: 0;
+    text-align: center;
+  }
+}
+
+// Type=numeric: ใช้เฉพาะจำนวนเงิน ชิดขวา ตัวเลขกว้างเท่ากัน (ตัวเลขอื่นชิดซ้ายตามปกติ)
+.p-simple-table__money {
+  .p-simple-table & {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Type=actions: ชิดขวา ใส่ <p-row-actions>
+.p-simple-table__actions {
+  .p-simple-table & {
+    padding: var(--p-table-actions-padding);
+    text-align: right;
+  }
+}
+
+// Type=text-2line: บรรทัดบน Body/S Medium บรรทัดล่าง Caption แถวสูง 64px
+// <td class="p-simple-table__2line"><span>ชื่อ</span><span class="p-simple-table__sub">ข้อมูลรอง</span></td>
+.p-simple-table__2line {
+  .p-simple-table & {
+    height: var(--p-table-row-2line);
+
+    > span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    > span:first-child {
+      font-size: var(--p-typography-body-s-medium-size);
+      font-weight: var(--p-typography-body-s-medium-weight);
+      line-height: var(--p-line-height-body);
+      color: var(--p-text-primary);
+    }
+  }
+}
+.p-simple-table__sub {
+  font-size: var(--p-typography-caption-size);
+  line-height: var(--p-line-height-compact);
+  color: var(--p-text-secondary);
+}

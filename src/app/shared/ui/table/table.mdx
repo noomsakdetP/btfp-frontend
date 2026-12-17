@@ -5,7 +5,7 @@ import * as TableStories from './table.stories';
 
 # Table
 
-ตารางข้อมูล (Figma: Domain/Data Table, Domain/Table Header Cell, Domain/Table Cell) ใช้ HTML `<table>` ใส่ class `p-simple-table` ไม่ต้องเขียน CSS ของตารางในหน้าเอง สไตล์อยู่ใน `src/styles.scss` หมวด 4
+ตารางข้อมูล (Figma: Domain/Data Table, Domain/Table Header Cell, Domain/Table Cell) ใช้ HTML `<table>` ใส่ class `p-simple-table` ไม่ต้องเขียน CSS ของตารางในหน้าเอง สไตล์อยู่ใน `src/styles/_table.scss`
 
 ทำไมไม่ใช้ `p-table` ของ PrimeNG: `p-table` ต้องส่งข้อมูลผ่าน binding (`[value]`) ซึ่งหน้าหุ่นจำลองใช้ไม่ได้ ตอนต่อ API เปลี่ยนเป็น `p-table` แล้วใส่ class เดิมผ่าน `tableStyleClass` ดูหัวข้อ "ตอนต่อ API" ด้านล่าง
 

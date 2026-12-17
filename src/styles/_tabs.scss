@@ -1,0 +1,8 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// ---------- 5.5 Tabs (Figma: Navigation/Tabs) ----------
+
+// แท็บที่เลือกตัวหนา Medium
+.p-tab-active {
+  font-weight: var(--p-font-weight-medium);
+}

@@ -8,7 +8,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <div className="doc-section">
   <h2 className="doc-section-title">ธีมตั้งไว้ที่ไหน</h2>
-  <p className="doc-section-desc">ถ้า Figma เปลี่ยนค่า ให้แก้ที่ preset ก่อน แก้ styles.scss เฉพาะเมื่อ PrimeNG ไม่มี token ให้ปรับ</p>
+  <p className="doc-section-desc">ถ้า Figma เปลี่ยนค่า ให้แก้ที่ preset ก่อน แก้ไฟล์ใน src/styles/ (เช่น _button.scss) เฉพาะเมื่อ PrimeNG ไม่มี token ให้ปรับ</p>
 </div>
 
 <div className="doc-cards">
@@ -24,8 +24,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
   </div>
   <div className="doc-card">
     <span className="doc-card-label">ส่วนเสริม</span>
-    <code>src/styles.scss</code>
-    <span className="doc-card-text">สิ่งที่ preset ทำไม่ได้ เช่น เส้นขอบของ Tag, Segmented Control, ป้ายชื่อช่องกรอก .p-field</span>
+    <code>src/styles/</code>
+    <span className="doc-card-text">สิ่งที่ preset ทำไม่ได้ แยกไฟล์ตามกลุ่ม เช่น _tag.scss (เส้นขอบของ Tag), _segmented.scss, _field.scss (ป้ายชื่อช่องกรอก .p-field) รวมโหลดที่ src/styles.scss</span>
   </div>
   <div className="doc-card">
     <span className="doc-card-label">ภาษาไทย</span>

@@ -1,19 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { InputText } from 'primeng/inputtext';
-import { Select } from 'primeng/select';
-import { Tab, TabList, Tabs } from 'primeng/tabs';
 import {
   GrantCallCard,
   HeroBanner,
   HeroSlide,
   UiIcon,
-  NewsCard,
   ProcessStep,
-  ResultCard,
   SectionHeader,
   ShowcaseCard,
 } from '../../../shared/ui';
@@ -27,20 +20,11 @@ import {
   imports: [
     RouterLink,
     Button,
-    IconField,
-    InputIcon,
-    InputText,
-    Select,
-    Tabs,
-    TabList,
-    Tab,
     UiIcon,
     GrantCallCard,
     HeroBanner,
     HeroSlide,
-    NewsCard,
     ProcessStep,
-    ResultCard,
     SectionHeader,
     ShowcaseCard,
   ],

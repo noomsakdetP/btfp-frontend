@@ -1,0 +1,94 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// =====================================================================
+// 3. ฟอร์ม (Figma: Forms/*)
+// =====================================================================
+
+// ช่องกรอกแบบป้ายชื่อด้านบน ใช้ทั้งระบบ
+// <div class="p-field"><label>ชื่อ<span class="p-required">*</span></label> ช่องกรอก <p class="p-field__helper">...</p></div>
+.p-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-xs);
+  min-width: 0;
+
+  // ป้ายชื่อ Sarabun Medium 16 สี text/heading
+  // มีลิงก์ขวามือ (เช่น ลืมรหัสผ่าน?) ครอบป้ายชื่อกับลิงก์ด้วย <div class="p-field__label-row">
+  > label,
+  > .p-field__label-row > label {
+    font-size: var(--p-typography-body-medium-size);
+    font-weight: var(--p-typography-body-medium-weight);
+    line-height: var(--p-line-height-body);
+    color: var(--p-text-heading);
+  }
+
+  // ช่องกรอกเต็มความกว้างของ field
+  .p-select,
+  .p-multiselect,
+  .p-autocomplete,
+  .p-inputnumber,
+  .p-datepicker,
+  .p-iconfield,
+  input {
+    width: 100%;
+  }
+}
+
+// แผงปฏิทินกว้าง 280px ทุกหน้า (Figma: DatePicker Panel)
+// หน้าเลือกเดือนและปีของ PrimeNG ไม่มีตารางกำหนดความกว้าง แผงจึงขยายเองถึงประมาณ 410px
+// แบบลอย PrimeNG ยังตั้ง min-width เท่าช่องกรอก ถ้าช่องกว้างกว่า 280px แผงจะกว้างตามช่อง
+.p-datepicker-panel {
+  width: 280px;
+}
+
+// เครื่องหมาย * ช่องบังคับกรอก
+.p-required {
+  margin-left: 4px;
+  color: var(--p-danger-text);
+}
+
+// ข้อความช่วยใต้ช่อง
+.p-field__helper {
+  margin: 0;
+  font-size: var(--p-typography-caption-size);
+  line-height: var(--p-line-height-compact);
+  color: var(--p-text-secondary);
+}
+
+// ช่องกรอกจำนวนเงิน ชิดขวาเหมือนคอลัมน์เงินในตาราง (.p-simple-table__money) ตัวเลขกว้างเท่ากันให้หลักตรงกัน
+// <input pInputText class="p-input-money"> หรือ <p-inputnumber inputStyleClass="p-input-money">
+.p-input-money {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+// ข้อความผิดพลาดใต้ช่อง พร้อมไอคอน
+.p-field__error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--p-typography-caption-size);
+  line-height: var(--p-line-height-compact);
+  color: var(--p-danger-text);
+
+  p-ui-icon {
+    display: inline-flex;
+    color: var(--p-icon-danger);
+  }
+}
+
+// ลิงก์แบบปุ่มข้อความ
+.p-link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--p-font-weight-medium);
+  color: var(--p-action-link);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

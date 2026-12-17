@@ -233,7 +233,7 @@ export const ThemePreset = definePreset(Aura, {
       },
       activeBar: { height: '3px', background: '{primary.700}' },
     },
-    // Figma: DataDisplay/Tag มุม 8px (radius/tag) สูง 32px ตัวอักษร Regular 14 (เส้นขอบอยู่ใน styles.scss เพราะ p-tag ไม่มี token เส้นขอบ)
+    // Figma: DataDisplay/Tag มุม 8px (radius/tag) สูง 32px ตัวอักษร Regular 14 (เส้นขอบอยู่ใน src/styles/_tag.scss เพราะ p-tag ไม่มี token เส้นขอบ)
     tag: {
       root: { fontSize: '0.875rem', fontWeight: '400', padding: '0.25rem 0.5rem', gap: '0.25rem', borderRadius: '8px', roundedBorderRadius: '9999px' },
       icon: { size: '1rem' },

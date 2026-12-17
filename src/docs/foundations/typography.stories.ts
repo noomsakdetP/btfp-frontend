@@ -8,7 +8,7 @@ const meta: Meta = {
   decorators: [foundationImports],
   parameters: { backgrounds: { default: 'white' }, docs: { description: { component: `Text Styles จาก Figma 13 แบบ หัวข้อใช้ **IBM Plex Sans Thai** เนื้อหาใช้ **Sarabun** (โหลดจาก \`@fontsource\` ในโปรเจกต์ ไม่ใช้ Google Fonts)
 
-ใส่ class ตามชื่อ Text Style ได้เลย กำหนดไว้ใน \`src/styles.scss\`
+ใส่ class ตามชื่อ Text Style ได้เลย กำหนดไว้ใน \`src/styles/_typography.scss\`
 
 \`\`\`html
 <h2 class="p-text-h2">ข้อเสนอโครงการ</h2>

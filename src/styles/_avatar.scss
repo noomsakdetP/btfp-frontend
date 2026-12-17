@@ -1,0 +1,7 @@
+// โหลดจาก src/styles.scss ภายใน @layer app (ใช้ meta.load-css) ห้ามใส่ @layer ในไฟล์นี้
+
+// ---------- 5.7 Avatar ----------
+
+.p-avatar {
+  border: 1px solid var(--p-border-subtle);
+}
