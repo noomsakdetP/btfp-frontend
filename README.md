@@ -10,7 +10,8 @@
 
 เอกสารอื่น
 - [`DESIGN.md`](DESIGN.md) แนวทางการออกแบบ: สี ตัวอักษร component สถานะ รูปแบบหน้า
-- [`CLAUDE.md`](CLAUDE.md) กฎการเขียนโค้ด โครงสร้างโฟลเดอร์ หน้าที่ทำแล้ว (สำหรับคนและ AI)
+- [`CLAUDE.md`](CLAUDE.md) กฎการเขียนโค้ดและโครงสร้างโฟลเดอร์ (รวมตารางหน้าที่ทำแล้ว) ใช้ทั้งคนและ AI
+- เรื่องที่ dev ต้องรู้ตอนต่อ API อยู่ในไฟล์นี้ หัวข้อ [สำหรับ dev](#สำหรับ-dev)
 - [`CHANGELOG.md`](CHANGELOG.md) สิ่งที่เปลี่ยนในแต่ละรอบ
 
 ---
@@ -39,6 +40,42 @@ npm test -- --watch=false # รันเทสต์รอบเดียวแ�
 **เครื่อง Windows ที่บริษัทบล็อก PowerShell script:** ให้เปิด **Command Prompt (cmd)** แล้วรันคำสั่งเดิม ไม่ต้องใช้ PowerShell
 
 ไฟล์ `.npmrc` ตั้ง `legacy-peer-deps=true` ไว้แล้ว เพราะ npm 10 มีบั๊กตอนติดตั้ง peer dependency ของ jsdom
+
+---
+
+## สำหรับ dev
+
+### ขั้นต่อไปตอนต่อ API
+
+หน้า B-20 (`src/app/pages/proposals/`) ตอนนี้เป็นหุ่นจำลอง ตอนต่อ API แนะนำลำดับนี้
+
+1. สร้าง service และ type ของข้อเสนอ เช่น `ProposalService.list(filter)`
+2. เปลี่ยน `<table class="p-simple-table">` ใน `proposal-list.html` เป็น `<p-table [value]="proposals()" [lazy]="true">` ใช้ความกว้างคอลัมน์ (`<col class="w-[...]">`) และ class เดิม แถวตัวอย่าง 6 แถวที่พิมพ์ไว้เปลี่ยนเป็นแถวเดียว
+3. `<input type="checkbox" class="p-native-checkbox">` (หัวตารางใช้ `is-indeterminate`) เปลี่ยนเป็น `<p-checkbox [binary]="true" [(ngModel)]>` หรือ selection ของ p-table
+4. `p-select` ที่ใช้ `placeholder="..." styleClass="p-mock-value"` แทนค่าที่เลือกไว้ ให้ใส่ `[options]` และ `[(ngModel)]` / `formControlName` แล้วลบ `styleClass="p-mock-value"` ออก
+5. Drawer ตัวกรอง (`/proposals/filters` ไฟล์ `proposal-filter-drawer/`) ย้ายมาไว้ในหน้า B-20 ใช้ `<p-drawer [(visible)]="filterOpen">` แทน attribute `open` แล้วลบ route ลูก `filters` ใน `app.routes.ts`
+6. ช่องหน่วยงานใน Drawer ตอนนี้เป็นช่องค้นหาธรรมดา (`<input pInputText>`) เปลี่ยนเป็น `p-autocomplete` ที่ค้นจาก API ตาม Figma (Forms/Autocomplete)
+7. ใช้ `@if` แสดง `p-empty-state` แทนตารางเมื่อไม่มีข้อมูล (ดูตัวอย่างที่ `/proposals/empty` ไฟล์ `proposal-list-empty/`) เลือก `type` ตามกรณี: ยังไม่มีข้อมูล (`general`), ค้นหาหรือกรองแล้วไม่พบ (`no-results`), โหลดไม่สำเร็จ (`error`) ส่วน `no-files` ใช้กับรายการไฟล์แนบ
+
+### วันที่แบบ พ.ศ.
+
+ใช้ `<p-datepicker appendTo="body">` ทุกที่ (import `DatePicker` จาก `primeng-buddhist-year-datepicker` และ `DatePickerDefaults` จาก `shared/ui`) ห้าม import `DatePicker` จาก `primeng/datepicker` ในหน้าเดียวกัน เพราะใช้ชื่อแท็กเดียวกัน
+
+- ผู้ใช้เห็นวันที่แบบราชการ (1 ม.ค. 2569) หัวปฏิทินและตารางเลือกปีเป็น พ.ศ.
+- ค่าใน `ngModel` / `FormControl` เป็น `Date` ปกติ (ค.ศ.) ส่ง API ได้เลยไม่ต้องแปลง
+- แพ็กเกจ `primeng-buddhist-year-datepicker` ล็อกรุ่น 21.0.2 เป็นสำเนา DatePicker ของ PrimeNG 21.0.6 (ไม่ได้แก้โค้ดภายในของ PrimeNG เอง) บั๊กที่ PrimeNG แก้ในรุ่นหลังจะไม่มีจนกว่าเจ้าของแพ็กเกจอัปเดต
+- ทดสอบแล้วใน Storybook (16 ธ.ค. 2569 กับ PrimeNG 21.1.10): เลือกวันจากปฏิทิน, เลือกปีแล้วเลือกเดือน, แสดงค่า 29 ก.พ. 2567 (ปีอธิกสุรทิน) ถูกต้อง และค่าที่เก็บเป็น ค.ศ.
+- **ข้อจำกัดที่ยังไม่แก้: พิมพ์วันที่เองยังไม่รองรับปี พ.ศ.** พิมพ์ "1 ม.ค. 2569" ระบบเก็บเป็นปี ค.ศ. 2569 (แสดงเป็น 3112) พิมพ์ "1/1/2569" หรือ "29 ก.พ. 2567" ไม่รับค่า ตอนนี้ให้ผู้ใช้เลือกจากปฏิทิน ต้องแก้ก่อนใช้งานจริง
+- **อัปเกรด PrimeNG** ต้องเช็กว่าแพ็กเกจมีรุ่นที่รองรับ แล้วเปิด Storybook หน้า "PrimeNG (ธีม กทปส.)/Forms/DatePicker" ทดสอบซ้ำ (เลือกวัน พิมพ์วันที่ เปลี่ยนปี) ดู checklist ใน `CLAUDE.md`
+
+### สิ่งที่ยังเป็นตัวแทน
+
+- **รูปภาพในหน้าแรก** (`public/images/landing/`: hero-slide, cover, showcase) เป็นภาพประกอบจาก Figma ความละเอียด 1 เท่า ถ้าจะใช้จริงควรได้ไฟล์ต้นฉบับ ภาพ Hero สไลด์แรกลบโลโก้และหัวข้อออกจากภาพใน Figma แล้ว (รูปห้ามมีตัวหนังสือตามกฎ CT-01) ควรได้ภาพต้นฉบับที่ไม่มีตัวหนังสือมาแทน
+- **โลโก้** (`public/brand/logo-nbtc.png`, `logo-btfp.png`) ดึงจาก Figma เป็น PNG ถ้าได้ไฟล์ SVG ต้นฉบับให้แทนที่
+- **เมนูที่ยังไม่ขึ้นโครง** เปิดหน้า "ยังไม่ได้ขึ้นโครง" (ลิงก์ไม่เสีย)
+  - ฝั่งเจ้าหน้าที่: ทุกเมนูในแถบซ้ายยกเว้นข้อเสนอโครงการ (route `**`)
+  - ฝั่งเว็บไซต์สาธารณะ: ทุกเมนูในแถบบนและท้ายเว็บยกเว้นหน้าแรกและเข้าสู่ระบบ (รายการ `PUBLIC_PENDING` ใน `app.routes.ts`)
+- **หน้าแรกทั้งหน้าเป็นเดโม** จะออกแบบใหม่ตาม mood and tone ที่ลูกค้าเคาะ ส่วน "ผลงานเด่น" และเมนู "ผลงานทุน" "ข่าวสาร" ยังอยู่ แม้ลูกค้าตัดหน้าข่าวสารและผลงานทุนแล้ว จะเคลียร์ตอนออกแบบใหม่
 
 ---
 
