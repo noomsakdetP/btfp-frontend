@@ -205,13 +205,17 @@ function checkHtml(file, raw, offsetLine = 0) {
         if (/^[\[(*]/.test(a.name) || GENERIC_ATTRS.test(an)) continue;
         const p = props.get(an);
         if (!p) {
-          add('contract-props', file, line, `<${name}> ไม่มี prop "${a.name}"`, `prop ที่ใช้ได้: ${contract.props.map((x) => x.name).join(', ')}`);
+          add('contract-props', file, line, `<${name}> ไม่มี prop "${a.name}"`, `prop ที่ใช้ได้: ${contract.props.filter((x) => x.availability?.code !== false).map((x) => x.name).join(', ')}`);
+          continue;
+        }
+        if (p.availability?.code === false) {
+          add('contract-props', file, line, `<${name} ${p.name}> มีใน Figma แล้วแต่โค้ดยังไม่มี`, 'ห้ามใช้ prop นี้และห้ามแก้ component กลางเอง ใส่ <!-- GAP: ... --> แล้วรายงานผู้ใช้');
           continue;
         }
         if (p.type.enum && !p.type.enum.includes(a.value ?? '')) add('contract-props', file, line, `<${name} ${p.name}="${a.value}"> ไม่มีค่านี้`, `ค่าที่ใช้ได้: ${p.type.enum.join(', ')}`);
         if (p.type.list) for (const v of (a.value ?? '').split(',').map((s) => s.trim()).filter(Boolean)) if (!p.type.list.includes(v)) add('contract-props', file, line, `<${name} ${p.name}> ไม่มีค่า "${v}"`, `ค่าที่ใช้ได้: ${p.type.list.join(', ')}`);
       }
-      for (const p of contract.props) if (p.required && !attr(p.name) && !attr(`[${p.name}]`)) add('contract-props', file, line, `<${name}> ขาด prop ${p.name}`);
+      for (const p of contract.props) if (p.availability?.code !== false && p.required && !attr(p.name) && !attr(`[${p.name}]`)) add('contract-props', file, line, `<${name}> ขาด prop ${p.name}`);
       if (contract.parent) {
         const parentSel = [...contracts.values()].find((c) => c.id === contract.parent)?.selector;
         if (parentSel && !inside(elementRanges(html, parentSel), t.index)) add('contract-placement', file, line, `<${name}> ต้องอยู่ใน <${parentSel}>`);

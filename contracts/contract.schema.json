@@ -179,6 +179,12 @@
                   },
                   "property": {
                     "type": "string"
+                  },
+                  "values": {
+                    "type": "object"
+                  },
+                  "description": {
+                    "type": "string"
                   }
                 }
               }
@@ -190,6 +196,19 @@
             "additionalProperties": {
               "type": "object"
             }
+          },
+          "availability": {
+            "type": "object",
+            "description": "prop นี้มีแล้วฝั่งไหน ไม่ใส่ = มีทั้งสองฝั่ง code: false = Figma มีแล้ว โค้ดยังไม่ทำ ห้ามใช้ในหน้า",
+            "properties": {
+              "figma": {
+                "type": "boolean"
+              },
+              "code": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
           }
         }
       }
@@ -285,6 +304,12 @@
               "type": "string"
             },
             "property": {
+              "type": "string"
+            },
+            "fileKey": {
+              "type": "string"
+            },
+            "componentSetKey": {
               "type": "string"
             }
           }

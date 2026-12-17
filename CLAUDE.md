@@ -34,8 +34,9 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 
 ## Figma
 
-- ไฟล์หลัก `pGyEKPXYJ054QjRLVHu2FD`
-- หน้า: Design System `0:1`, Front-end `32:1388` (ผู้ขอรับทุน), Back-end `60:7994` (เจ้าหน้าที่/ผู้บริหาร/admin), Mobile App `476:25411`
+- Library **BTFP Design System** `JYQ4JeosgcrRkzb3RYKU8q` แหล่งความจริงของ component, token และไอคอน (หน้า Foundations `3005:5529`, Icons `3005:5530`, Core Components `3005:5531`, Domain Components `3005:5532`, Public และ Navigation `3005:5533`, Brand `3005:5534`, Patterns `3005:5535`)
+- ไฟล์งาน `pGyEKPXYJ054QjRLVHu2FD` เก็บหน้าจอ
+- หน้าในไฟล์งาน: Design System `0:1` (ชุดเดิมก่อนแยก library), Front-end `32:1388` (ผู้ขอรับทุน), Back-end `60:7994` (เจ้าหน้าที่/ผู้บริหาร/admin), Mobile App `476:25411`
 - หน้าที่ทำแล้ว ดูตาราง "หน้าที่ทำแล้ว" ด้านล่าง
 - รหัสหน้าจอ (ชื่อเฟรม): F- ฝั่งผู้ขอรับทุน, B- หลังบ้าน, M- แอปมือถือ เลขเรียงตามลำดับใน Site Tree ป๊อปอัปและหน้าสถานะใช้เลขย่อยของหน้าหลัก (เช่น B-20.2 Drawer ของ B-20) เฟรมที่เลิกใช้ขึ้นต้นด้วย [เดิม] ไม่มีรหัส
   ชื่อเฟรมรูปแบบ `รหัส เรื่อง: หน้าจอหรือสถานะ` ห้ามใช้ "—" ในชื่อ

@@ -2,9 +2,9 @@
   "$schema": "./contract.schema.json",
   "id": "btfp.row-actions",
   "name": "Row Actions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
-  "description": "ปุ่มจัดการท้ายแถวตาราง ดู แก้ไข ลบ เป็นปุ่มไอคอน ระบบเรียงลำดับ ดู แก้ไข ลบ ให้เสมอ ปุ่มลบเปิดป๊อปอัปยืนยันเอง",
+  "description": "ปุ่มจัดการท้ายแถวตาราง ดู แก้ไข ลบ เป็นปุ่มไอคอน ระบบเรียงลำดับ ดู แก้ไข ลบ ให้เสมอ ปุ่มลบเปิดป๊อปอัปยืนยันเอง (ปุ่มลบแบบกดไม่ได้และเมนู ⋮ มีใน Figma แล้ว โค้ดยังไม่มี)",
   "selector": "p-row-actions",
   "props": [
     {
@@ -22,18 +22,30 @@
         "view": {
           "label": "ดูรายละเอียด",
           "icon": "pi-eye",
-          "severity": "secondary"
+          "severity": "secondary",
+          "figma": {
+            "kind": "BOOLEAN",
+            "property": "Show view"
+          }
         },
         "edit": {
           "label": "แก้ไข",
           "icon": "pi-pencil",
-          "severity": "secondary"
+          "severity": "secondary",
+          "figma": {
+            "kind": "BOOLEAN",
+            "property": "Show edit"
+          }
         },
         "delete": {
           "label": "ลบ",
           "icon": "pi-trash",
           "severity": "danger",
-          "confirm": "ต้องการลบ {itemLabel} ใช่หรือไม่ ลบแล้วจะกู้คืนไม่ได้"
+          "confirm": "ต้องการลบ {itemLabel} ใช่หรือไม่ ลบแล้วจะกู้คืนไม่ได้",
+          "figma": {
+            "kind": "BOOLEAN",
+            "property": "Show delete"
+          }
         }
       },
       "bindings": {
@@ -41,8 +53,8 @@
           "input": "actions"
         },
         "figma": {
-          "kind": "VARIANT",
-          "property": "Actions"
+          "kind": "BOOLEAN",
+          "description": "แต่ละค่าคือ boolean Show <ค่า> ของ Figma"
         }
       }
     },
@@ -56,6 +68,51 @@
       "bindings": {
         "code": {
           "input": "itemLabel"
+        }
+      }
+    },
+    {
+      "name": "deleteDisabledReason",
+      "description": "ใส่เมื่อรายการถูกใช้งานอยู่ ลบไม่ได้ ปุ่มลบแสดงเป็นสีจางกดไม่ได้ ชี้หรือโฟกัสแล้วขึ้น tooltip เป็นข้อความนี้ ไม่เปิดป๊อปอัปยืนยัน",
+      "type": {
+        "string": "text"
+      },
+      "availability": {
+        "figma": true,
+        "code": false
+      },
+      "bindings": {
+        "code": {
+          "input": "deleteDisabledReason"
+        },
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Delete",
+          "values": {
+            "(ไม่ใส่)": "enabled",
+            "(ใส่ข้อความ)": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "name": "more",
+      "description": "ปุ่ม ⋮ เปิดเมนูคำสั่งเพิ่มเติม ใช้เมื่อแถวมีคำสั่งเกิน 3 อย่าง รายการในเมนูยังไม่กำหนดใน Figma",
+      "type": {
+        "boolean": true
+      },
+      "default": false,
+      "availability": {
+        "figma": true,
+        "code": false
+      },
+      "bindings": {
+        "code": {
+          "input": "more"
+        },
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Show more"
         }
       }
     }
@@ -75,11 +132,11 @@
   "constraints": [
     {
       "id": "only-three-actions",
-      "rule": "รองรับแค่ ดู แก้ไข ลบ ปุ่มอื่นยังไม่รองรับ"
+      "rule": "ปุ่มแยกมีแค่ ดู แก้ไข ลบ คำสั่งอื่นต้องอยู่ในเมนู ⋮ (prop more) ซึ่งโค้ดยังไม่มี"
     },
     {
-      "id": "no-disabled",
-      "rule": "ยังไม่มีสถานะปิดปุ่ม (disabled) หรือ tooltip เหตุผล ปุ่มที่ไม่ให้กดให้ไม่ใส่ใน actions"
+      "id": "pending-in-code",
+      "rule": "prop ที่ availability.code เป็น false มีใน Figma แล้วแต่โค้ดยังไม่มี ห้ามใช้ในหน้า และห้ามแก้ p-row-actions เอง ให้ใส่ comment GAP แล้วรายงาน"
     },
     {
       "id": "confirm-built-in",
@@ -94,7 +151,8 @@
     ],
     "dont": [
       "วางปุ่มไอคอน pi-eye pi-pencil pi-trash หรือ p-button เองในคอลัมน์จัดการ",
-      "เพิ่มปุ่มอื่นข้าง p-row-actions หรือทำเมนู ⋮ เอง ถ้าต้องการปุ่มที่ไม่รองรับให้ใส่ comment GAP แล้วรายงาน",
+      "เพิ่มปุ่มอื่นข้าง p-row-actions หรือทำเมนู ⋮ เอง",
+      "ใช้ prop ที่โค้ดยังไม่มี (deleteDisabledReason, more) ให้ใส่ comment GAP แล้วรายงาน",
       "สลับลำดับปุ่ม",
       "ทำป๊อปอัปยืนยันลบเอง"
     ]
@@ -105,6 +163,9 @@
   ],
   "bindings": {
     "figma": {
+      "fileKey": "JYQ4JeosgcrRkzb3RYKU8q",
+      "nodeId": "250:104487",
+      "componentSetKey": "4ac37ebc7d25a22a81b8f124b20bc603f73fa7a2",
       "component": "Domain/Table Row Actions"
     },
     "code": {

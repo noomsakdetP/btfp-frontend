@@ -163,6 +163,9 @@
   },
   "bindings": {
     "figma": {
+      "fileKey": "JYQ4JeosgcrRkzb3RYKU8q",
+      "nodeId": "13:287",
+      "componentSetKey": "29ef5b878a55bdf21ad4e4e7d028039d649019bb",
       "component": "Domain/Status Badge"
     },
     "code": {

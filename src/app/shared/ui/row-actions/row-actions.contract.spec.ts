@@ -16,10 +16,19 @@ describe('contracts/row-actions.contract.json ตรงกับ RowActions', ()
   it('input, output และค่าเริ่มต้นใน contract มีอยู่จริง', () => {
     TestBed.configureTestingModule({ imports: [RowActions], providers: [ConfirmationService] });
     const cmp = TestBed.createComponent(RowActions).componentInstance as unknown as Record<string, () => unknown>;
-    for (const p of contract.props) {
+    for (const p of contract.props.filter((x) => x.availability?.code !== false)) {
       expect(typeof cmp[p.bindings.code.input]).toBe('function');
       expect(cmp[p.bindings.code.input]()).toBe(p.default);
     }
     for (const e of contract.events) expect(cmp[e.name]).toBeDefined();
   });
+
+  it('prop ที่ contract บอกว่าโค้ดยังไม่มี ต้องยังไม่มีจริง (ทำแล้วให้ลบ availability ใน contract)', () => {
+    TestBed.configureTestingModule({ imports: [RowActions], providers: [ConfirmationService] });
+    const cmp = TestBed.createComponent(RowActions).componentInstance as unknown as Record<string, unknown>;
+    for (const p of contract.props.filter((x) => x.availability?.code === false)) expect(cmp[p.bindings.code.input]).toBeUndefined();
+  });
+
+  // งานค้างฝั่งโค้ด: Figma มีแล้ว (Domain/Table Row Actions)
+  for (const p of contract.props.filter((x) => x.availability?.code === false)) it.todo(`ทำ ${p.name}: ${p.description}`);
 });
