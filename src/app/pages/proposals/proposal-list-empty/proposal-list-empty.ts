@@ -22,7 +22,7 @@ import { EmptyState, ExportButton, KpiCard } from '../../../shared/ui';
         <p>ประกาศทุนประจำปีงบประมาณ 2569 ครั้งที่ 1 แสดงเฉพาะข้อเสนอใน TOR ของสำนักท่าน</p>
       </div>
       <div class="flex shrink-0 flex-wrap gap-3">
-        <p-button outlined routerLink="/reports">
+        <p-button outlined severity="secondary" routerLink="/reports">
           <p-ui-icon name="pi-chart-bar" size="18" />
           <span>รายงาน</span>
         </p-button>

@@ -1,0 +1,28 @@
+{
+  "description": "กฎของหน้าหุ่นจำลอง (src/app/pages) ที่ AI และคนต้องทำตาม สรุปจาก CLAUDE.md enforcement: judge = scripts/check-contracts.mjs ตรวจให้ ไม่ผ่านคือผิด, agent = ตรวจด้วยตา",
+  "rules": [
+    { "id": "components-from-contracts", "enforcement": "judge", "statement": "แท็ก p-* ต้องเป็น component ใน contracts/ หรือ component ของ PrimeNG เท่านั้น ถ้าไม่มีให้รายงานว่าขาด อย่าสร้างแท็กเอง" },
+    { "id": "contract-props", "enforcement": "judge", "statement": "attribute ของ component กลางต้องอยู่ใน props ของ contract ค่า enum ต้องเป็นค่าที่ประกาศไว้ และต้องใส่ prop ที่ required" },
+    { "id": "contract-constraints", "enforcement": "judge", "statement": "ทำตาม constraints ของ contract เช่น p-status-tag ใส่ status แล้วห้ามใส่ severity หรือ icon" },
+    { "id": "contract-placement", "enforcement": "judge", "statement": "component ที่มี parent ต้องอยู่ใน parent นั้น component ที่มี allowedIn ห้ามใช้ในหน้า" },
+    { "id": "mockup-no-bindings", "enforcement": "judge", "statement": "ไฟล์ของหน้าห้ามมี [prop] (event) [(ngModel)] @if @for @switch {{ }} เขียนค่าเป็น attribute ธรรมดา" },
+    { "id": "no-forbidden-chars", "enforcement": "judge", "statement": "ข้อความบนหน้าจอห้ามมี — และ •" },
+    { "id": "no-screen-codes", "enforcement": "judge", "statement": "ห้ามแสดงรหัสหน้าจอ เช่น B-20 F-01 ให้ผู้ใช้เห็น" },
+    { "id": "tokens-only", "enforcement": "judge", "statement": "ห้ามใส่รหัสสีตรง (#hex rgb() hsl()) ใช้ var(--p-*) จาก src/styles/_tokens.scss" },
+    { "id": "page-scss-no-layout", "enforcement": "agent", "statement": "ไฟล์ .scss ของหน้าใส่ได้แค่สี ตัวอักษร เส้น ห้ามใส่ display grid flex padding margin gap ใช้ class ของ Tailwind ใน HTML แทน" },
+    { "id": "no-arbitrary-breakpoints", "enforcement": "judge", "statement": "ห้ามใช้ breakpoint แบบ min-[1440px]: ใช้ sm md lg xl wide 2xl" },
+    { "id": "secondary-button", "enforcement": "judge", "statement": "ปุ่ม secondary ใน Figma = outlined severity=\"secondary\" ห้ามใช้ outlined เฉย ๆ" },
+    { "id": "simple-table", "enforcement": "judge", "statement": "ตารางใช้ <table class=\"p-simple-table\"> ห้ามใช้ p-table หรือ table เปล่า" },
+    { "id": "row-actions", "enforcement": "judge", "statement": "ปุ่มดู แก้ไข ลบ ในตารางใช้ <p-row-actions> ห้ามวางปุ่มไอคอน pi-eye pi-pencil pi-trash เอง" },
+    { "id": "export-button", "enforcement": "judge", "statement": "ปุ่มส่งออกใช้ <p-export-button> ตัวเดียวทั้งระบบ" },
+    { "id": "datepicker", "enforcement": "judge", "statement": "p-datepicker ต้องใส่ appendTo=\"body\" และ import DatePicker จาก primeng-buddhist-year-datepicker ไม่ใช่ primeng/datepicker" },
+    { "id": "no-page-loader", "enforcement": "judge", "statement": "ห้ามใส่ <ngx-ui-loader> หรือ p-route-progress ในหน้า" },
+    { "id": "icon-set", "enforcement": "judge", "statement": "ไอคอนใช้ PrimeIcons (pi pi-ชื่อ) หรือ p-ui-icon เท่านั้น ห้ามใช้ชุดอื่น และ p-ui-icon ไม่ต้องใส่ strokeWidth" },
+    { "id": "status-tag", "enforcement": "agent", "statement": "สถานะของข้อเสนอโครงการใช้ <p-status-tag status=\"...\"> ห้ามใช้ p-tag หรือแต่งสีเอง" },
+    { "id": "date-format", "enforcement": "agent", "statement": "วันที่ในหน้าเขียนแบบ 1 ม.ค. 2569 ช่วงวันที่ 1 ก.ย. 2569 - 30 ก.ย. 2569" },
+    { "id": "money-align", "enforcement": "agent", "statement": "จำนวนเงินชิดขวา (p-simple-table__money, p-input-money) ตัวเลขอื่นชิดซ้าย" },
+    { "id": "kpi-single-row", "enforcement": "agent", "statement": "กลุ่มที่ Figma วางแถวเดียว เช่นการ์ด KPI ให้คงแถวเดียว จอแคบเลื่อนซ้ายขวา" },
+    { "id": "allow-needs-reason", "enforcement": "judge", "statement": "ยกเว้นกฎได้ทีละจุดด้วย <!-- check-contracts: allow <rule> เหตุผล --> ต้องมีเหตุผลเสมอ ใช้เมื่อแบบใน Figma ต่างจากกฎโดยตั้งใจ และแจ้งเจ้าของ contract" },
+    { "id": "gap-report", "enforcement": "agent", "statement": "ถ้าไม่มี component หรือ prop ที่ต้องใช้ ให้ใส่ comment <!-- GAP: สิ่งที่ขาด และเหตุผล --> แล้วรายงานผู้ใช้ อย่าแต่งเองให้ดูเหมือน" }
+  ]
+}

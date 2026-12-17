@@ -5,6 +5,22 @@
 
 ---
 
+## 17 ธ.ค. 2569: ทดลอง component contract (p-status-tag, p-row-actions)
+
+- `contracts/` เก็บสัญญาของ component กลาง ใช้แนวคิดจาก Southleft: contract เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนา
+- `npm run check:contracts` ตรวจหน้าใน `src/app/pages` ตาม contract และกฎของหน้าหุ่นจำลอง บอกจุดผิดพร้อมวิธีแก้ (ยังไม่ใส่ใน CI เพราะหน้าเดิมมีจุดผิด 3 จุด)
+- `npm run check:figma` เทียบ contract กับ snapshot ของ Figma library ใส่ใน GitLab CI job test แล้ว
+- เทสต์ `status-tag.contract.spec.ts` และ `row-actions.contract.spec.ts` เทียบโค้ดกับ contract
+- **งานค้างของ dev จาก Figma:** `p-row-actions` ยังไม่มีปุ่มลบแบบกดไม่ได้พร้อม tooltip (`deleteDisabledReason`) และปุ่ม ⋮ (`more`) ชื่อ input ยังเป็นข้อเสนอ คุยกันก่อนทำ
+- CLAUDE.md ชี้ Figma library `JYQ4JeosgcrRkzb3RYKU8q` เป็นแหล่งความจริงของ component
+- ผลการทดลองอยู่ใน `contracts/EXPERIMENT.md`
+- `check:contracts` ใส่ใน GitLab CI แล้ว แก้หน้าเดิม 2 จุดให้ผ่าน: หน้า placeholder ไม่แสดงรหัส B-20, ปุ่ม "รายงาน" ในหน้า `/proposals/empty` เป็น `outlined severity="secondary"` เหมือนหน้า `/proposals`
+- ปุ่ม "ส่งออกที่เลือก" ในแถบรายการที่เลือกของ `/proposals` เปลี่ยนเป็น `<p-export-button label="ส่งออกที่เลือก" size="small" />` (เลือกรูปแบบไฟล์ได้เหมือนทุกที่) `p-export-button` เพิ่ม input `size` ("small" สูง 32px)
+- `p-row-actions` ตามที่ตกลง: คำสั่งที่เกิน ดู แก้ไข ลบ (เช่น คัดลอก) อยู่ในเมนู ⋮ ไม่ทำเป็นปุ่มแยก เปิด ⋮ แล้วคอลัมน์กว้าง 160px (ปกติ 140px) Figma แก้แล้ว โค้ดยังไม่มี ⋮
+- เจ้าของ contract คือ Design Technologist (Noom) dev อยากเพิ่มหรือเปลี่ยน prop ให้เสนอที่เจ้าของ
+
+---
+
 ## 17 ธ.ค. 2569: แก้การพิมพ์วันที่ ปี พ.ศ. ใน p-datepicker
 
 - บั๊กเดิม: พิมพ์ "1 ม.ค. 2569" ระบบเก็บปี ค.ศ. 2569 (แสดงเป็น 3112) พิมพ์ "1/1/2569" หรือ "29 ก.พ. 2567" ไม่รับค่า (เลือกจากปฏิทินถูกอยู่แล้ว)

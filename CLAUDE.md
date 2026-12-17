@@ -16,6 +16,8 @@ npm run build             # ต้องผ่านก่อนบอกว่�
 npm run storybook         # :6006
 npm run build-storybook   # ต้องผ่านก่อนบอกว่างานเสร็จ
 npm run check:tokens      # ต้องผ่านเมื่อเพิ่ม/เปลี่ยน token หรืออัปเกรด PrimeNG
+npm run check:contracts   # ตรวจหน้าใน src/app/pages ตาม contracts/ (CI รันทุก MR) ระบุไฟล์ได้ npm run check:contracts -- src/app/pages/<เมนู>
+npm run check:figma       # เทียบ contracts/ กับ snapshot ของ Figma library (CI รันทุก MR) วิธีอ่าน snapshot ใหม่ดู contracts/FIGMA-CHECK.md
 npm test -- --watch=false # ต้องผ่านก่อนบอกว่างานเสร็จ (Vitest + jsdom ผ่าน @angular/build:unit-test)
 ```
 
@@ -33,8 +35,9 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 
 ## Figma
 
-- ไฟล์หลัก `pGyEKPXYJ054QjRLVHu2FD`
-- หน้า: Design System `0:1`, Front-end `32:1388` (ผู้ขอรับทุน), Back-end `60:7994` (เจ้าหน้าที่/ผู้บริหาร/admin), Mobile App `476:25411`
+- Library **BTFP Design System** `JYQ4JeosgcrRkzb3RYKU8q` แหล่งความจริงของ component, token และไอคอน (หน้า Foundations `3005:5529`, Icons `3005:5530`, Core Components `3005:5531`, Domain Components `3005:5532`, Public และ Navigation `3005:5533`, Brand `3005:5534`, Patterns `3005:5535`)
+- ไฟล์งาน `pGyEKPXYJ054QjRLVHu2FD` เก็บหน้าจอ
+- หน้าในไฟล์งาน: Design System `0:1` (ชุดเดิมก่อนแยก library), Front-end `32:1388` (ผู้ขอรับทุน), Back-end `60:7994` (เจ้าหน้าที่/ผู้บริหาร/admin), Mobile App `476:25411`
 - หน้าที่ทำแล้ว ดูตาราง "หน้าที่ทำแล้ว" ด้านล่าง
 - รหัสหน้าจอ (ชื่อเฟรม): F- ฝั่งผู้ขอรับทุน, B- หลังบ้าน, M- แอปมือถือ เลขเรียงตามลำดับใน Site Tree ป๊อปอัปและหน้าสถานะใช้เลขย่อยของหน้าหลัก (เช่น B-20.2 Drawer ของ B-20) เฟรมที่เลิกใช้ขึ้นต้นด้วย [เดิม] ไม่มีรหัส
   ชื่อเฟรมรูปแบบ `รหัส เรื่อง: หน้าจอหรือสถานะ` ห้ามใช้ "—" ในชื่อ
@@ -62,6 +65,9 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 .mcp.json                            MCP ของ Claude Code: Storybook MCP (http://localhost:6006/mcp)
 .vscode/mcp.json                     MCP ของ VS Code: Angular CLI MCP (npx @angular/cli mcp)
 scripts/check-tokens.mjs             npm run check:tokens ตรวจชื่อ token ชนกับ PrimeNG
+scripts/check-contracts.mjs          npm run check:contracts ตรวจหน้าตาม contracts/
+scripts/check-figma.mjs              npm run check:figma เทียบ contracts/ กับ snapshot ของ Figma
+contracts/                           contract ของ component กลาง, rules.json, figma/ (snapshot + โค้ดอ่าน Figma), FIGMA-CHECK.md, EXPERIMENT.md
 public/
   brand/                             โลโก้ กสทช. และ กทปส. (PNG ชั่วคราว รอ SVG)
   images/landing/                    รูปของหน้าแรกสาธารณะ
@@ -159,6 +165,19 @@ src/
 11. **ฟอร์มเนื้อหา** ใช้หน้าเต็ม พร้อมแถบปุ่มบันทึกฉบับร่างด้านล่าง ไม่ใช้ Dialog
 12. ทุกลิงก์และปุ่มต้องไปที่ใดที่หนึ่ง เมนูที่ยังไม่ทำให้ไปหน้า placeholder (route `**`)
 13. ทุกหน้าใหม่ต้องมี route ใน `app.routes.ts` และ story ใน `Pages/`
+
+## Component contracts (ทดลอง)
+
+`contracts/` เก็บสัญญาของ component กลาง (ตอนนี้มี `p-status-tag` และ `p-row-actions`) และ `rules.json` กฎของหน้าหุ่นจำลอง ดัดแปลงจาก Southleft ds-contracts
+- **เจ้าของ contract คือ Design Technologist (Noom)** แก้ contract ต้องผ่านเจ้าของ dev รับผิดชอบโค้ดให้ตรง contract ถ้าอยากเพิ่มหรือเปลี่ยน prop ให้เสนอมาที่เจ้าของ อย่าแก้เอง
+- แบบใน Figma ต่างจากกฎโดยตั้งใจ ยกเว้นทีละจุดด้วย `<!-- check-contracts: allow <rule> เหตุผล -->` เหนือแท็กนั้น แล้วแจ้งเจ้าของ contract
+- ก่อนใช้ component ที่มี contract อ่าน `contracts/<ชื่อ>.contract.json` ก่อน: prop ที่ใช้ได้ ค่า enum ความหมายของแต่ละค่า (`values`) ข้อห้าม (`usage.dont`, `constraints`) และตัวอย่าง
+- เขียนหรือแก้หน้าเสร็จ รัน `npm run check:contracts -- <โฟลเดอร์ของหน้า>` แล้วแก้ตามข้อความ "แก้:" จนผ่าน ก่อนบอกว่าเสร็จ
+- ถ้าไม่มี component หรือค่าที่ต้องใช้ ใส่ `<!-- GAP: สิ่งที่ขาด และเหตุผล -->` แล้วรายงานผู้ใช้ อย่าสร้างแท็กหรือแต่งสีเองให้ดูเหมือน
+- แก้ `BTFP_STATUS` ต้องแก้ contract ให้ตรง เทสต์ `status-tag.contract.spec.ts` จะไม่ผ่านถ้าไม่ตรง
+- contract เป็นตัวหลัก Figma library กับโค้ดเป็นสำเนา: เทสต์ `*.contract.spec.ts` เทียบโค้ด, `npm run check:figma` เทียบ Figma (ผ่าน snapshot ใน `contracts/figma/`)
+- prop ที่มี `"availability": { "code": false }` คือ Figma มีแล้วแต่โค้ดยังไม่ทำ ห้ามใช้ในหน้า ห้ามแก้ component กลางเพื่อเพิ่มเอง ให้ใส่ GAP แล้วรายงาน (ทำเสร็จแล้วค่อยลบ availability ออก)
+- ก่อนติด tag `design-*` อ่าน snapshot ของ Figma ใหม่ตาม `contracts/FIGMA-CHECK.md` แล้วรัน `npm run check:figma`
 
 ## Storybook MCP (ทดลอง)
 

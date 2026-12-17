@@ -38,6 +38,15 @@ describe('ExportButton (p-export-button)', () => {
     expect(button.getAttribute('aria-label')).toBe('ส่งออกที่เลือก');
   });
 
+  it('size="small" ทำให้ปุ่มเป็นขนาดเล็ก ไม่ใส่ = ขนาดปกติ', async () => {
+    const button = () => (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button().classList).not.toContain('p-button-sm');
+    fixture.componentRef.setInput('size', 'small');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(button().classList).toContain('p-button-sm');
+  });
+
   it('เมนูมี Excel, PDF, CSV ตามลำดับ (เหมือนกันทุกหน้า)', async () => {
     const items = await openMenu();
     expect(items.map((i) => i.textContent?.trim())).toEqual(['Excel (.xlsx)', 'PDF (.pdf)', 'CSV (.csv)']);

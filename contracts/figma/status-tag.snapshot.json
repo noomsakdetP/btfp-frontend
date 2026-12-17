@@ -1,0 +1,185 @@
+{
+  "readAt": "2026-12-17",
+  "readBy": "Figma MCP use_figma + contracts/figma/read-snapshot.js",
+  "fileKey": "JYQ4JeosgcrRkzb3RYKU8q",
+  "nodeId": "13:287",
+  "name": "Domain/Status Badge",
+  "properties": {
+    "Status": {
+      "type": "VARIANT",
+      "default": "draft",
+      "options": [
+        "send",
+        "review",
+        "suspend",
+        "not-qualified",
+        "reject",
+        "submitted",
+        "in-progress",
+        "delayed",
+        "closed",
+        "awaiting-disbursement",
+        "draft",
+        "docs-incomplete",
+        "passed-check",
+        "board"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "Status": "send"
+      },
+      "texts": [
+        "ส่งแล้ว รอการตรวจสอบ"
+      ],
+      "icons": [
+        "pi-send"
+      ]
+    },
+    {
+      "props": {
+        "Status": "review"
+      },
+      "texts": [
+        "รอการพิจารณา"
+      ],
+      "icons": [
+        "pi-hourglass"
+      ]
+    },
+    {
+      "props": {
+        "Status": "suspend"
+      },
+      "texts": [
+        "ไม่ผ่าน รอแก้ไข"
+      ],
+      "icons": [
+        "pi-replay"
+      ]
+    },
+    {
+      "props": {
+        "Status": "not-qualified"
+      },
+      "texts": [
+        "ไม่ผ่านคุณสมบัติ"
+      ],
+      "icons": [
+        "pi-ban"
+      ]
+    },
+    {
+      "props": {
+        "Status": "reject"
+      },
+      "texts": [
+        "ไม่อนุมัติ"
+      ],
+      "icons": [
+        "pi-times-circle"
+      ]
+    },
+    {
+      "props": {
+        "Status": "submitted"
+      },
+      "texts": [
+        "อนุมัติ"
+      ],
+      "icons": [
+        "pi-check-circle"
+      ]
+    },
+    {
+      "props": {
+        "Status": "in-progress"
+      },
+      "texts": [
+        "ดำเนินโครงการ"
+      ],
+      "icons": [
+        "pi-list-check"
+      ]
+    },
+    {
+      "props": {
+        "Status": "delayed"
+      },
+      "texts": [
+        "ล่าช้า"
+      ],
+      "icons": [
+        "pi-calendar-clock"
+      ]
+    },
+    {
+      "props": {
+        "Status": "closed"
+      },
+      "texts": [
+        "ปิดโครงการ"
+      ],
+      "icons": [
+        "clipboard-check"
+      ]
+    },
+    {
+      "props": {
+        "Status": "awaiting-disbursement"
+      },
+      "texts": [
+        "รอเบิกจ่าย"
+      ],
+      "icons": [
+        "pi-wallet"
+      ]
+    },
+    {
+      "props": {
+        "Status": "draft"
+      },
+      "texts": [
+        "ฉบับร่าง"
+      ],
+      "icons": [
+        "pi-pencil"
+      ]
+    },
+    {
+      "props": {
+        "Status": "docs-incomplete"
+      },
+      "texts": [
+        "เอกสารไม่ครบ รอแก้ไข"
+      ],
+      "icons": [
+        "pi-exclamation-circle"
+      ]
+    },
+    {
+      "props": {
+        "Status": "passed-check"
+      },
+      "texts": [
+        "ผ่านการตรวจสอบ"
+      ],
+      "icons": [
+        "pi-check-circle"
+      ]
+    },
+    {
+      "props": {
+        "Status": "board"
+      },
+      "texts": [
+        "ผ่านความเห็นชอบ เสนอบอร์ด กสทช."
+      ],
+      "icons": [
+        "pi-building-columns"
+      ]
+    }
+  ]
+}

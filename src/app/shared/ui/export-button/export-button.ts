@@ -11,18 +11,21 @@ export type ExportFormat = 'xlsx' | 'pdf' | 'csv';
  *
  * ใช้ปุ่มนี้ตัวเดียวทั้งระบบ เพื่อให้ตัวเลือกส่งออกเหมือนกันทุกหน้า
  *
+ * size="small" ใช้ในแถบที่ปุ่มข้าง ๆ เป็นขนาดเล็ก เช่น แถบจัดการรายการที่เลือก (สูง 32px ไอคอน 16)
+ *
  * @example
  * <p-export-button (export)="onExport($event)" />
+ * <p-export-button label="ส่งออกที่เลือก" size="small" />
  */
 @Component({
   selector: 'p-export-button',
   imports: [Button, Menu, UiIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p-button [outlined]="true" severity="secondary" (onClick)="menu.toggle($event)" [ariaLabel]="label()">
-      <p-ui-icon name="pi-download" size="18" />
+    <p-button [outlined]="true" severity="secondary" [size]="size()" (onClick)="menu.toggle($event)" [ariaLabel]="label()">
+      <p-ui-icon name="pi-download" [size]="size() === 'small' ? 16 : 18" />
       <span class="export__label">{{ label() }}</span>
-      <p-ui-icon name="pi-chevron-down" size="16" />
+      <p-ui-icon name="pi-chevron-down" [size]="size() === 'small' ? 14 : 16" />
     </p-button>
     <p-menu #menu [model]="items" [popup]="true" appendTo="body" />
   `,
@@ -32,7 +35,10 @@ export type ExportFormat = 'xlsx' | 'pdf' | 'csv';
   `,
 })
 export class ExportButton {
+  /** ข้อความบนปุ่ม */
   readonly label = input('ส่งออก');
+  /** ขนาดปุ่ม ไม่ใส่ = ปกติ (สูง 40px) small = สูง 32px ใช้คู่กับปุ่มขนาดเล็ก */
+  readonly size = input<'small' | undefined>(undefined);
   readonly export = output<ExportFormat>();
 
   protected readonly items: MenuItem[] = [
