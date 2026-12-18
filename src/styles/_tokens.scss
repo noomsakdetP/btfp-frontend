@@ -245,6 +245,21 @@
   --p-icon-danger: var(--p-red-600);
   --p-icon-info: var(--p-cyan-600);
 
+  // semantic ที่เพิ่ม 18 ธ.ค. 2569 ให้ token ของ component อ้างผ่านชั้น semantic (Figma: semantic/color/*)
+  --p-surface-tint-strong: var(--p-cyan-200);
+  --p-text-body: var(--p-gray-700);
+  --p-action-primary-pressed: var(--p-navy-900);
+  --p-bg-hover: var(--p-gray-100);
+  --p-border-danger: var(--p-red-600);
+  // พื้นเข้มของแถบเมนูซ้าย และสีที่วางบนพื้นนี้ (on-dark)
+  --p-surface-dark: var(--p-navy-900);
+  --p-surface-dark-hover: var(--p-navy-800);
+  --p-border-on-dark: var(--p-navy-800);
+  --p-text-on-dark: var(--p-white);
+  --p-text-on-dark-muted: var(--p-gray-300);
+  --p-text-on-dark-subtle: var(--p-gray-400);
+  --p-icon-on-dark-muted: var(--p-gray-400);
+
   // ---------- spacing ----------
   --p-space-xs: 4px;
   --p-space-sm: 8px;
@@ -284,14 +299,14 @@
   // ---------- component (Figma: component/*) ----------
   --p-button-primary-bg: var(--p-action-primary);
   --p-button-primary-bg-hover: var(--p-action-primary-hover);
-  --p-button-primary-bg-pressed: var(--p-navy-900);
+  --p-button-primary-bg-pressed: var(--p-action-primary-pressed);
   --p-button-primary-text: var(--p-text-inverse);
-  --p-button-ghost-hover-bg: var(--p-gray-100);
+  --p-button-ghost-hover-bg: var(--p-bg-hover);
 
   --p-input-border: var(--p-border-input);
   --p-input-border-hover: var(--p-border-hover);
   --p-input-border-focus: var(--p-border-focus);
-  --p-input-border-error: var(--p-red-600);
+  --p-input-border-error: var(--p-border-danger);
   --p-input-border-readonly: var(--p-border-readonly);
   --p-input-border-disabled: var(--p-border-disabled);
   --p-input-bg-disabled: var(--p-bg-subtle);
@@ -302,15 +317,15 @@
 
   --p-nav-topbar-bg: var(--p-surface-raised);
   --p-nav-topbar-text: var(--p-text-heading);
-  --p-sidebar-bg: var(--p-navy-900);
-  --p-sidebar-border: var(--p-navy-800);
-  --p-nav-item-text: var(--p-gray-300);
-  --p-nav-item-text-hover: var(--p-white);
-  --p-nav-item-icon: var(--p-gray-400);
-  --p-nav-item-hover-bg: var(--p-navy-800);
+  --p-sidebar-bg: var(--p-surface-dark);
+  --p-sidebar-border: var(--p-border-on-dark);
+  --p-nav-item-text: var(--p-text-on-dark-muted);
+  --p-nav-item-text-hover: var(--p-text-on-dark);
+  --p-nav-item-icon: var(--p-icon-on-dark-muted);
+  --p-nav-item-hover-bg: var(--p-surface-dark-hover);
   --p-nav-item-active-bg: var(--p-action-primary);
-  --p-nav-item-active-text: var(--p-white);
-  --p-nav-group-label: var(--p-gray-400);
+  --p-nav-item-active-text: var(--p-text-inverse);
+  --p-nav-group-label: var(--p-text-on-dark-subtle);
 
   // Top bar หน้าสาธารณะ 2 สถานะ A บนสุด, B เลื่อนลงแล้ว
   --p-nav-public-topbar-height-expanded: 204px;
@@ -320,10 +335,10 @@
   --p-nav-public-topbar-radius: var(--p-radius-card-lg);
   --p-nav-public-topbar-offset: var(--p-space-md);
 
-  --p-table-header-bg: var(--p-surface-tint);
+  --p-table-header-bg: var(--p-surface-tint-strong); // สีฟ้า CI cyan/200
   --p-table-header-text: var(--p-text-heading);
   --p-table-body-bg: var(--p-bg-default);
-  --p-table-body-text: var(--p-gray-700);
+  --p-table-body-text: var(--p-text-body);
   --p-table-border: var(--p-border-subtle);
   --p-table-divider: var(--p-border-subtle);
   --p-table-row-hover-bg: var(--p-bg-subtle);

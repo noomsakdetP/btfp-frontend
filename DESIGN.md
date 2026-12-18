@@ -32,6 +32,11 @@ token ใช้ prefix `--p-*` เหมือนตัวแปรของ Pri
 
 primitive ถูกซ่อนจากตัวเลือกสีใน Figma ให้ใช้ semantic เสมอ ในโค้ดก็เช่นกัน ใช้ primitive ตรง ๆ เฉพาะเมื่อไม่มี semantic ที่ตรงความหมาย
 
+**ลำดับการอ้าง (mapping)** primitives (ค่าจริง) → semantic (ตามหน้าที่ มีโหมด Light/Dark) → component (ตาม component)
+- token ของ component อ้าง semantic เสมอ ถ้าไม่มี semantic ที่ค่าและความหมายตรง ให้เพิ่ม semantic ใหม่ก่อน ไม่อ้าง primitive ตรง
+- ข้อยกเว้นที่ตั้งใจ: `tag/*`, `status/*`, `toast/*` เป็นชุดสีตามโทน อ้าง primitive ตรงได้
+- พื้นเข้มของแถบเมนูซ้ายและสีที่วางบนพื้นนี้ใช้ชุด `on-dark` (`--p-surface-dark`, `--p-text-on-dark`, `--p-text-on-dark-muted` ฯลฯ) ไม่ใช้ `inverse` เพราะค่าในโหมด Dark ต่างกัน
+
 **Semantic** ที่ใช้บ่อย
 
 | การใช้งาน | Token ใน Figma | ค่า | CSS variable |
@@ -53,7 +58,7 @@ primitive ถูกซ่อนจากตัวเลือกสีใน Fig
 | เส้นองค์ประกอบที่ต้องเห็นชัด (Segmented Control) | color/border/default | cool-gray/300 #cbd5e1 | `--p-border-default` |
 | สีแต้ม (จุด แถบ ไอคอนใหญ่ ไม่ใช้กับข้อความ) | color/accent/blue, decor/* | cyan/500 #00a0e9 | `--p-accent-blue`, `--p-decor-*` |
 | เมนูซ้าย | nav/sidebar/bg | navy/900 #003366 | `--p-sidebar-bg` |
-| หัวตาราง | table/header/bg | surface/tint (cyan/50) | `--p-table-header-bg` |
+| หัวตาราง | table/header/bg | cyan/200 #b9e1fd (สี CI) | `--p-table-header-bg` |
 
 **Feedback** (พื้น / ตัวอักษร / เส้นขอบ): success = green 50/700/200, warning = yellow 50/800/200, danger = red 50/700/200, info = cyan 50/700/200
 
