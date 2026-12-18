@@ -320,7 +320,7 @@
   --p-nav-public-topbar-radius: var(--p-radius-card-lg);
   --p-nav-public-topbar-offset: var(--p-space-md);
 
-  --p-table-header-bg: var(--p-surface-tint);
+  --p-table-header-bg: var(--p-cyan-200); // Figma: table/header/bg = color/cyan/200 (สี CI)
   --p-table-header-text: var(--p-text-heading);
   --p-table-body-bg: var(--p-bg-default);
   --p-table-body-text: var(--p-gray-700);

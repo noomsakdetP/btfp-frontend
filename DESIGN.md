@@ -53,7 +53,7 @@ primitive ถูกซ่อนจากตัวเลือกสีใน Fig
 | เส้นองค์ประกอบที่ต้องเห็นชัด (Segmented Control) | color/border/default | cool-gray/300 #cbd5e1 | `--p-border-default` |
 | สีแต้ม (จุด แถบ ไอคอนใหญ่ ไม่ใช้กับข้อความ) | color/accent/blue, decor/* | cyan/500 #00a0e9 | `--p-accent-blue`, `--p-decor-*` |
 | เมนูซ้าย | nav/sidebar/bg | navy/900 #003366 | `--p-sidebar-bg` |
-| หัวตาราง | table/header/bg | surface/tint (cyan/50) | `--p-table-header-bg` |
+| หัวตาราง | table/header/bg | cyan/200 #b9e1fd (สี CI) | `--p-table-header-bg` |
 
 **Feedback** (พื้น / ตัวอักษร / เส้นขอบ): success = green 50/700/200, warning = yellow 50/800/200, danger = red 50/700/200, info = cyan 50/700/200
 
