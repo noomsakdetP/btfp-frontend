@@ -10,6 +10,8 @@
 - `--p-table-header-bg` เปลี่ยนจาก `--p-surface-tint` (#eff8ff) เป็น `--p-cyan-200` (#b9e1fd) ตาม Figma `table/header/bg` = `color/cyan/200`
 - ตัวอักษรหัวตารางในโค้ดยังเป็น `--p-text-primary` (#1e293b) อ่านง่ายบนพื้นใหม่ ส่วน Figma ใช้ `table/header/text` (#003366) ยังไม่ตรงกัน รอตัดสิน
 - กระทบทุกตารางที่ใช้ `.p-simple-table` ไม่ต้องแก้หน้า
+- token ของ component 14 ตัว (table, button, input, nav) อ้างผ่าน semantic แทน primitive ตาม Figma เพิ่ม semantic 12 ตัว: `--p-surface-tint-strong` `--p-text-body` `--p-action-primary-pressed` `--p-bg-hover` `--p-border-danger` และชุดแถบเมนูซ้าย `--p-surface-dark` `--p-surface-dark-hover` `--p-border-on-dark` `--p-text-on-dark` `--p-text-on-dark-muted` `--p-text-on-dark-subtle` `--p-icon-on-dark-muted` สีที่ได้เท่าเดิมทุกตัว ชื่อ token ของ component ไม่เปลี่ยน
+- DESIGN.md ข้อ 2.1 เพิ่มหลักการ mapping primitives → semantic → component
 
 ## 17 ธ.ค. 2569: แก้การพิมพ์วันที่ ปี พ.ศ. ใน p-datepicker
 
