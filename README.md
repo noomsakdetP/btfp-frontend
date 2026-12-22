@@ -92,7 +92,7 @@ repo หลักอยู่ที่ **GitLab ของบริษัท** Gi
 | --- | --- | --- | --- |
 | แอป (หน้าหุ่นจำลอง) | https://noomsakdetp.github.io/btfp-frontend/ | `main` (GitHub Actions `.github/workflows/deploy-pages.yml` ทำงานเมื่อ mirror ส่ง main มา) | เปิดหน้าจริงให้ BA ลูกค้า และ dev ดู แชร์ลิงก์ได้ไม่ต้องเข้า GitLab |
 | Storybook บน GitHub Pages | https://noomsakdetp.github.io/btfp-frontend/storybook/ | `main` (workflow เดียวกับแอป) | ดู component, token และหน้าตัวอย่าง สำหรับคนนอกบริษัท |
-| Storybook บน GitLab Pages | ดูที่ **Deploy > Pages** ของโปรเจกต์บน GitLab | branch หลักของ GitLab (`.gitlab-ci.yml`) | Storybook สำหรับทีมภายใน (GitLab self-hosted ต้องให้ admin เปิด Pages และมี Runner) |
+| Storybook สำหรับทีมภายใน | รอผู้ดูแลระบบตั้งใน Jenkins | branch หลักของ GitLab (Jenkins รัน `npm run build-storybook`) | Storybook สำหรับทีมภายใน |
 
 ---
 

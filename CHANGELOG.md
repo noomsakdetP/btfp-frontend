@@ -5,6 +5,16 @@
 
 ---
 
+## 22 ธ.ค. 2569: ย้าย CI ไป Jenkins ของบริษัท
+
+- ลบ `.gitlab-ci.yml` ออก MR บน GitLab จะไม่ค้างรอ Runner อีก
+- CI ย้ายไปใช้ Jenkins ที่ผู้ดูแลระบบใช้เป็นหลัก สิ่งที่ต้องรัน
+  - ทุก MR: `npm ci`, `npm test -- --watch=false`, `npm run build` (Node 22)
+  - เมื่อ merge เข้า main: `npm run build-storybook` แล้วเผยแพร่โฟลเดอร์ `storybook-static` ให้ทีมภายในเปิดดู
+- README และ CLAUDE.md แก้ส่วนที่พูดถึง GitLab CI และ GitLab Pages
+
+---
+
 ## 22 ธ.ค. 2569: เพิ่ม Domain/Record Header และ Navigation/Page Header ใน Figma (ยังไม่มีในโค้ด)
 
 - component ใหม่ใน Figma Library: หัวหน้าของคำขอหรือโครงการหนึ่งรายการ ใช้ร่วมกันในหน้ากรอกแบบคำขอทุกประเภททุน หน้าตรวจสอบก่อนยื่น และหน้ารายละเอียดจากโครงการของฉัน
