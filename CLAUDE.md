@@ -22,7 +22,7 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 **เทสต์** อยู่ข้างไฟล์ชื่อ `*.spec.ts` (ตอนนี้มีที่ `shared/ui/` row-actions, status-tag, icon, empty-state, export-button, datepicker)
 - component กลาง `p-*` ที่มี logic ต้องมีเทสต์ แก้ logic แล้วเพิ่มหรือแก้เทสต์ให้ตรง ตัวที่เป็นแค่ markup ไม่ต้องมี
 - กฎของระบบที่เทสต์คุมไว้ เช่น ลำดับปุ่ม ดู แก้ไข ลบ, ลบต้องยืนยันก่อน, 14 สถานะตาม `BTFP_STATUS` ถ้าเทสต์ไม่ผ่านให้แก้โค้ด ห้ามแก้เทสต์ให้ผ่านโดยไม่ถามผู้ใช้
-- GitLab CI (job `test` ใน `.gitlab-ci.yml`) รัน `npm test -- --watch=false` และ `npm run build` ทุก MR
+- CI ใช้ Jenkins ของบริษัท (ผู้ดูแลระบบเป็นคนตั้งค่า ไม่มีไฟล์ CI ใน repo) ต้องรัน `npm test -- --watch=false` และ `npm run build` ทุก MR
 
 เครื่อง Windows ของบริษัทบล็อก PowerShell script ให้รัน npm ผ่าน cmd
 
@@ -57,7 +57,6 @@ npm test -- --watch=false # ต้องผ่านก่อนบอกว่�
 
 ```
 .github/workflows/deploy-pages.yml   deploy แอป + Storybook ขึ้น GitHub Pages เมื่อ main เปลี่ยน
-.gitlab-ci.yml                       job test: เทสต์ + build ทุก MR และ main / job pages: Storybook ขึ้น GitLab Pages เมื่อ main เปลี่ยน
 .storybook/                          ตั้งค่า Storybook (main.ts, preview.ts, theme.ts, fonts/)
 .mcp.json                            MCP ของ Claude Code: Storybook MCP (http://localhost:6006/mcp)
 .vscode/mcp.json                     MCP ของ VS Code: Angular CLI MCP (npx @angular/cli mcp)
