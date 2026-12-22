@@ -189,6 +189,7 @@ Text Style ใน Figma ผูกกับ Variable (ชนิดตัวอั
 | Domain/Toast | `p-toast` | ต้องทำ | |
 | Domain/Alert Banner | `p-message` | ต้องทำ | |
 | Domain/Save Draft Action Bar | `p-save-draft-bar` | ต้องทำ | แถบล่างของหน้าฟอร์มทุกหน้า |
+| Domain/Record Header | `p-record-header` | ต้องทำ | หัวหน้าของคำขอหรือโครงการหนึ่งรายการ ใช้หน้ากรอกแบบคำขอทุกประเภททุน หน้าตรวจสอบก่อนยื่น และหน้ารายละเอียดจากโครงการของฉัน: ชื่อ H2 + `p-status-tag`, meta (ประเภททุน, meta 2 TOR ย่อย/เลขที่คำขอ/สัญญา, meta 3 วันปิดรับ/ระยะเวลาโครงการ) ปุ่มหลัก + ปุ่มรองขวา กว้าง 1600 หน้าเป็นคนวางในแถบพื้น bg/default |
 | Domain/Workflow Stepper, Stepper Step | `p-stepper` หรือ `p-workflow-stepper` | ต้องทำ | มีสถานะ returned / blocked ที่ PrimeNG ไม่มี |
 | Domain/Form Section Tab | `p-form-section-tab` | ต้องทำ | สถานะ done / partial / todo / error |
 | Domain/File Uploader, File Item | `p-fileupload` + `p-file-item` | ต้องทำ | |
